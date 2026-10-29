@@ -1,3 +1,5 @@
 <Solution>
-  <Project Path="Library Project/Library Project.csproj" />
+  <Project Path="Library Project/Library.csproj" />
+  <Project Path="Library-Business/Library-Business.csproj" />
+  <Project Path="Library-DataAccess/Library-DataAccess.csproj" />
 </Solution>
