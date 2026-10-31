@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="LibraryManagment.BLL/LibraryManagment.BLL.csproj" Id="b00595d7-5b53-4c39-96dd-56b405d228bc" />
+  <Project Path="LibraryManagment.DAL/LibraryManagment.DAL.csproj" Id="175e1123-588a-44ac-b50e-9fa825fdc499" />
+  <Project Path="LibraryManagment.DTO/LibraryManagment.DTO.csproj" Id="e531d630-18e1-452a-965e-06e513f5ad22" />
+  <Project Path="LibraryManagment.UI/LibraryManagment.UI.csproj" Id="bdf173a4-e1e7-43f3-9dce-0a7c5ed69844" />
+</Solution>
