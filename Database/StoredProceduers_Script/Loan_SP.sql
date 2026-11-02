@@ -1,4 +1,5 @@
 -- Loan Stored Procedures
+USE LibraryManagementDB;
 
 --Create
 Create Procedure SP_Loan_Create

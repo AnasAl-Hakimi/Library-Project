@@ -124,7 +124,7 @@ namespace LibraryManagment.DAL
 
         }
 
-        public static LoanDTO GetLoan(int LoanID)
+        public static LoanDTO GetLoanByID(int LoanID)
         {
             LoanDTO loanDTO = null;
 
