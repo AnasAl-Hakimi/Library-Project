@@ -38,7 +38,7 @@ namespace LibraryManagment.BLL
         {
             if (loanID < 1) return null;
 
-            return DAL.LoanRepository.GetLoan(loanID);
+            return DAL.LoanRepository.GetLoanByID(loanID);
 
         }
 
