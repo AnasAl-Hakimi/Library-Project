@@ -76,5 +76,15 @@
   <ItemGroup>
     <None Include="App.config" />
   </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\LibraryManagment.BLL\LibraryManagment.BLL.csproj">
+      <Project>{b00595d7-5b53-4c39-96dd-56b405d228bc}</Project>
+      <Name>LibraryManagment.BLL</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\LibraryManagment.DTO\LibraryManagment.DTO.csproj">
+      <Project>{e531d630-18e1-452a-965e-06e513f5ad22}</Project>
+      <Name>LibraryManagment.DTO</Name>
+    </ProjectReference>
+  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
