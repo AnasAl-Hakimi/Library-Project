@@ -7,7 +7,7 @@ using System.Text;
 using System.Threading.Tasks;
 namespace LibraryManagment.DAL
 {
-    internal class UserRepository
+    public class UserRepository
     {
 
         public static bool GetUserInfoByID(int UserID, ref string FullName,

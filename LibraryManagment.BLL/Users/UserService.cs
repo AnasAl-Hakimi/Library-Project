@@ -8,7 +8,7 @@ using LibraryManagment.DAL;
 
 namespace LibraryManagment.BLL
 {
-    public class UserService : UserDTO
+    public class UserService 
     {
 
 
