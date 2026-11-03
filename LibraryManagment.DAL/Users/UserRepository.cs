@@ -17,7 +17,7 @@ namespace LibraryManagment.DAL
 
             string query = "SELECT * FROM Users WHERE UserID=@UserID";
 
-            using (SqlConnection Connection = new SqlConnection())
+            using (SqlConnection Connection = new SqlConnection(DataAccessSettings.ConnectionString))
             {
                 SqlCommand command = new SqlCommand(query, Connection);
                 
@@ -55,7 +55,7 @@ namespace LibraryManagment.DAL
         {
             bool IsFound = false;
             string query = "SELECT * FROM Users WHERE Username=@Username";
-            using (SqlConnection Connection = new SqlConnection())
+            using (SqlConnection Connection = new SqlConnection(DataAccessSettings.ConnectionString))
             {
                 SqlCommand command = new SqlCommand(query, Connection);
                 command.Parameters.AddWithValue("@Username", Username);
@@ -89,7 +89,7 @@ namespace LibraryManagment.DAL
         {
             bool IsFound = false;
             string query = "select * from Users where Username=@Username and PasswordHash=@PasswordHash";
-            using (SqlConnection Connection = new SqlConnection())
+            using (SqlConnection Connection = new SqlConnection(DataAccessSettings.ConnectionString))
             {
                 SqlCommand command = new SqlCommand(query, Connection);
                 command.Parameters.AddWithValue("@Username", Username);
@@ -126,7 +126,7 @@ namespace LibraryManagment.DAL
             string query = @"select UserID, FullName, Username,Role,
             case when  IsActive = 1 then 'Active' else 'UnActive' end as Status from @Users";
 
-            using (SqlConnection connection = new SqlConnection())
+            using (SqlConnection connection = new SqlConnection(DataAccessSettings.ConnectionString))
             {
                 SqlCommand command = new SqlCommand(query, connection);
                 command.Parameters.AddWithValue("@Users", "Users");
@@ -163,7 +163,7 @@ namespace LibraryManagment.DAL
             string query = @"insert into Users (FullName, Username, PasswordHash, Roll, IsActive) 
                              values (@FullName, @Username, @PasswordHash, @Roll, @IsActive)
                                     select scope_Identity()";
-            using (SqlConnection connection = new SqlConnection())
+            using (SqlConnection connection = new SqlConnection(DataAccessSettings.ConnectionString))
             {
                 SqlCommand command = new SqlCommand(query, connection);
                 command.Parameters.AddWithValue("@FullName", FullName);
@@ -196,7 +196,7 @@ namespace LibraryManagment.DAL
             int rowAffected = 0;
             string query = @"update Users set FullName=@FullName, Username=@Username, PasswordHash=@PasswordHash,
                              Roll=@Roll, IsActive=@IsActive where UserID=@UserID";
-            using (SqlConnection connection = new SqlConnection())
+            using (SqlConnection connection = new SqlConnection(DataAccessSettings.ConnectionString))
             {
                 SqlCommand command = new SqlCommand(query, connection);
                 command.Parameters.AddWithValue("@UserID", UserID);
@@ -224,7 +224,7 @@ namespace LibraryManagment.DAL
         {
             int rowAffected = 0;
             string query = @"delete from Users where UserID=@UserID";
-            using (SqlConnection connection = new SqlConnection())
+            using (SqlConnection connection = new SqlConnection(DataAccessSettings.ConnectionString))
             {
                 SqlCommand command = new SqlCommand(query, connection);
                 command.Parameters.AddWithValue("@UserID", UserID);
@@ -247,7 +247,7 @@ namespace LibraryManagment.DAL
 
             string quary = @"Update Users set PasswordHash = @PasswordHash where UserID = @UserID";
 
-            using (SqlConnection connection = new SqlConnection())
+            using (SqlConnection connection = new SqlConnection(DataAccessSettings.ConnectionString))
             {
                 SqlCommand command = new SqlCommand(quary, connection);
                 command.Parameters.AddWithValue("@PasswordHash", NewPasswordHash);
