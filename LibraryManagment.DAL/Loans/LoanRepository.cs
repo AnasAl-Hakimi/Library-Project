@@ -13,9 +13,8 @@ namespace LibraryManagment.DAL
     public class LoanRepository
     {
 
-        public static int? CreateLoan(LoanDTO Loan)
+        public static int? Add(LoanDTO Loan)
         {
-            //this will return newLoanID if success otherwise NULL
 
             int? NewLoanID = null;
 
@@ -53,7 +52,7 @@ namespace LibraryManagment.DAL
             return NewLoanID;
         }
 
-        public static bool UpdateLoan(LoanDTO Loan)
+        public static bool Update(LoanDTO Loan)
         {
             bool IsUpdated = false;
 
@@ -94,7 +93,7 @@ namespace LibraryManagment.DAL
 
         }
 
-        public static bool DeleteLoan(int LoanID)
+        public static bool Delete(int LoanID)
         {
             bool IsDeleted = false;
 
@@ -124,7 +123,7 @@ namespace LibraryManagment.DAL
 
         }
 
-        public static LoanDTO GetLoanByID(int LoanID)
+        public static LoanDTO GetByID(int LoanID)
         {
             LoanDTO loanDTO = null;
 
@@ -175,7 +174,7 @@ namespace LibraryManagment.DAL
             return loanDTO;
         }
 
-        public static DataTable GetAllLoans()
+        public static DataTable GetAll()
         {
 
             DataTable dtAllLoans= new DataTable();
