@@ -1,4 +1,5 @@
-﻿using System;
+﻿using LibraryManagment.DTO;
+using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Data.SqlClient;
@@ -10,11 +11,9 @@ namespace LibraryManagment.DAL
 {
     public class CustomerRepository
     {
-        public static bool GetCustomerInfoByID(int CustomerID, ref string FullName,
-            ref string Phone, ref string Email, ref DateTime RegistrationDate, ref bool IsActive)
+        public static CustomerDTO GetCustomerInfoByID(int CustomerID)
         {
-            bool IsFound = false;
-
+            CustomerDTO Customers = null;
             string query = "SELECT * FROM Customers WHERE CustomerID=@CustomerID";
 
             using (SqlConnection Connection = new SqlConnection(DataAccessSettings.ConnectionString))
@@ -22,7 +21,7 @@ namespace LibraryManagment.DAL
                 using (SqlCommand command = new SqlCommand(query, Connection))
                 {
 
-                    command.Parameters.AddWithValue("@CustomerID", CustomerID);
+                    command.Parameters.AddWithValue("@CustomerID", Customers.CustomerID);
                     try
                     {
                         Connection.Open();
@@ -31,76 +30,32 @@ namespace LibraryManagment.DAL
                         {
                             if (reader.Read())
                             {
-                                FullName = (string)reader["FullName"];
+                                Customers.FullName = (string)reader["FullName"];
 
                                 if (reader["Phone"] != DBNull.Value)
-                                    Phone = (string)reader["Phone"];
+                                    Customers.Phone = (string)reader["Phone"];
                                 else
-                                    Phone = "";
+                                    Customers.Phone = "";
                                 if (reader["Email"] != DBNull.Value)
-                                    Email = (string)reader["Email"];
+                                    Customers.Email = (string)reader["Email"];
                                 else
-                                    Email = "";
+                                    Customers.Email = "";
 
-                                RegistrationDate = (DateTime)reader["RegistrationDate"];
-                                IsActive = (bool)reader["IsActive"];
-                                IsFound = true;
+                                Customers.RegistrationDate = (DateTime)reader["RegistrationDate"];
+                                Customers.IsActive = (bool)reader["IsActive"];
                             }
                         }
                     }
 
                     catch (Exception)
                     {
-                        IsFound = false;
                         throw;
                     }
                 }
             }
-            return IsFound;
+            return Customers;
 
         }
-
-        public static bool GetUserInfoByFullname(string FullName, ref int CustomerID, 
-            ref string Phone, ref string Email, ref DateTime RegistrationDate, ref bool IsActive)
-        {
-            bool IsFound = false;
-            string query = "SELECT * FROM Customers WHERE FullName=@FullName";
-            using (SqlConnection Connection = new SqlConnection(DataAccessSettings.ConnectionString))
-            {
-                SqlCommand command = new SqlCommand(query, Connection);
-                command.Parameters.AddWithValue("@FullName", FullName);
-                try
-                {
-                    Connection.Open();
-                    using (SqlDataReader reader = command.ExecuteReader())
-                    {
-                        if (reader.Read())
-                        {
-                            CustomerID = (int)reader["CustomerID"];
-                            FullName = (string)reader["FullName"];
-                            if(reader["Phone"] != DBNull.Value)
-                                Phone = (string)reader["Phone"];
-                            else
-                                Phone = "";
-                            if(reader["Email"] != DBNull.Value)
-                                Email = (string)reader["Email"];
-                            else
-                                Email = "";
-                            RegistrationDate = (DateTime)reader["RegistrationDate"];
-                            IsActive = (bool)reader["IsActive"];
-                            IsFound = true;
-                        }
-                    }
-                }
-                catch (Exception)
-                {
-                    IsFound = false;
-                    throw;
-                }
-            }
-            return IsFound;
-        }
-
 
         public static DataTable GetAllCustomers()
         {
@@ -126,9 +81,8 @@ namespace LibraryManagment.DAL
 
                     }
                 }
-                catch (Exception x)
-                {
-
+                catch (Exception )
+                {                    
                 }
 
 
@@ -139,20 +93,20 @@ namespace LibraryManagment.DAL
 
         }
 
-        public static int AddNewCustomer(string FullName, string Phone, string Email, DateTime RegistrationDate, bool IsActive)
+        public static int? CreateCustomer(CustomerDTO Customers)
         {
-            int CustomerID = -1;
+            int? CustomerID = null;
             string query = @"insert into Customers (FullName, Phone, Email, RegistrationDate, IsActive) 
                              values (@FullName, @Phone, @Email, @RegistrationDate, @IsActive)
                                     select scope_Identity()";
             using (SqlConnection connection = new SqlConnection(DataAccessSettings.ConnectionString))
             {
                 SqlCommand command = new SqlCommand(query, connection);
-                command.Parameters.AddWithValue("@FullName", FullName);
-                command.Parameters.AddWithValue("@Phone", Phone);
-                command.Parameters.AddWithValue("@Email", Email);
-                command.Parameters.AddWithValue("@RegistrationDate", RegistrationDate);
-                command.Parameters.AddWithValue("@IsActive", IsActive);
+                command.Parameters.AddWithValue("@FullName", Customers.FullName);
+                command.Parameters.AddWithValue("@Phone", Customers.Phone);
+                command.Parameters.AddWithValue("@Email", Customers.Email);
+                command.Parameters.AddWithValue("@RegistrationDate", Customers.RegistrationDate);
+                command.Parameters.AddWithValue("@IsActive", Customers.IsActive);
                 try
                 {
                     connection.Open();
@@ -173,24 +127,24 @@ namespace LibraryManagment.DAL
             return CustomerID;
         }
 
-        public static bool UpdateCustomer(int CustomerID, string FullName, string Phone, string Email, DateTime RegistrationDate, bool IsActive)
+        public static bool UpdateCustomer(CustomerDTO Customers)
         {
-            int rowAffected = 0;
+            int ISUpdated = 0;
             string query = @"update Customers set FullName=@FullName, Phone=@Phone, Email=@Email, RegistrationDate=@RegistrationDate, IsActive=@IsActive where CustomerID=@CustomerID";
             using (SqlConnection connection = new SqlConnection(DataAccessSettings.ConnectionString))
             {
                 SqlCommand command = new SqlCommand(query, connection);
-                command.Parameters.AddWithValue("@CustomerID", CustomerID);
-                command.Parameters.AddWithValue("@FullName", FullName);
-                command.Parameters.AddWithValue("@Phone", Phone);
-                command.Parameters.AddWithValue("@Email", Email);
-                command.Parameters.AddWithValue("@RegistrationDate", RegistrationDate);
-                command.Parameters.AddWithValue("@IsActive", IsActive);
+                command.Parameters.AddWithValue("@CustomerID", Customers.CustomerID);
+                command.Parameters.AddWithValue("@FullName", Customers.FullName);
+                command.Parameters.AddWithValue("@Phone", Customers.Phone);
+                command.Parameters.AddWithValue("@Email", Customers.Email);
+                command.Parameters.AddWithValue("@RegistrationDate", Customers.RegistrationDate);
+                command.Parameters.AddWithValue("@IsActive", Customers.IsActive);
 
                 try
                 {
                     connection.Open();
-                    rowAffected = command.ExecuteNonQuery();
+                    ISUpdated = command.ExecuteNonQuery();
                 }
                 catch (Exception)
                 {
@@ -198,12 +152,12 @@ namespace LibraryManagment.DAL
                 }
 
             }
-            return rowAffected > 0;
+            return ISUpdated > 0;
         }
 
         public static bool DeleteCustomer(int CustomerID)
         {
-            int rowAffected = 0;
+            int IsDeleted = 0;
             string query = @"delete from Customers where CustomerID=@CustomerID";
             using (SqlConnection connection = new SqlConnection(DataAccessSettings.ConnectionString))
             {
@@ -212,14 +166,14 @@ namespace LibraryManagment.DAL
                 try
                 {
                     connection.Open();
-                    rowAffected = command.ExecuteNonQuery();
+                    IsDeleted = command.ExecuteNonQuery();
                 }
                 catch (Exception)
                 {
                     return false;
                 }
             }
-            return rowAffected > 0;
+            return IsDeleted > 0;
         }
 
     }

@@ -5,16 +5,15 @@ using System.Data.SqlClient;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using LibraryManagment.DTO;
 namespace LibraryManagment.DAL
 {
     public class UserRepository
     {
 
-        public static bool GetUserInfoByID(int UserID, ref string FullName,
-             ref string Username, ref string PasswordHash, ref string Roll, ref bool IsActive)
+        public static UserDTO GetUserInfoByID(int UserID)
         {
-            bool IsFound = false;
-
+            UserDTO User = null;
             string query = "SELECT * FROM Users WHERE UserID=@UserID";
 
             using (SqlConnection Connection = new SqlConnection(DataAccessSettings.ConnectionString))
@@ -30,30 +29,29 @@ namespace LibraryManagment.DAL
                     {
                         if (reader.Read())
                         {
-                            FullName = Convert.ToString(reader["FullName"]);
-                            Username = Convert.ToString(reader["Username"]);
-                            PasswordHash = Convert.ToString(reader["PasswordHash"]);
-                            Roll = Convert.ToString(reader["Roll"]);
-                            IsActive = Convert.ToBoolean(reader["IsActive"]);
-                            IsFound = true;
+                            
+                            User.UserID = (int)reader["UserID"];
+                            User.FullName = (string)reader["FullName"];
+                            User.Username = (string)reader["Username"];
+                            User.PasswordHash = (string)reader["PasswordHash"];
+                            User.Role = (string)reader["Roll"];
+                            User.IsActive = (bool)reader["IsActive"];
                         }
                     }
                 }
                 catch (Exception)
                 {
-                    IsFound = false;
-                    throw;
+                    return null;
                 }
 
             }
 
-            return IsFound;
+            return User;
         }
 
-        public static bool GetUserInfoByUsername(string Username, ref int UserID, ref string FullName,
-             ref string PasswordHash, ref string Roll, ref bool IsActive)
+        public static UserDTO GetUserInfoByUsername(string Username)
         {
-            bool IsFound = false;
+            UserDTO User = null;
             string query = "SELECT * FROM Users WHERE Username=@Username";
             using (SqlConnection Connection = new SqlConnection(DataAccessSettings.ConnectionString))
             {
@@ -66,28 +64,26 @@ namespace LibraryManagment.DAL
                     {
                         if (reader.Read())
                         {
-                            UserID = (int)reader["UserID"];
-                            FullName = (string)reader["FullName"];
-                            PasswordHash = (string)reader["PasswordHash"];
-                            Roll = (string)reader["Roll"];
-                            IsActive = (bool)reader["IsActive"];
-                            IsFound = true;
+                            User.UserID = (int)reader["UserID"];
+                            User.FullName = (string)reader["FullName"];
+                            User.Username = (string)reader["Username"];
+                            User.PasswordHash = (string)reader["PasswordHash"];
+                            User.Role = (string)reader["Role"];
+                            User.IsActive = (bool)reader["IsActive"];
                         }
                     }
                 }
                 catch (Exception)
                 {
-                    IsFound = false;
                     throw;
                 }
             }
-            return IsFound;
+            return User;
         }
 
-        public static bool GetUserInfoByUsernameAndPassword(string Username, string PasswordHash, ref int UserID, ref string FullName,
-             ref string Roll, ref bool IsActive)
+        public static UserDTO GetUserInfoByUsernameAndPassword(string Username, string PasswordHash)
         {
-            bool IsFound = false;
+            UserDTO User = null;
             string query = "select * from Users where Username=@Username and PasswordHash=@PasswordHash";
             using (SqlConnection Connection = new SqlConnection(DataAccessSettings.ConnectionString))
             {
@@ -101,22 +97,21 @@ namespace LibraryManagment.DAL
                     {
                         if (reader.Read())
                         {
-                            UserID = (int)reader["UserID"];
-                            FullName = (string)reader["FullName"];
-                            PasswordHash = (string)reader["PasswordHash"];
-                            Roll = (string)reader["Roll"];
-                            IsActive = (bool)reader["IsActive"];
-                            IsFound = true;
+                            User.UserID = (int)reader["UserID"];
+                            User.FullName = (string)reader["FullName"];
+                            User.Username = (string)reader["Username"];
+                            User.PasswordHash = (string)reader["PasswordHash"];
+                            User.Role = (string)reader["Role"];
+                            User.IsActive = (bool)reader["IsActive"];
                         }
                     }
                 }
                 catch (Exception)
                 {
-                    IsFound = false;
                     throw;
                 }
             }
-            return IsFound;
+            return User;
         }
 
         public static DataTable GetAllUsers()
@@ -157,20 +152,20 @@ namespace LibraryManagment.DAL
 
         }
 
-        public static int AddNewUser(string FullName, string Username, string PasswordHash, string Roll, bool IsActive)
+        public static int? CreatedUser(UserDTO User)
         {
-            int UserID = -1;
+            int ?UserID =null;
             string query = @"insert into Users (FullName, Username, PasswordHash, Roll, IsActive) 
                              values (@FullName, @Username, @PasswordHash, @Roll, @IsActive)
                                     select scope_Identity()";
             using (SqlConnection connection = new SqlConnection(DataAccessSettings.ConnectionString))
             {
                 SqlCommand command = new SqlCommand(query, connection);
-                command.Parameters.AddWithValue("@FullName", FullName);
-                command.Parameters.AddWithValue("@Username", Username);
-                command.Parameters.AddWithValue("@PasswordHash", PasswordHash);
-                command.Parameters.AddWithValue("@Roll", Roll);
-                command.Parameters.AddWithValue("@IsActive", IsActive);
+                command.Parameters.AddWithValue("@FullName", User.FullName);
+                command.Parameters.AddWithValue("@Username", User.Username);
+                command.Parameters.AddWithValue("@PasswordHash", User.PasswordHash);
+                command.Parameters.AddWithValue("@Roll", User.Role);
+                command.Parameters.AddWithValue("@IsActive", User.IsActive);
                 try
                 {
                     connection.Open();
@@ -191,25 +186,25 @@ namespace LibraryManagment.DAL
             return UserID;
         }
 
-        public static bool UpdateUser(int UserID, string FullName, string Username, string PasswordHash, string Roll, bool IsActive)
+        public static bool UpdateUser(UserDTO User)
         {
-            int rowAffected = 0;
+            int IsUpdated = 0;
             string query = @"update Users set FullName=@FullName, Username=@Username, PasswordHash=@PasswordHash,
                              Roll=@Roll, IsActive=@IsActive where UserID=@UserID";
             using (SqlConnection connection = new SqlConnection(DataAccessSettings.ConnectionString))
             {
                 SqlCommand command = new SqlCommand(query, connection);
-                command.Parameters.AddWithValue("@UserID", UserID);
-                command.Parameters.AddWithValue("@FullName", FullName);
-                command.Parameters.AddWithValue("@Username", Username);
-                command.Parameters.AddWithValue("@PasswordHash", PasswordHash);
-                command.Parameters.AddWithValue("@Roll", Roll);
-                command.Parameters.AddWithValue("@IsActive", IsActive);
+                command.Parameters.AddWithValue("@UserID", User.UserID);
+                command.Parameters.AddWithValue("@FullName", User.FullName);
+                command.Parameters.AddWithValue("@Username", User.Username);
+                command.Parameters.AddWithValue("@PasswordHash", User.PasswordHash);
+                command.Parameters.AddWithValue("@Roll", User.Role);
+                command.Parameters.AddWithValue("@IsActive", User.IsActive);
 
                 try
                 {
                     connection.Open();
-                    rowAffected = command.ExecuteNonQuery();
+                    IsUpdated = command.ExecuteNonQuery();
                 }
                 catch (Exception)
                 {
@@ -217,12 +212,12 @@ namespace LibraryManagment.DAL
                 }
 
             }
-            return rowAffected > 0;
+            return IsUpdated > 0;
         }
 
         public static bool DeleteUser(int UserID)
         {
-            int rowAffected = 0;
+            int IsDeleted = 0;
             string query = @"delete from Users where UserID=@UserID";
             using (SqlConnection connection = new SqlConnection(DataAccessSettings.ConnectionString))
             {
@@ -231,38 +226,14 @@ namespace LibraryManagment.DAL
                 try
                 {
                     connection.Open();
-                    rowAffected = command.ExecuteNonQuery();
+                    IsDeleted = command.ExecuteNonQuery();
                 }
                 catch (Exception)
                 {
                     return false;
                 }
             }
-            return rowAffected > 0;
-        }
-
-        public static bool ChangePassword(int UserID, string NewPasswordHash)
-        {
-            int rowAffected = 0;
-
-            string quary = @"Update Users set PasswordHash = @PasswordHash where UserID = @UserID";
-
-            using (SqlConnection connection = new SqlConnection(DataAccessSettings.ConnectionString))
-            {
-                SqlCommand command = new SqlCommand(quary, connection);
-                command.Parameters.AddWithValue("@PasswordHash", NewPasswordHash);
-                command.Parameters.AddWithValue("@UserID", UserID);
-                try
-                {
-                    connection.Open();
-                    rowAffected = command.ExecuteNonQuery();
-                }
-                catch
-                {
-                    return false;
-                }
-            }
-            return rowAffected > 0;
+            return IsDeleted > 0;
         }
 
     }
