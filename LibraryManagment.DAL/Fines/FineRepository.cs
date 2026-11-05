@@ -12,9 +12,8 @@ namespace LibraryManagment.DAL
     public class FineRepository
     {
 
-        public static int? CreateFine(FineDTO fine)
+        public static int? Add(FineDTO fine)
         {
-            //this will return newLoanID if success otherwise NULL
 
             int? NewFineID = null;
 
@@ -59,7 +58,7 @@ namespace LibraryManagment.DAL
             return NewFineID;
         }
 
-        public static bool UpdateFine(FineDTO fine)
+        public static bool Update(FineDTO fine)
         {
             bool IsUpdated = false;
 
@@ -102,7 +101,7 @@ namespace LibraryManagment.DAL
 
         }
 
-        public static bool DeleteFine(int FineID)
+        public static bool Delete(int FineID)
         {
             bool IsDeleted = false;
 
@@ -132,7 +131,7 @@ namespace LibraryManagment.DAL
 
         }
 
-        public static FineDTO GetFineByID(int FineID)
+        public static FineDTO GetByID(int FineID)
         {
             FineDTO fine = null;
 
@@ -187,7 +186,7 @@ namespace LibraryManagment.DAL
             return fine;
         }
 
-        public static DataTable GetAllFines()
+        public static DataTable GetAll()
         {
 
             DataTable dtAllFines = new DataTable();

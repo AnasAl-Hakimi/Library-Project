@@ -8,11 +8,11 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
-namespace LibraryManagment.UI
+namespace LibraryManagment.UI.Fines.Forms
 {
-    public partial class Form1 : Form
+    public partial class LoanEditorForm : Form
     {
-        public Form1()
+        public LoanEditorForm()
         {
             InitializeComponent();
         }

@@ -10,40 +10,40 @@ namespace LibraryManagment.BLL
 {
     public class FineService
     {
-        public static int? Create(FineDTO fine)
+        public static int? CreateFine(FineDTO fine)
         {
             if (fine == null) return null;
 
-            return DAL.FineRepository.CreateFine(fine);
+            return DAL.FineRepository.Add(fine);
 
         }
 
-        public static bool Update(FineDTO fine)
+        public static bool UpdateFine(FineDTO fine)
         {
             if (fine == null) return false;
 
-            return DAL.FineRepository.UpdateFine(fine);
+            return DAL.FineRepository.Update(fine);
 
         }
 
-        public static bool Delete(int fineID)
+        public static bool DeleteFine(int fineID)
         {
             if (fineID < 1) return false;
 
-            return DAL.FineRepository.DeleteFine(fineID);
+            return DAL.FineRepository.Delete(fineID);
         }
 
-        public static FineDTO Get(int fineID)
+        public static FineDTO GetFineByID(int fineID)
         {
             if (fineID < 1) return null;
 
-            return DAL.FineRepository.GetFineByID(fineID);
+            return DAL.FineRepository.GetByID(fineID);
 
         }
 
-        public static DataTable GetAll()
+        public static DataTable GetAllFines()
         {
-            return DAL.FineRepository.GetAllFines();
+            return DAL.FineRepository.GetAll();
         }
     }
 }

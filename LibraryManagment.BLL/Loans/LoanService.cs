@@ -11,40 +11,40 @@ namespace LibraryManagment.BLL
     public class LoanService
     {
 
-        public static int? Create(LoanDTO loan)
+        public static int? CreateLoan(LoanDTO loan)
         {
             if(loan == null) return null;
 
-            return DAL.LoanRepository.CreateLoan(loan);
+            return DAL.LoanRepository.Add(loan);
 
         }
 
-        public static bool Update(LoanDTO loan)
+        public static bool UpdateLoan(LoanDTO loan)
         {
             if (loan == null) return false;
 
-            return DAL.LoanRepository.UpdateLoan(loan);
+            return DAL.LoanRepository.Update(loan);
 
         }
 
-        public static bool Delete(int loanID)
+        public static bool DeleteLoan(int loanID)
         {
             if(loanID<1) return false;
 
-            return DAL.LoanRepository.DeleteLoan(loanID);
+            return DAL.LoanRepository.Delete(loanID);
         }
 
-        public static LoanDTO Get(int loanID)
+        public static LoanDTO GetLoanByID(int loanID)
         {
             if (loanID < 1) return null;
 
-            return DAL.LoanRepository.GetLoanByID(loanID);
+            return DAL.LoanRepository.GetByID(loanID);
 
         }
 
-        public static DataTable GetAll()
+        public static DataTable GetAllLoans()
         {
-            return DAL.LoanRepository.GetAllLoans();
+            return DAL.LoanRepository.GetAll();
         }
 
 
