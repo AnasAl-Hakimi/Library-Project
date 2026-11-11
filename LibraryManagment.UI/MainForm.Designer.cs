@@ -241,7 +241,6 @@
             // 
             // pbLogo
             // 
-            this.pbLogo.Image = Properties.Resources.ProjectLogo;
             this.pbLogo.Location = new System.Drawing.Point(702, 297);
             this.pbLogo.Name = "pbLogo";
             this.pbLogo.Size = new System.Drawing.Size(570, 414);

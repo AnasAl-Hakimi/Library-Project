@@ -46,6 +46,66 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Customers\Controls\CustomerInfoControl.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Customers\Controls\CustomerInfoControl.Designer.cs">
+      <DependentUpon>CustomerInfoControl.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Customers\Forms\AddCustomer.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Customers\Forms\AddCustomer.Designer.cs">
+      <DependentUpon>AddCustomer.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Customers\Forms\CustomerInfoForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Customers\Forms\CustomerInfoForm.Designer.cs">
+      <DependentUpon>CustomerInfoForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Customers\Forms\ListCustomersForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Customers\Forms\ListCustomersForm.Designer.cs">
+      <DependentUpon>ListCustomersForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Fines\Controls\FineInfoControl.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Fines\Controls\FineInfoControl.Designer.cs">
+      <DependentUpon>FineInfoControl.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Fines\Forms\FineEditorForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Fines\Forms\FineEditorForm.Designer.cs">
+      <DependentUpon>FineEditorForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Fines\Forms\ListFinesForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Fines\Forms\ListFinesForm.Designer.cs">
+      <DependentUpon>ListFinesForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Loans\Controls\LoanInfoControl.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Loans\Controls\LoanInfoControl.Designer.cs">
+      <DependentUpon>LoanInfoControl.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Loans\Forms\ListLoansForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Loans\Forms\ListLoansForm.Designer.cs">
+      <DependentUpon>ListLoansForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Loans\Forms\LoanEditorForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Loans\Forms\LoanEditorForm.Designer.cs">
+      <DependentUpon>LoanEditorForm.cs</DependentUpon>
+    </Compile>
     <Compile Include="LoginForm.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -53,21 +113,52 @@
       <DependentUpon>LoginForm.cs</DependentUpon>
     </Compile>
     <Compile Include="Global\clsGlobal.cs" />
+    <Compile Include="MainForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="MainForm.Designer.cs">
+      <DependentUpon>MainForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="obj\Debug\.NETFramework,Version=v4.8.AssemblyAttributes.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <EmbeddedResource Include="Customers\Controls\CustomerInfoControl.resx">
+      <DependentUpon>CustomerInfoControl.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Customers\Forms\AddCustomer.resx">
+      <DependentUpon>AddCustomer.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Customers\Forms\CustomerInfoForm.resx">
+      <DependentUpon>CustomerInfoForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Customers\Forms\ListCustomersForm.resx">
+      <DependentUpon>ListCustomersForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Fines\Controls\FineInfoControl.resx">
+      <DependentUpon>FineInfoControl.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Loans\Controls\LoanInfoControl.resx">
+      <DependentUpon>LoanInfoControl.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Loans\Forms\ListLoansForm.resx">
+      <DependentUpon>ListLoansForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Loans\Forms\LoanEditorForm.resx">
+      <DependentUpon>LoanEditorForm.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="LoginForm.resx">
       <DependentUpon>LoginForm.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="MainForm.resx">
+      <DependentUpon>MainForm.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>
-      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
       <SubType>Designer</SubType>
     </EmbeddedResource>
-    <Compile Include="Properties\Resources.Designer.cs">
-      <AutoGen>True</AutoGen>
-      <DependentUpon>Resources.resx</DependentUpon>
-      <DesignTime>True</DesignTime>
-    </Compile>
+    <None Include="obj\Debug\DesignTimeResolveAssemblyReferences.cache" />
+    <None Include="obj\Debug\DesignTimeResolveAssemblyReferencesInput.cache" />
+    <None Include="obj\Debug\LibraryManagment.UI.csproj.AssemblyReference.cache" />
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>
@@ -93,6 +184,12 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="Resources\ImageLogin.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="obj\Debug\TempPE\Properties.Resources.Designer.cs.dll" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="bin\Debug\" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
