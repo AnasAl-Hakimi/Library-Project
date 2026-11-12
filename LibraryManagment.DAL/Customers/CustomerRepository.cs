@@ -105,7 +105,7 @@ namespace LibraryManagment.DAL
                 command.Parameters.AddWithValue("@FullName", Customers.FullName);
                 command.Parameters.AddWithValue("@Phone", Customers.Phone);
                 command.Parameters.AddWithValue("@Email", Customers.Email);
-                command.Parameters.AddWithValue("@RegistrationDate", Customers.RegistrationDate);
+                command.Parameters.AddWithValue("@RegistrationDate", DateTime.Now);
                 command.Parameters.AddWithValue("@IsActive", Customers.IsActive);
                 try
                 {

@@ -38,6 +38,8 @@
             this.lEmail = new System.Windows.Forms.Label();
             this.lbRegistrationDate = new System.Windows.Forms.Label();
             this.lPhone = new System.Windows.Forms.Label();
+            this.label6 = new System.Windows.Forms.Label();
+            this.lIsActive = new System.Windows.Forms.Label();
             this.SuspendLayout();
             // 
             // label1
@@ -140,11 +142,33 @@
             this.lPhone.Size = new System.Drawing.Size(0, 26);
             this.lPhone.TabIndex = 9;
             // 
-            // usCustomerInfo
+            // label6
+            // 
+            this.label6.AutoSize = true;
+            this.label6.Font = new System.Drawing.Font("Microsoft Sans Serif", 12.8F);
+            this.label6.Location = new System.Drawing.Point(417, 172);
+            this.label6.Name = "label6";
+            this.label6.Size = new System.Drawing.Size(101, 26);
+            this.label6.TabIndex = 10;
+            this.label6.Text = "Is Active:";
+            // 
+            // lIsActive
+            // 
+            this.lIsActive.AutoSize = true;
+            this.lIsActive.Font = new System.Drawing.Font("Microsoft Sans Serif", 12.8F);
+            this.lIsActive.Location = new System.Drawing.Point(536, 172);
+            this.lIsActive.Name = "lIsActive";
+            this.lIsActive.Size = new System.Drawing.Size(51, 26);
+            this.lIsActive.TabIndex = 11;
+            this.lIsActive.Text = "Yes";
+            // 
+            // CustomerInfoControl
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.White;
+            this.Controls.Add(this.lIsActive);
+            this.Controls.Add(this.label6);
             this.Controls.Add(this.lPhone);
             this.Controls.Add(this.lbRegistrationDate);
             this.Controls.Add(this.lEmail);
@@ -155,9 +179,8 @@
             this.Controls.Add(this.label3);
             this.Controls.Add(this.label2);
             this.Controls.Add(this.label1);
-            this.Name = "usCustomerInfo";
-            this.Size = new System.Drawing.Size(835, 244);
-            this.Load += new System.EventHandler(this.usCustomerInfo_Load);
+            this.Name = "CustomerInfoControl";
+            this.Size = new System.Drawing.Size(843, 244);
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -175,5 +198,7 @@
         private System.Windows.Forms.Label lEmail;
         private System.Windows.Forms.Label lbRegistrationDate;
         private System.Windows.Forms.Label lPhone;
+        private System.Windows.Forms.Label label6;
+        private System.Windows.Forms.Label lIsActive;
     }
 }

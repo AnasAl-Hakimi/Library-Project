@@ -55,7 +55,7 @@ namespace LibraryManagment.UI.Customers.Forms
 
         private void button1_Click(object sender, EventArgs e)
         {
-            AddCustomerForm addCustomerForm = new AddCustomerForm();
+            AddUpdateCustomerForm addCustomerForm = new AddUpdateCustomerForm();
             addCustomerForm.Show();
         }
 
@@ -109,6 +109,32 @@ namespace LibraryManagment.UI.Customers.Forms
 
             _dtListCustomer.DefaultView.RowFilter = string.Format("{0} LIKE '{1}%'", stringColumn, txtFilter.Text);
             lRecordCustomers.Text = dgvListCustomers.Rows.Count.ToString();
+        }
+
+        private void addCustomerToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            AddUpdateCustomerForm addCustomerForm = new AddUpdateCustomerForm();
+            addCustomerForm.Show();
+        }
+
+        private void showDetailsToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            int CustomerID = (int)dgvListCustomers.CurrentRow.Cells[0].Value;
+            CustomerInfoForm customerInfoForm = new CustomerInfoForm(CustomerID);
+            customerInfoForm.Show();
+        }
+
+        private void editCustomerToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            int CustomerID = (int)dgvListCustomers.CurrentRow.Cells[0].Value;
+            AddUpdateCustomerForm addCustomerForm = new AddUpdateCustomerForm(CustomerID);
+            addCustomerForm.Show();
+        }
+
+        private void sendEmailToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            MessageBox.Show("The feature is not implement yet", "Not ready", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+
         }
     }
 }
