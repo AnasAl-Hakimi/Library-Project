@@ -63,15 +63,16 @@ namespace LibraryManagment.UI.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-<<<<<<< HEAD
         internal static System.Drawing.Bitmap ImageLogin {
             get {
                 object obj = ResourceManager.GetObject("ImageLogin", resourceCulture);
-=======
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+
         internal static System.Drawing.Bitmap ProjectLogo {
             get {
                 object obj = ResourceManager.GetObject("ProjectLogo", resourceCulture);
->>>>>>> dd9078b3b293df57b767b69542f9a35466eb662b
                 return ((System.Drawing.Bitmap)(obj));
             }
         }

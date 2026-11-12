@@ -104,7 +104,7 @@
             // 
             // panel1
             // 
-            this.panel1.BackgroundImage = global::LibraryManagment.UI.Properties.Resources.ImageLogin;
+         //   this.panel1.BackgroundImage = global::LibraryManagment.UI.Properties.Resources.ImageLogin;
             this.panel1.Dock = System.Windows.Forms.DockStyle.Left;
             this.panel1.Location = new System.Drawing.Point(0, 0);
             this.panel1.Name = "panel1";

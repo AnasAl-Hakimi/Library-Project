@@ -16,11 +16,7 @@ namespace LibraryManagment.UI
         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
-<<<<<<< HEAD
             Application.Run(new LoginForm());
-=======
-            Application.Run(new MainForm());
->>>>>>> dd9078b3b293df57b767b69542f9a35466eb662b
         }
     }
 }
