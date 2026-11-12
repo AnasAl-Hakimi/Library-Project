@@ -1,6 +1,6 @@
 ﻿namespace LibraryManagment.UI.Customers.Forms
 {
-    partial class AddCustomer
+    partial class AddCustomerForm
     {
         /// <summary>
         /// Required designer variable.

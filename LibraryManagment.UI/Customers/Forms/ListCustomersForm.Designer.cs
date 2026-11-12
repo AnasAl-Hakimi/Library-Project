@@ -47,6 +47,7 @@
             this.txtFilter = new System.Windows.Forms.TextBox();
             this.cbFilter = new System.Windows.Forms.ComboBox();
             this.lbFilterby = new System.Windows.Forms.Label();
+            this.cbIsActive = new System.Windows.Forms.ComboBox();
             this.panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvListCustomers)).BeginInit();
             this.contextMenuStrip1.SuspendLayout();
@@ -167,6 +168,7 @@
             this.button1.TabIndex = 35;
             this.button1.Text = "Add";
             this.button1.UseVisualStyleBackColor = false;
+            this.button1.Click += new System.EventHandler(this.button1_Click);
             // 
             // label2
             // 
@@ -196,6 +198,8 @@
             this.txtFilter.Size = new System.Drawing.Size(239, 24);
             this.txtFilter.TabIndex = 40;
             this.txtFilter.Visible = false;
+            this.txtFilter.TextChanged += new System.EventHandler(this.txtFilter_TextChanged);
+            this.txtFilter.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.txtFilter_KeyPress);
             // 
             // cbFilter
             // 
@@ -203,12 +207,13 @@
             this.cbFilter.FormattingEnabled = true;
             this.cbFilter.Items.AddRange(new object[] {
             "None",
-            "Customer ID",
-            "Full Name"});
+            "Full Name",
+            "Is Active"});
             this.cbFilter.Location = new System.Drawing.Point(116, 169);
             this.cbFilter.Name = "cbFilter";
             this.cbFilter.Size = new System.Drawing.Size(196, 24);
             this.cbFilter.TabIndex = 39;
+            this.cbFilter.SelectedIndexChanged += new System.EventHandler(this.cbFilter_SelectedIndexChanged);
             // 
             // lbFilterby
             // 
@@ -221,11 +226,25 @@
             this.lbFilterby.TabIndex = 38;
             this.lbFilterby.Text = "Filter by:";
             // 
+            // cbIsActive
+            // 
+            this.cbIsActive.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cbIsActive.FormattingEnabled = true;
+            this.cbIsActive.Items.AddRange(new object[] {
+            "None",
+            "Yes",
+            "No"});
+            this.cbIsActive.Location = new System.Drawing.Point(328, 169);
+            this.cbIsActive.Name = "cbIsActive";
+            this.cbIsActive.Size = new System.Drawing.Size(117, 24);
+            this.cbIsActive.TabIndex = 42;
+            // 
             // ListCustomersForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(1151, 597);
+            this.Controls.Add(this.cbIsActive);
             this.Controls.Add(this.txtFilter);
             this.Controls.Add(this.cbFilter);
             this.Controls.Add(this.lbFilterby);
@@ -237,6 +256,7 @@
             this.Controls.Add(this.btnLogin);
             this.Name = "ListCustomersForm";
             this.Text = "List Customers";
+            this.Load += new System.EventHandler(this.ListCustomersForm_Load);
             this.panel1.ResumeLayout(false);
             this.panel1.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvListCustomers)).EndInit();
@@ -266,5 +286,6 @@
         private System.Windows.Forms.ToolStripMenuItem borrowToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem returnToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem showDetailsToolStripMenuItem;
+        private System.Windows.Forms.ComboBox cbIsActive;
     }
 }

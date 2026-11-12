@@ -10,9 +10,9 @@ using System.Windows.Forms;
 
 namespace LibraryManagment.UI.Customers.Forms
 {
-    public partial class AddCustomer : Form
+    public partial class AddCustomerForm : Form
     {
-        public AddCustomer()
+        public AddCustomerForm()
         {
             InitializeComponent();
         }
