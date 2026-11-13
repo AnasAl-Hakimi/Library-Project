@@ -1,4 +1,6 @@
-﻿using System;
+﻿using LibraryManagment.DTO;
+using LibraryManagment.UI.Customers.Controls;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -12,9 +14,15 @@ namespace LibraryManagment.UI.Customers.Forms
 {
     public partial class CustomerInfoForm : Form
     {
-        public CustomerInfoForm()
+
+        public CustomerInfoForm(int customerID)
         {
             InitializeComponent();
+        }
+
+        private void CustomerInfoForm_Load(object sender, EventArgs e)
+        {
+            //CustomerInfoControl1.LoadInfo(_CustomerID);
         }
     }
 }
