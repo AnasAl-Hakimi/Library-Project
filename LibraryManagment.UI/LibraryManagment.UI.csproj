@@ -52,11 +52,11 @@
     <Compile Include="Customers\Controls\CustomerInfoControl.Designer.cs">
       <DependentUpon>CustomerInfoControl.cs</DependentUpon>
     </Compile>
-    <Compile Include="Customers\Forms\AddCustomer.cs">
+    <Compile Include="Customers\Forms\AddUpdateCustomerForm.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="Customers\Forms\AddCustomer.Designer.cs">
-      <DependentUpon>AddCustomer.cs</DependentUpon>
+    <Compile Include="Customers\Forms\AddUpdateCustomerForm.Designer.cs">
+      <DependentUpon>AddUpdateCustomerForm.cs</DependentUpon>
     </Compile>
     <Compile Include="Customers\Forms\CustomerInfoForm.cs">
       <SubType>Form</SubType>
@@ -125,8 +125,8 @@
     <EmbeddedResource Include="Customers\Controls\CustomerInfoControl.resx">
       <DependentUpon>CustomerInfoControl.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Customers\Forms\AddCustomer.resx">
-      <DependentUpon>AddCustomer.cs</DependentUpon>
+    <EmbeddedResource Include="Customers\Forms\AddUpdateCustomerForm.resx">
+      <DependentUpon>AddUpdateCustomerForm.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Customers\Forms\CustomerInfoForm.resx">
       <DependentUpon>CustomerInfoForm.cs</DependentUpon>
