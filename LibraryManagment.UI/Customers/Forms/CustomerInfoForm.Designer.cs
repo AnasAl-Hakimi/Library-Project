@@ -47,7 +47,7 @@
             this.btnCancel.Font = new System.Drawing.Font("Microsoft Sans Serif", 13.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnCancel.ForeColor = System.Drawing.SystemColors.ControlText;
             this.btnCancel.Location = new System.Drawing.Point(495, 403);
-            this.btnCancel.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.btnCancel.Margin = new System.Windows.Forms.Padding(2);
             this.btnCancel.Name = "btnCancel";
             this.btnCancel.Size = new System.Drawing.Size(161, 37);
             this.btnCancel.TabIndex = 30;
@@ -60,7 +60,7 @@
             this.panel1.Controls.Add(this.label1);
             this.panel1.Dock = System.Windows.Forms.DockStyle.Top;
             this.panel1.Location = new System.Drawing.Point(0, 0);
-            this.panel1.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.panel1.Margin = new System.Windows.Forms.Padding(2);
             this.panel1.Name = "panel1";
             this.panel1.Size = new System.Drawing.Size(665, 88);
             this.panel1.TabIndex = 31;
@@ -82,7 +82,7 @@
             this.dgvCustomerBorrow.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvCustomerBorrow.ContextMenuStrip = this.contextMenuStrip1;
             this.dgvCustomerBorrow.Location = new System.Drawing.Point(10, 281);
-            this.dgvCustomerBorrow.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.dgvCustomerBorrow.Margin = new System.Windows.Forms.Padding(2);
             this.dgvCustomerBorrow.Name = "dgvCustomerBorrow";
             this.dgvCustomerBorrow.RowHeadersWidth = 51;
             this.dgvCustomerBorrow.RowTemplate.Height = 24;
@@ -113,7 +113,7 @@
             this.Controls.Add(this.panel1);
             this.Controls.Add(this.btnCancel);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedToolWindow;
-            this.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.Margin = new System.Windows.Forms.Padding(2);
             this.Name = "CustomerInfoForm";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Customer Info";
