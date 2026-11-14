@@ -46,6 +46,30 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Book Copies\Controls\BookCopiesInfoControl.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Book Copies\Controls\BookCopiesInfoControl.Designer.cs">
+      <DependentUpon>BookCopiesInfoControl.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Book Copies\Forms\frmListBookCopies.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Book Copies\Forms\frmListBookCopies.Designer.cs">
+      <DependentUpon>frmListBookCopies.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Books\Controls\BookInfoControl.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Books\Controls\BookInfoControl.Designer.cs">
+      <DependentUpon>BookInfoControl.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Books\Forms\frmListBooks.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Books\Forms\frmListBooks.Designer.cs">
+      <DependentUpon>frmListBooks.cs</DependentUpon>
+    </Compile>
     <Compile Include="Customers\Controls\CustomerInfoControl.cs">
       <SubType>UserControl</SubType>
     </Compile>
@@ -122,6 +146,18 @@
     <Compile Include="obj\Debug\.NETFramework,Version=v4.8.AssemblyAttributes.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <EmbeddedResource Include="Book Copies\Controls\BookCopiesInfoControl.resx">
+      <DependentUpon>BookCopiesInfoControl.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Book Copies\Forms\frmListBookCopies.resx">
+      <DependentUpon>frmListBookCopies.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Books\Controls\BookInfoControl.resx">
+      <DependentUpon>BookInfoControl.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Books\Forms\frmListBooks.resx">
+      <DependentUpon>frmListBooks.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Customers\Controls\CustomerInfoControl.resx">
       <DependentUpon>CustomerInfoControl.cs</DependentUpon>
     </EmbeddedResource>
