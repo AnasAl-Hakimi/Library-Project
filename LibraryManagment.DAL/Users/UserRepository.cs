@@ -64,12 +64,13 @@ namespace LibraryManagment.DAL
                     {
                         if (reader.Read())
                         {
-                            User.UserID = (int)reader["UserID"];
-                            User.FullName = (string)reader["FullName"];
-                            User.Username = (string)reader["Username"];
-                            User.PasswordHash = (string)reader["PasswordHash"];
-                            User.Role = (string)reader["Role"];
-                            User.IsActive = (bool)reader["IsActive"];
+                            User = new UserDTO();
+                            User.UserID = Convert.ToInt32(reader["UserID"]);
+                            User.FullName = reader["FullName"].ToString();
+                            User.Username = reader["Username"].ToString();
+                            User.PasswordHash = reader["PasswordHash"].ToString();
+                            User.Role = reader["Role"].ToString();
+                            User.IsActive = Convert.ToBoolean(reader["IsActive"]);
                         }
                     }
                 }
@@ -97,17 +98,19 @@ namespace LibraryManagment.DAL
                     {
                         if (reader.Read())
                         {
-                            User.UserID = (int)reader["UserID"];
-                            User.FullName = (string)reader["FullName"];
-                            User.Username = (string)reader["Username"];
-                            User.PasswordHash = (string)reader["PasswordHash"];
-                            User.Role = (string)reader["Role"];
-                            User.IsActive = (bool)reader["IsActive"];
+                            User = new UserDTO();
+                            User.UserID = Convert.ToInt32(reader["UserID"]);
+                            User.FullName = reader["FullName"].ToString();
+                            User.Username = reader["Username"].ToString();
+                            User.PasswordHash = reader["PasswordHash"].ToString();
+                            User.Role = reader["Role"].ToString();
+                            User.IsActive = Convert.ToBoolean(reader["IsActive"]);
                         }
                     }
                 }
-                catch (Exception)
+                catch (Exception ex)
                 {
+                    Console.WriteLine(ex.Message); // أو MessageBox.Show(ex.Message);
                     throw;
                 }
             }

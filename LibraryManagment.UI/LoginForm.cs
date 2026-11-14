@@ -57,8 +57,9 @@ namespace LibraryManagment.UI
                 errorProvider1.SetError(btnLogin, null);
 
             string UserName = txtUserName.Text.Trim();
-            string PasswordHash = clsGlobal.ComputeHash(txtPassword.Text.Trim());
-            
+            //string PasswordHash = clsGlobal.ComputeHash(txtPassword.Text.Trim());
+           string PasswordHash = txtPassword.Text.Trim();
+
             UserDTO User = UserService.GetUserByUsernameAndPassword(UserName,PasswordHash);
 
             if (User != null)
@@ -77,9 +78,9 @@ namespace LibraryManagment.UI
 
                 clsGlobal.CurrentUser = User;
 
-                //MainForm frm = new MainForm(this);
+                MainForm frm = new MainForm();
                 this.Hide();
-                //MainForm.Show();
+                frm.Show();
             
             }
             else

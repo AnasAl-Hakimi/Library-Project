@@ -11,6 +11,5 @@ namespace LibraryManagment.DAL
 
         // Database Connection String 
         public static string ConnectionString = ConfigurationManager.ConnectionStrings["MyDbConnection"].ConnectionString;
-
     }
 }
