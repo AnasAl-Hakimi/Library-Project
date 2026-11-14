@@ -30,27 +30,27 @@
         {
             this.menuStripMain = new System.Windows.Forms.MenuStrip();
             this.loanToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.booksToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.customersToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.finesToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.usersToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.settingsToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.logoutToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.addToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.listToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.booksToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.addToolStripMenuItem1 = new System.Windows.Forms.ToolStripMenuItem();
-            this.listToolStripMenuItem1 = new System.Windows.Forms.ToolStripMenuItem();
             this.addToolStripMenuItem2 = new System.Windows.Forms.ToolStripMenuItem();
             this.listToolStripMenuItem2 = new System.Windows.Forms.ToolStripMenuItem();
+            this.listToolStripMenuItem1 = new System.Windows.Forms.ToolStripMenuItem();
             this.listToolStripMenuItem3 = new System.Windows.Forms.ToolStripMenuItem();
+            this.customersToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.listToolStripMenuItem4 = new System.Windows.Forms.ToolStripMenuItem();
+            this.finesToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.addToolStripMenuItem3 = new System.Windows.Forms.ToolStripMenuItem();
             this.listToolStripMenuItem5 = new System.Windows.Forms.ToolStripMenuItem();
+            this.usersToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.addToolStripMenuItem4 = new System.Windows.Forms.ToolStripMenuItem();
             this.listToolStripMenuItem6 = new System.Windows.Forms.ToolStripMenuItem();
+            this.settingsToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.applicationToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.changePasswordToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.aboutToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.logoutToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.lblTitle = new System.Windows.Forms.Label();
             this.pbLogo = new System.Windows.Forms.PictureBox();
             this.menuStripMain.SuspendLayout();
@@ -83,57 +83,6 @@
             this.loanToolStripMenuItem.Size = new System.Drawing.Size(97, 46);
             this.loanToolStripMenuItem.Text = "Loan";
             // 
-            // booksToolStripMenuItem
-            // 
-            this.booksToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.addToolStripMenuItem1,
-            this.listToolStripMenuItem1});
-            this.booksToolStripMenuItem.Name = "booksToolStripMenuItem";
-            this.booksToolStripMenuItem.Size = new System.Drawing.Size(112, 46);
-            this.booksToolStripMenuItem.Text = "Books";
-            // 
-            // customersToolStripMenuItem
-            // 
-            this.customersToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.listToolStripMenuItem4});
-            this.customersToolStripMenuItem.Name = "customersToolStripMenuItem";
-            this.customersToolStripMenuItem.Size = new System.Drawing.Size(176, 46);
-            this.customersToolStripMenuItem.Text = "Customers";
-            // 
-            // finesToolStripMenuItem
-            // 
-            this.finesToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.addToolStripMenuItem3,
-            this.listToolStripMenuItem5});
-            this.finesToolStripMenuItem.Name = "finesToolStripMenuItem";
-            this.finesToolStripMenuItem.Size = new System.Drawing.Size(100, 46);
-            this.finesToolStripMenuItem.Text = "Fines";
-            // 
-            // usersToolStripMenuItem
-            // 
-            this.usersToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.addToolStripMenuItem4,
-            this.listToolStripMenuItem6});
-            this.usersToolStripMenuItem.Name = "usersToolStripMenuItem";
-            this.usersToolStripMenuItem.Size = new System.Drawing.Size(104, 46);
-            this.usersToolStripMenuItem.Text = "Users";
-            // 
-            // settingsToolStripMenuItem
-            // 
-            this.settingsToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.applicationToolStripMenuItem,
-            this.changePasswordToolStripMenuItem,
-            this.aboutToolStripMenuItem});
-            this.settingsToolStripMenuItem.Name = "settingsToolStripMenuItem";
-            this.settingsToolStripMenuItem.Size = new System.Drawing.Size(141, 46);
-            this.settingsToolStripMenuItem.Text = "Settings";
-            // 
-            // logoutToolStripMenuItem
-            // 
-            this.logoutToolStripMenuItem.Name = "logoutToolStripMenuItem";
-            this.logoutToolStripMenuItem.Size = new System.Drawing.Size(128, 46);
-            this.logoutToolStripMenuItem.Text = "Logout";
-            // 
             // addToolStripMenuItem
             // 
             this.addToolStripMenuItem.Name = "addToolStripMenuItem";
@@ -146,6 +95,15 @@
             this.listToolStripMenuItem.Size = new System.Drawing.Size(152, 46);
             this.listToolStripMenuItem.Text = "List";
             // 
+            // booksToolStripMenuItem
+            // 
+            this.booksToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.addToolStripMenuItem1,
+            this.listToolStripMenuItem1});
+            this.booksToolStripMenuItem.Name = "booksToolStripMenuItem";
+            this.booksToolStripMenuItem.Size = new System.Drawing.Size(112, 46);
+            this.booksToolStripMenuItem.Text = "Books";
+            // 
             // addToolStripMenuItem1
             // 
             this.addToolStripMenuItem1.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
@@ -154,14 +112,6 @@
             this.addToolStripMenuItem1.Name = "addToolStripMenuItem1";
             this.addToolStripMenuItem1.Size = new System.Drawing.Size(188, 46);
             this.addToolStripMenuItem1.Text = "Book";
-            // 
-            // listToolStripMenuItem1
-            // 
-            this.listToolStripMenuItem1.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.listToolStripMenuItem3});
-            this.listToolStripMenuItem1.Name = "listToolStripMenuItem1";
-            this.listToolStripMenuItem1.Size = new System.Drawing.Size(188, 46);
-            this.listToolStripMenuItem1.Text = "Copies";
             // 
             // addToolStripMenuItem2
             // 
@@ -175,17 +125,42 @@
             this.listToolStripMenuItem2.Size = new System.Drawing.Size(152, 46);
             this.listToolStripMenuItem2.Text = "List";
             // 
+            // listToolStripMenuItem1
+            // 
+            this.listToolStripMenuItem1.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.listToolStripMenuItem3});
+            this.listToolStripMenuItem1.Name = "listToolStripMenuItem1";
+            this.listToolStripMenuItem1.Size = new System.Drawing.Size(188, 46);
+            this.listToolStripMenuItem1.Text = "Copies";
+            // 
             // listToolStripMenuItem3
             // 
             this.listToolStripMenuItem3.Name = "listToolStripMenuItem3";
             this.listToolStripMenuItem3.Size = new System.Drawing.Size(143, 46);
             this.listToolStripMenuItem3.Text = "List";
             // 
+            // customersToolStripMenuItem
+            // 
+            this.customersToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.listToolStripMenuItem4});
+            this.customersToolStripMenuItem.Name = "customersToolStripMenuItem";
+            this.customersToolStripMenuItem.Size = new System.Drawing.Size(176, 46);
+            this.customersToolStripMenuItem.Text = "Customers";
+            // 
             // listToolStripMenuItem4
             // 
             this.listToolStripMenuItem4.Name = "listToolStripMenuItem4";
             this.listToolStripMenuItem4.Size = new System.Drawing.Size(143, 46);
             this.listToolStripMenuItem4.Text = "List";
+            // 
+            // finesToolStripMenuItem
+            // 
+            this.finesToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.addToolStripMenuItem3,
+            this.listToolStripMenuItem5});
+            this.finesToolStripMenuItem.Name = "finesToolStripMenuItem";
+            this.finesToolStripMenuItem.Size = new System.Drawing.Size(100, 46);
+            this.finesToolStripMenuItem.Text = "Fines";
             // 
             // addToolStripMenuItem3
             // 
@@ -199,6 +174,15 @@
             this.listToolStripMenuItem5.Size = new System.Drawing.Size(152, 46);
             this.listToolStripMenuItem5.Text = "List";
             // 
+            // usersToolStripMenuItem
+            // 
+            this.usersToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.addToolStripMenuItem4,
+            this.listToolStripMenuItem6});
+            this.usersToolStripMenuItem.Name = "usersToolStripMenuItem";
+            this.usersToolStripMenuItem.Size = new System.Drawing.Size(104, 46);
+            this.usersToolStripMenuItem.Text = "Users";
+            // 
             // addToolStripMenuItem4
             // 
             this.addToolStripMenuItem4.Name = "addToolStripMenuItem4";
@@ -210,6 +194,16 @@
             this.listToolStripMenuItem6.Name = "listToolStripMenuItem6";
             this.listToolStripMenuItem6.Size = new System.Drawing.Size(152, 46);
             this.listToolStripMenuItem6.Text = "List";
+            // 
+            // settingsToolStripMenuItem
+            // 
+            this.settingsToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.applicationToolStripMenuItem,
+            this.changePasswordToolStripMenuItem,
+            this.aboutToolStripMenuItem});
+            this.settingsToolStripMenuItem.Name = "settingsToolStripMenuItem";
+            this.settingsToolStripMenuItem.Size = new System.Drawing.Size(141, 46);
+            this.settingsToolStripMenuItem.Text = "Settings";
             // 
             // applicationToolStripMenuItem
             // 
@@ -228,6 +222,13 @@
             this.aboutToolStripMenuItem.Name = "aboutToolStripMenuItem";
             this.aboutToolStripMenuItem.Size = new System.Drawing.Size(336, 46);
             this.aboutToolStripMenuItem.Text = "About";
+            // 
+            // logoutToolStripMenuItem
+            // 
+            this.logoutToolStripMenuItem.Name = "logoutToolStripMenuItem";
+            this.logoutToolStripMenuItem.Size = new System.Drawing.Size(128, 46);
+            this.logoutToolStripMenuItem.Text = "Logout";
+            this.logoutToolStripMenuItem.Click += new System.EventHandler(this.logoutToolStripMenuItem_Click);
             // 
             // lblTitle
             // 
