@@ -30,7 +30,7 @@ namespace LibraryManagment.UI.Customers.Forms
             _Mode = enMode.AddNew;
         }
 
-        public AddUpdateCustomerForm(int CustomerID)
+        public AddUpdateCustomerForm(int? CustomerID)
         {
             InitializeComponent();
             _Mode = enMode.Update;

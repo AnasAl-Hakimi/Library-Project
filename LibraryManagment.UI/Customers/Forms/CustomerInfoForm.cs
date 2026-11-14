@@ -14,10 +14,11 @@ namespace LibraryManagment.UI.Customers.Forms
 {
     public partial class CustomerInfoForm : Form
     {
-
-        public CustomerInfoForm(int customerID)
+        int? customerID = null;
+        public CustomerInfoForm(int? customerID)
         {
             InitializeComponent();
+            this.customerID = customerID;
         }
 
         private void CustomerInfoForm_Load(object sender, EventArgs e)

@@ -119,14 +119,14 @@ namespace LibraryManagment.UI.Customers.Forms
 
         private void showDetailsToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            int CustomerID = (int)dgvListCustomers.CurrentRow.Cells[0].Value;
+            int? CustomerID = (int)dgvListCustomers.CurrentRow.Cells[0].Value;
             CustomerInfoForm customerInfoForm = new CustomerInfoForm(CustomerID);
             customerInfoForm.Show();
         }
 
         private void editCustomerToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            int CustomerID = (int)dgvListCustomers.CurrentRow.Cells[0].Value;
+            int? CustomerID = (int)dgvListCustomers.CurrentRow.Cells[0].Value;
             AddUpdateCustomerForm addCustomerForm = new AddUpdateCustomerForm(CustomerID);
             addCustomerForm.Show();
         }
