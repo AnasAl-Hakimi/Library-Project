@@ -23,14 +23,15 @@ namespace LibraryManagment.DAL
                 AuthorName = (string)reader["AuthorName"],
                 PublicationYear = reader["PublicationYear"] == DBNull.Value ? (short?)null : (short)reader["PublicationYear"],
                 Publisher = reader["Publisher"] == DBNull.Value ? null : (string)reader["Publisher"],
-                Description = reader["Description"] == DBNull.Value ? null : (string)reader["Description"]
+                Description = reader["Description"] == DBNull.Value ? null : (string)reader["Description"],
+                ImagePath = reader["ImagePath"] == DBNull.Value ? null : (string)reader["ImagePath"]
             };
         }
 
         public static BookDTO GetByID(int BookID)
         {
             BookDTO Book = null;
-            string query = "SELECT BookID, Title, ISBN, Category, AuthorName, PublicationYear, Publisher, Description FROM Books WHERE BookID=@BookID";
+            string query = "SELECT BookID, Title, ISBN, Category, AuthorName, PublicationYear, Publisher, Description, ImagePath FROM Books WHERE BookID=@BookID";
 
             using (SqlConnection Connection = new SqlConnection(DataAccessSettings.ConnectionString))
             {
@@ -51,7 +52,7 @@ namespace LibraryManagment.DAL
                     }
                     catch (Exception ex)
                     {
-                        throw ex;
+                        throw;
                     }
                 }
             }
@@ -62,7 +63,7 @@ namespace LibraryManagment.DAL
         public static BookDTO GetByISBN(string ISBN)
         {
             BookDTO Book = null;
-            string query = "SELECT BookID, Title, ISBN, Category, AuthorName, PublicationYear, Publisher, Description FROM Books WHERE ISBN=@ISBN";
+            string query = "SELECT BookID, Title, ISBN, Category, AuthorName, PublicationYear, Publisher, Description,ImagePath FROM Books WHERE ISBN=@ISBN";
             using (SqlConnection Connection = new SqlConnection(DataAccessSettings.ConnectionString))
             {
                 using (SqlCommand command = new SqlCommand(query, Connection))
@@ -81,7 +82,7 @@ namespace LibraryManagment.DAL
                     }
                     catch (Exception ex)
                     {
-                        throw ex;
+                        throw ;
                     }
                 }
             }
@@ -93,7 +94,7 @@ namespace LibraryManagment.DAL
             DataTable dt = new DataTable();
 
             string query = @"SELECT BookID, Title, ISBN, Category, AuthorName,
-            PublicationYear, Publisher, Description FROM Books";
+            PublicationYear, Publisher, Description , ImagePath FROM Books";
 
             using (SqlConnection connection = new SqlConnection(DataAccessSettings.ConnectionString))
             {
@@ -114,7 +115,7 @@ namespace LibraryManagment.DAL
                     }
                     catch (Exception ex)
                     {
-                        throw ex;
+                         throw ;
                     }
 
                 }
@@ -128,8 +129,8 @@ namespace LibraryManagment.DAL
         public static int? Add(BookDTO Book)
         {
             int? BookID = null;
-            string query = @"INSERT INTO Books (Title, ISBN, Category, AuthorName, PublicationYear, Publisher, Description) 
-                             VALUES (@Title, @ISBN, @Category, @AuthorName, @PublicationYear, @Publisher, @Description)
+            string query = @"INSERT INTO Books (Title, ISBN, Category, AuthorName, PublicationYear, Publisher, Description, ImagePath) 
+                             VALUES (@Title, @ISBN, @Category, @AuthorName, @PublicationYear, @Publisher, @Description, @ImagePath)
                                     select scope_Identity()";
             using (SqlConnection connection = new SqlConnection(DataAccessSettings.ConnectionString))
             {
@@ -142,6 +143,8 @@ namespace LibraryManagment.DAL
                     command.Parameters.AddWithValue("@PublicationYear", (object)Book.PublicationYear ?? DBNull.Value);
                     command.Parameters.AddWithValue("@Publisher", (object)Book.Publisher ?? DBNull.Value);
                     command.Parameters.AddWithValue("@Description", (object)Book.Description ?? DBNull.Value);
+                    command.Parameters.AddWithValue("@ImagePath", (object)Book.ImagePath ?? DBNull.Value);
+                    command.Parameters.AddWithValue("@ImagePath", (object)Book.ImagePath ?? DBNull.Value);
 
                     connection.Open();
                     object result = command.ExecuteScalar();
@@ -160,12 +163,11 @@ namespace LibraryManagment.DAL
             int IsUpdated = 0;
             string query = @"UPDATE Books SET Title=@Title, ISBN=@ISBN, Category=@Category,
                              AuthorName=@AuthorName, PublicationYear=@PublicationYear,
-                             Publisher=@Publisher, Description=@Description WHERE BookID=@BookID";
+                             Publisher=@Publisher, Description=@Description, ImagePath=@ImagePath WHERE BookID=@BookID";
             using (SqlConnection connection = new SqlConnection(DataAccessSettings.ConnectionString))
             {
                 using (SqlCommand command = new SqlCommand(query, connection))
                 {
-                    command.Parameters.AddWithValue("@BookID", Book.BookID);
                     command.Parameters.AddWithValue("@Title", Book.Title);
                     command.Parameters.AddWithValue("@ISBN", (object)Book.ISBN ?? DBNull.Value);
                     command.Parameters.AddWithValue("@Category", (byte)Book.Category);
@@ -173,18 +175,12 @@ namespace LibraryManagment.DAL
                     command.Parameters.AddWithValue("@PublicationYear", (object)Book.PublicationYear ?? DBNull.Value);
                     command.Parameters.AddWithValue("@Publisher", (object)Book.Publisher ?? DBNull.Value);
                     command.Parameters.AddWithValue("@Description", (object)Book.Description ?? DBNull.Value);
+                    command.Parameters.AddWithValue("@ImagePath", (object)Book.ImagePath ?? DBNull.Value);
+                    command.Parameters.AddWithValue("@BookID", Book.BookID);
 
-                    try
-                    {
-                        connection.Open();
-                        IsUpdated = command.ExecuteNonQuery();
-                    }
-                    catch (Exception)
-                    {
-                        return false;
-                    }
+                    connection.Open();
+                    IsUpdated = command.ExecuteNonQuery();
                 }
-
             }
             return IsUpdated > 0;
         }
@@ -203,7 +199,7 @@ namespace LibraryManagment.DAL
                         connection.Open();
                         IsDeleted = command.ExecuteNonQuery();
                     }
-                    catch (Exception)
+                    catch (Exception ex)
                     {
                         return false;
                     }
