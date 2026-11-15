@@ -33,6 +33,7 @@
             this.addToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.listToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.booksToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+
             this.ListBooksTSMI = new System.Windows.Forms.ToolStripMenuItem();
             this.AddBookTSMI = new System.Windows.Forms.ToolStripMenuItem();
             this.ListBookCopiesTSMI = new System.Windows.Forms.ToolStripMenuItem();
@@ -93,16 +94,7 @@
             this.listToolStripMenuItem.Name = "listToolStripMenuItem";
             this.listToolStripMenuItem.Size = new System.Drawing.Size(152, 46);
             this.listToolStripMenuItem.Text = "List";
-            // 
-            // booksToolStripMenuItem
-            // 
-            this.booksToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.ListBooksTSMI,
-            this.ListBookCopiesTSMI});
-            this.booksToolStripMenuItem.Name = "booksToolStripMenuItem";
-            this.booksToolStripMenuItem.Size = new System.Drawing.Size(112, 46);
-            this.booksToolStripMenuItem.Text = "Books";
-            // 
+            //
             // ListBooksTSMI
             // 
             this.ListBooksTSMI.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
@@ -134,6 +126,12 @@
             this.AddBookCopyTSMI.Size = new System.Drawing.Size(180, 46);
             this.AddBookCopyTSMI.Text = "Add";
             this.AddBookCopyTSMI.Click += new System.EventHandler(this.AddBookCopyTSMI_Click);
+          
+            this.customersToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.listToolStripMenuItem4});
+            this.customersToolStripMenuItem.Name = "customersToolStripMenuItem";
+            this.customersToolStripMenuItem.Size = new System.Drawing.Size(176, 46);
+            this.customersToolStripMenuItem.Text = "Customers";
             // 
             // customersToolStripMenuItem
             // 

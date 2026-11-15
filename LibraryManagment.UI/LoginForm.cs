@@ -79,9 +79,11 @@ namespace LibraryManagment.UI
                 clsGlobal.CurrentUser = User;
 
                 MainForm frm = new MainForm();
-                frm.Show();
+
                 this.Hide();
-            
+                frm.ShowDialog();
+                this.Close();
+                Application.Exit();
             }
             else
             {
@@ -90,6 +92,11 @@ namespace LibraryManagment.UI
                 //clsGlobal.CreateEventLogForFailedLogin("Invalid username or password");
             }
 
+        }
+
+        private void btnClose_Click(object sender, EventArgs e)
+        {
+            this.Close();
         }
     }
 }

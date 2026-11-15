@@ -46,7 +46,7 @@ namespace LibraryManagment.UI
 
         private void logoutToolStripMenuItem_Click(object sender, EventArgs e)
         {
-
+            Application.Restart();
         }
     }
 }
