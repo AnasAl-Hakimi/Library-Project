@@ -52,13 +52,11 @@
     <Compile Include="Book Copies\Controls\BookCopiesInfoControl.Designer.cs">
       <DependentUpon>BookCopiesInfoControl.cs</DependentUpon>
     </Compile>
-<<<<<<< HEAD
     <Compile Include="Book Copies\Forms\frmListBookCopies.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="Book Copies\Forms\frmListBookCopies.Designer.cs">
       <DependentUpon>frmListBookCopies.cs</DependentUpon>
-=======
+
     <Compile Include="Book Copies\Forms\EditorBookCopyForm.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -84,13 +82,10 @@
     <Compile Include="Books\Controls\BookInfoControl.Designer.cs">
       <DependentUpon>BookInfoControl.cs</DependentUpon>
     </Compile>
-<<<<<<< HEAD
     <Compile Include="Books\Forms\frmListBooks.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="Books\Forms\frmListBooks.Designer.cs">
       <DependentUpon>frmListBooks.cs</DependentUpon>
-=======
     <Compile Include="Books\Forms\BookEditorForm.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -188,7 +183,6 @@
     <Compile Include="Properties\AssemblyInfo.cs" />
     <EmbeddedResource Include="Book Copies\Controls\BookCopiesInfoControl.resx">
       <DependentUpon>BookCopiesInfoControl.cs</DependentUpon>
-<<<<<<< HEAD
     </EmbeddedResource>
     <EmbeddedResource Include="Book Copies\Forms\frmListBookCopies.resx">
       <DependentUpon>frmListBookCopies.cs</DependentUpon>
