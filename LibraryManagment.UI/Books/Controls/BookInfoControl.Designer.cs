@@ -1,6 +1,6 @@
 ﻿namespace LibraryManagment.UI.Books.Controls
 {
-    partial class BookCopiesInfoControl
+    partial class BookInfoControl
     {
         /// <summary> 
         /// Required designer variable.

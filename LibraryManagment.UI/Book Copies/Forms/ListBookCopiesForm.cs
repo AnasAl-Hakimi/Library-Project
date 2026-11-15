@@ -1,5 +1,6 @@
 ﻿using LibraryManagment.BLL;
 using LibraryManagment.DTO.Enums;
+using LibraryManagment.UI.Books.Forms;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -12,11 +13,11 @@ using System.Windows.Forms;
 
 namespace LibraryManagment.UI.Book_Copies.Forms
 {
-    public partial class frmListBookCopies : Form
+    public partial class ListBookCopiesForm : Form
     {
         private DataTable _dtBookCopies = BookCopyService.GetAllBookCopies();
 
-        public frmListBookCopies()
+        public ListBookCopiesForm()
         {
             InitializeComponent();
         }
@@ -55,5 +56,35 @@ namespace LibraryManagment.UI.Book_Copies.Forms
             this.Close();
         }
 
+        private void pbAddBookCopy_Click(object sender, EventArgs e)
+        {
+            EditorBookCopyForm frm = new EditorBookCopyForm();
+            frm.ShowDialog();
+        }
+
+        private void AddTSMI_Click(object sender, EventArgs e)
+        {
+            EditorBookCopyForm frm = new EditorBookCopyForm();
+            frm.ShowDialog();
+        }
+
+        private void EditTSMI_Click(object sender, EventArgs e)
+        {
+            int BookCopyID = (int)dgvBookCopies.CurrentRow.Cells[0].Value;
+            EditorBookCopyForm frm = new EditorBookCopyForm(BookCopyID);
+            frm.ShowDialog();
+        }
+
+        private void DeleteTSMI_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void ShowTSMI_Click(object sender, EventArgs e)
+        {
+            int BookCopyID = (int)dgvBookCopies.CurrentRow.Cells[0].Value;
+            BookCopyInfoForm frm = new BookCopyInfoForm(BookCopyID);
+            frm.ShowDialog();
+        }
     }
 }
