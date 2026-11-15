@@ -58,20 +58,20 @@ namespace LibraryManagment.UI.Book_Copies.Forms
 
         private void pbAddBookCopy_Click(object sender, EventArgs e)
         {
-            EditorBookCopyForm frm = new EditorBookCopyForm();
+            BookCopyEditorForm frm = new BookCopyEditorForm();
             frm.ShowDialog();
         }
 
         private void AddTSMI_Click(object sender, EventArgs e)
         {
-            EditorBookCopyForm frm = new EditorBookCopyForm();
+            BookCopyEditorForm frm = new BookCopyEditorForm();
             frm.ShowDialog();
         }
 
         private void EditTSMI_Click(object sender, EventArgs e)
         {
             int BookCopyID = (int)dgvBookCopies.CurrentRow.Cells[0].Value;
-            EditorBookCopyForm frm = new EditorBookCopyForm(BookCopyID);
+            BookCopyEditorForm frm = new BookCopyEditorForm(BookCopyID);
             frm.ShowDialog();
         }
 
@@ -85,6 +85,11 @@ namespace LibraryManagment.UI.Book_Copies.Forms
             int BookCopyID = (int)dgvBookCopies.CurrentRow.Cells[0].Value;
             BookCopyInfoForm frm = new BookCopyInfoForm(BookCopyID);
             frm.ShowDialog();
+        }
+
+        private void btnCancel_Click_1(object sender, EventArgs e)
+        {
+            this.Close();
         }
     }
 }

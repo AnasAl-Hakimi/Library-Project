@@ -21,5 +21,10 @@ namespace LibraryManagment.UI.Books.Forms
             InitializeComponent();
             _BookID = BookID;
         }
+
+        private void btnCancel_Click(object sender, EventArgs e)
+        {
+            this.Close();
+        }
     }
 }

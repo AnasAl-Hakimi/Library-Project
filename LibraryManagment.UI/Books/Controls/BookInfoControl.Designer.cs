@@ -1,10 +1,6 @@
 ﻿namespace LibraryManagment.UI.Books.Controls
 {
-<<<<<<< HEAD
-    partial class BookCopiesInfoControl
-=======
     partial class BookInfoControl
->>>>>>> Recovered-Work
     {
         /// <summary> 
         /// Required designer variable.
@@ -39,7 +35,7 @@
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.Name = "BookInfoControl";
-            this.Size = new System.Drawing.Size(517, 180);
+            this.Size = new System.Drawing.Size(222, 172);
             this.ResumeLayout(false);
 
         }

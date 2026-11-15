@@ -10,7 +10,7 @@ using System.Windows.Forms;
 
 namespace LibraryManagment.UI.Book_Copies.Forms
 {
-    public partial class EditorBookCopyForm : Form
+    public partial class BookCopyEditorForm : Form
     {
         private int? _BookCopyID = null;
         enum enMode
@@ -20,18 +20,23 @@ namespace LibraryManagment.UI.Book_Copies.Forms
         }
         enMode _Mode = enMode.AddNew;
 
-        public EditorBookCopyForm()
+        public BookCopyEditorForm()
         {
             InitializeComponent();
             _Mode = enMode.AddNew;
         }
 
-        public EditorBookCopyForm(int BookCopyID)
+        public BookCopyEditorForm(int BookCopyID)
         {
             InitializeComponent();
             _BookCopyID = BookCopyID;
             _Mode = enMode.Update;
 
+        }
+
+        private void btnCancel_Click(object sender, EventArgs e)
+        {
+            this.Close();
         }
     }
 }

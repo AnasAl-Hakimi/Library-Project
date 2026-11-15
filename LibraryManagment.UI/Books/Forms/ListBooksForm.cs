@@ -55,12 +55,13 @@ namespace LibraryManagment.UI.Books
                 dgvBooks.Columns[5].Width = 120;
 
                 dgvBooks.Columns[6].HeaderText = "Publisher";
-                dgvBooks.Columns[6].Width = 180;
+                dgvBooks.Columns[6].Width = 150;
 
                 dgvBooks.Columns[7].HeaderText = "Description";
-                dgvBooks.Columns[7].Width = 300;
+                dgvBooks.Columns[7].Width = 200;
 
-                dgvBooks.RowTemplate.Height = 30;
+                dgvBooks.Columns[8].HeaderText = "Image Path";
+                dgvBooks.Columns[8].Width = 200;
             }
         }
 

@@ -1,4 +1,7 @@
-﻿using System;
+﻿using LibraryManagment.UI.Book_Copies.Forms;
+using LibraryManagment.UI.Books;
+using LibraryManagment.UI.Books.Forms;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -15,6 +18,35 @@ namespace LibraryManagment.UI
         public MainForm()
         {
             InitializeComponent();
+        }
+
+        private void ListBooksTSMI_Click(object sender, EventArgs e)
+        {
+            ListBooksForm frm = new ListBooksForm();
+            frm.ShowDialog();
+        }
+
+        private void AddBookTSMI_Click(object sender, EventArgs e)
+        {
+            BookEditorForm frm = new BookEditorForm();
+            frm.ShowDialog();
+        }
+
+        private void ListBookCopiesTSMI_Click(object sender, EventArgs e)
+        {
+            ListBookCopiesForm frm = new ListBookCopiesForm();
+            frm.ShowDialog();
+        }
+
+        private void AddBookCopyTSMI_Click(object sender, EventArgs e)
+        {
+            BookCopyEditorForm frm = new BookCopyEditorForm();
+            frm.ShowDialog();
+        }
+
+        private void logoutToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+
         }
     }
 }
