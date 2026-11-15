@@ -1,4 +1,8 @@
+<<<<<<< HEAD
 ﻿namespace LibraryManagment.UI.Book_Copies.Controls
+=======
+﻿namespace LibraryManagment.UI.Books.Controls
+>>>>>>> Recovered-Work
 {
     partial class BookCopiesInfoControl
     {
@@ -30,12 +34,21 @@
         {
             this.SuspendLayout();
             // 
+<<<<<<< HEAD
             // BookCopiesInfoControl
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.Name = "BookCopiesInfoControl";
             this.Size = new System.Drawing.Size(480, 167);
+=======
+            // BookInfoControl
+            // 
+            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
+            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.Name = "BookInfoControl";
+            this.Size = new System.Drawing.Size(517, 180);
+>>>>>>> Recovered-Work
             this.ResumeLayout(false);
 
         }

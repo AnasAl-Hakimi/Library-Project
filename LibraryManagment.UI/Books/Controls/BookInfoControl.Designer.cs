@@ -1,6 +1,10 @@
 ﻿namespace LibraryManagment.UI.Books.Controls
 {
+<<<<<<< HEAD
     partial class BookCopiesInfoControl
+=======
+    partial class BookInfoControl
+>>>>>>> Recovered-Work
     {
         /// <summary> 
         /// Required designer variable.
