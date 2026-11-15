@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
   <PropertyGroup>
@@ -55,8 +55,6 @@
     <Compile Include="Book Copies\Forms\frmListBookCopies.cs">
       <SubType>Form</SubType>
     </Compile>
-      <DependentUpon>frmListBookCopies.cs</DependentUpon>
-
     <Compile Include="Book Copies\Forms\EditorBookCopyForm.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -74,7 +72,6 @@
     </Compile>
     <Compile Include="Book Copies\Forms\ListBookCopiesForm.Designer.cs">
       <DependentUpon>ListBookCopiesForm.cs</DependentUpon>
->>>>>>> Recovered-Work
     </Compile>
     <Compile Include="Books\Controls\BookInfoControl.cs">
       <SubType>UserControl</SubType>
@@ -85,7 +82,6 @@
     <Compile Include="Books\Forms\frmListBooks.cs">
       <SubType>Form</SubType>
     </Compile>
-      <DependentUpon>frmListBooks.cs</DependentUpon>
     <Compile Include="Books\Forms\BookEditorForm.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -103,7 +99,6 @@
     </Compile>
     <Compile Include="Books\Forms\ListBooksForm.Designer.cs">
       <DependentUpon>ListBooksForm.cs</DependentUpon>
->>>>>>> Recovered-Work
     </Compile>
     <Compile Include="Customers\Controls\CustomerInfoControl.cs">
       <SubType>UserControl</SubType>
@@ -185,13 +180,11 @@
       <DependentUpon>BookCopiesInfoControl.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Book Copies\Forms\frmListBookCopies.resx">
-      <DependentUpon>frmListBookCopies.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Books\Controls\BookInfoControl.resx">
       <DependentUpon>BookInfoControl.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Books\Forms\frmListBooks.resx">
-      <DependentUpon>frmListBooks.cs</DependentUpon>
 =======
       <SubType>Designer</SubType>
     </EmbeddedResource>
@@ -216,7 +209,6 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Books\Forms\ListBooksForm.resx">
       <DependentUpon>ListBooksForm.cs</DependentUpon>
->>>>>>> Recovered-Work
     </EmbeddedResource>
     <EmbeddedResource Include="Customers\Controls\CustomerInfoControl.resx">
       <DependentUpon>CustomerInfoControl.cs</DependentUpon>
@@ -288,7 +280,6 @@
     <None Include="Resources\ImageLogin.png" />
   </ItemGroup>
   <ItemGroup>
-    <Content Include="obj\Debug\TempPE\Properties.Resources.Designer.cs.dll" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="bin\Debug\" />
