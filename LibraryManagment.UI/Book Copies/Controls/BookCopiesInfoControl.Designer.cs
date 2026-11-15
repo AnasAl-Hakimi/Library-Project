@@ -1,4 +1,5 @@
 ﻿namespace LibraryManagment.UI.Book_Copies.Controls
+
 {
     partial class BookCopiesInfoControl
     {
@@ -36,6 +37,12 @@
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.Name = "BookCopiesInfoControl";
             this.Size = new System.Drawing.Size(480, 167);
+            // BookInfoControl
+            // 
+            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
+            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.Name = "BookInfoControl";
+            this.Size = new System.Drawing.Size(517, 180);
             this.ResumeLayout(false);
 
         }

@@ -60,6 +60,7 @@
             this.panel1.Controls.Add(this.label1);
             this.panel1.Dock = System.Windows.Forms.DockStyle.Top;
             this.panel1.Location = new System.Drawing.Point(0, 0);
+            this.panel1.Margin = new System.Windows.Forms.Padding(2);
             this.panel1.Name = "panel1";
             this.panel1.Size = new System.Drawing.Size(1151, 108);
             this.panel1.TabIndex = 33;
@@ -81,6 +82,8 @@
             this.btnLogin.Font = new System.Drawing.Font("Microsoft Sans Serif", 13.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnLogin.ForeColor = System.Drawing.SystemColors.ControlText;
             this.btnLogin.Location = new System.Drawing.Point(924, 529);
+            this.btnLogin.Location = new System.Drawing.Point(693, 430);
+            this.btnLogin.Margin = new System.Windows.Forms.Padding(2);
             this.btnLogin.Name = "btnLogin";
             this.btnLogin.Size = new System.Drawing.Size(215, 46);
             this.btnLogin.TabIndex = 32;
@@ -94,6 +97,8 @@
             this.dgvListCustomers.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvListCustomers.ContextMenuStrip = this.contextMenuStrip1;
             this.dgvListCustomers.Location = new System.Drawing.Point(12, 211);
+            this.dgvListCustomers.Location = new System.Drawing.Point(9, 171);
+            this.dgvListCustomers.Margin = new System.Windows.Forms.Padding(2);
             this.dgvListCustomers.Name = "dgvListCustomers";
             this.dgvListCustomers.RowHeadersWidth = 51;
             this.dgvListCustomers.RowTemplate.Height = 24;
@@ -175,6 +180,8 @@
             this.button1.Font = new System.Drawing.Font("Microsoft Sans Serif", 13.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.button1.ForeColor = System.Drawing.SystemColors.ControlText;
             this.button1.Location = new System.Drawing.Point(1012, 155);
+            this.button1.Location = new System.Drawing.Point(759, 126);
+            this.button1.Margin = new System.Windows.Forms.Padding(2);
             this.button1.Name = "button1";
             this.button1.Size = new System.Drawing.Size(127, 46);
             this.button1.TabIndex = 35;
@@ -206,6 +213,8 @@
             // 
             this.txtFilter.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F);
             this.txtFilter.Location = new System.Drawing.Point(328, 169);
+            this.txtFilter.Location = new System.Drawing.Point(246, 137);
+            this.txtFilter.Margin = new System.Windows.Forms.Padding(2);
             this.txtFilter.Name = "txtFilter";
             this.txtFilter.Size = new System.Drawing.Size(239, 24);
             this.txtFilter.TabIndex = 40;
@@ -222,6 +231,8 @@
             "Full Name",
             "Is Active"});
             this.cbFilter.Location = new System.Drawing.Point(116, 169);
+            this.cbFilter.Location = new System.Drawing.Point(87, 137);
+            this.cbFilter.Margin = new System.Windows.Forms.Padding(2);
             this.cbFilter.Name = "cbFilter";
             this.cbFilter.Size = new System.Drawing.Size(196, 24);
             this.cbFilter.TabIndex = 39;
@@ -247,6 +258,8 @@
             "Yes",
             "No"});
             this.cbIsActive.Location = new System.Drawing.Point(328, 169);
+            this.cbIsActive.Location = new System.Drawing.Point(246, 137);
+            this.cbIsActive.Margin = new System.Windows.Forms.Padding(2);
             this.cbIsActive.Name = "cbIsActive";
             this.cbIsActive.Size = new System.Drawing.Size(117, 24);
             this.cbIsActive.TabIndex = 42;
@@ -267,6 +280,7 @@
             this.Controls.Add(this.panel1);
             this.Controls.Add(this.btnLogin);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedToolWindow;
+            this.Margin = new System.Windows.Forms.Padding(2);
             this.Name = "ListCustomersForm";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "List Customers";
