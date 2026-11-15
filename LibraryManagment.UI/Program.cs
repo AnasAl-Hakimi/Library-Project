@@ -1,9 +1,6 @@
-<<<<<<< HEAD
-﻿using LibraryManagment.UI.Books;
-=======
+
 ﻿using LibraryManagment.UI.Book_Copies.Forms;
 using LibraryManagment.UI.Books;
->>>>>>> Recovered-Work
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -22,14 +19,9 @@ namespace LibraryManagment.UI
         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
-<<<<<<< HEAD
-
             Application.Run(new LoginForm());
-          // Application.Run(new frmListBooks());
-=======
-              Application.Run(new LoginForm());
-           // Application.Run(new ListBooksForm());
->>>>>>> Recovered-Work
+      
+            // Application.Run(new ListBooksForm());
 
         }
     }

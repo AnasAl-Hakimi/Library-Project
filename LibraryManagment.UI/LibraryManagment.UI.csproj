@@ -52,9 +52,6 @@
     <Compile Include="Book Copies\Controls\BookCopiesInfoControl.Designer.cs">
       <DependentUpon>BookCopiesInfoControl.cs</DependentUpon>
     </Compile>
-    <Compile Include="Book Copies\Forms\frmListBookCopies.cs">
-      <SubType>Form</SubType>
-    </Compile>
     <Compile Include="Book Copies\Forms\EditorBookCopyForm.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -78,9 +75,6 @@
     </Compile>
     <Compile Include="Books\Controls\BookInfoControl.Designer.cs">
       <DependentUpon>BookInfoControl.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Books\Forms\frmListBooks.cs">
-      <SubType>Form</SubType>
     </Compile>
     <Compile Include="Books\Forms\BookEditorForm.cs">
       <SubType>Form</SubType>
@@ -179,14 +173,8 @@
     <EmbeddedResource Include="Book Copies\Controls\BookCopiesInfoControl.resx">
       <DependentUpon>BookCopiesInfoControl.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Book Copies\Forms\frmListBookCopies.resx">
-    </EmbeddedResource>
     <EmbeddedResource Include="Books\Controls\BookInfoControl.resx">
       <DependentUpon>BookInfoControl.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Books\Forms\frmListBooks.resx">
-=======
-      <SubType>Designer</SubType>
     </EmbeddedResource>
     <EmbeddedResource Include="Book Copies\Forms\EditorBookCopyForm.resx">
       <DependentUpon>EditorBookCopyForm.cs</DependentUpon>
@@ -196,10 +184,6 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Book Copies\Forms\ListBookCopiesForm.resx">
       <DependentUpon>ListBookCopiesForm.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Books\Controls\BookInfoControl.resx">
-      <DependentUpon>BookInfoControl.cs</DependentUpon>
-      <SubType>Designer</SubType>
     </EmbeddedResource>
     <EmbeddedResource Include="Books\Forms\BookEditorForm.resx">
       <DependentUpon>BookEditorForm.cs</DependentUpon>
@@ -280,9 +264,8 @@
     <None Include="Resources\ImageLogin.png" />
   </ItemGroup>
   <ItemGroup>
-  </ItemGroup>
-  <ItemGroup>
     <Folder Include="bin\Debug\" />
   </ItemGroup>
+  <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

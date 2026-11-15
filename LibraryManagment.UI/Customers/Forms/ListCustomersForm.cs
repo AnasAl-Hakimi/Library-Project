@@ -120,9 +120,6 @@ namespace LibraryManagment.UI.Customers.Forms
         private void showDetailsToolStripMenuItem_Click(object sender, EventArgs e)
         {
             int? CustomerID = (int)dgvListCustomers.CurrentRow.Cells[0].Value;
-
-            //You Have error in This Constructor
-
             CustomerInfoForm customerInfoForm = new CustomerInfoForm(CustomerID);
             customerInfoForm.Show();
         }
