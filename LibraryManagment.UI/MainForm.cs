@@ -20,33 +20,39 @@ namespace LibraryManagment.UI
             InitializeComponent();
         }
 
-        private void ListBooksTSMI_Click(object sender, EventArgs e)
+ 
+        private void logoutToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            ListBooksForm frm = new ListBooksForm();
-            frm.ShowDialog();
+            Application.Restart();
         }
 
+
+    
         private void AddBookTSMI_Click(object sender, EventArgs e)
         {
             BookEditorForm frm = new BookEditorForm();
             frm.ShowDialog();
         }
 
-        private void ListBookCopiesTSMI_Click(object sender, EventArgs e)
-        {
-            ListBookCopiesForm frm = new ListBookCopiesForm();
-            frm.ShowDialog();
-        }
-
-        private void AddBookCopyTSMI_Click(object sender, EventArgs e)
+        private void AddCopyTSMI_Click(object sender, EventArgs e)
         {
             BookCopyEditorForm frm = new BookCopyEditorForm();
             frm.ShowDialog();
         }
 
-        private void logoutToolStripMenuItem_Click(object sender, EventArgs e)
+        private void ListCopiesTSMI_Click(object sender, EventArgs e)
         {
-            Application.Restart();
+            ListBookCopiesForm frm = new ListBookCopiesForm();
+            frm.ShowDialog();
+        }
+
+
+
+        private void ListBooksTSMI_Click(object sender, EventArgs e)
+        {
+
+            ListBooksForm frm = new ListBooksForm();
+            frm.ShowDialog();
         }
     }
 }

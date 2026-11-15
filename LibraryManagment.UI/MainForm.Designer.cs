@@ -32,12 +32,13 @@
             this.loanToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.addToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.listToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.booksToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-
-            this.ListBooksTSMI = new System.Windows.Forms.ToolStripMenuItem();
+            this.bookToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.BooksTSMI = new System.Windows.Forms.ToolStripMenuItem();
             this.AddBookTSMI = new System.Windows.Forms.ToolStripMenuItem();
-            this.ListBookCopiesTSMI = new System.Windows.Forms.ToolStripMenuItem();
-            this.AddBookCopyTSMI = new System.Windows.Forms.ToolStripMenuItem();
+            this.ListBooksTSMI = new System.Windows.Forms.ToolStripMenuItem();
+            this.BookCopiesTSMI = new System.Windows.Forms.ToolStripMenuItem();
+            this.AddCopyTSMI = new System.Windows.Forms.ToolStripMenuItem();
+            this.ListCopiesTSMI = new System.Windows.Forms.ToolStripMenuItem();
             this.customersToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.listToolStripMenuItem4 = new System.Windows.Forms.ToolStripMenuItem();
             this.finesToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
@@ -62,7 +63,7 @@
             this.menuStripMain.Font = new System.Drawing.Font("Segoe UI", 23F);
             this.menuStripMain.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.loanToolStripMenuItem,
-            this.booksToolStripMenuItem,
+            this.bookToolStripMenuItem,
             this.customersToolStripMenuItem,
             this.finesToolStripMenuItem,
             this.usersToolStripMenuItem,
@@ -94,15 +95,24 @@
             this.listToolStripMenuItem.Name = "listToolStripMenuItem";
             this.listToolStripMenuItem.Size = new System.Drawing.Size(152, 46);
             this.listToolStripMenuItem.Text = "List";
-            //
-            // ListBooksTSMI
             // 
-            this.ListBooksTSMI.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.AddBookTSMI});
-            this.ListBooksTSMI.Name = "ListBooksTSMI";
-            this.ListBooksTSMI.Size = new System.Drawing.Size(265, 46);
-            this.ListBooksTSMI.Text = "Book";
-            this.ListBooksTSMI.Click += new System.EventHandler(this.ListBooksTSMI_Click);
+            // bookToolStripMenuItem
+            // 
+            this.bookToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.BooksTSMI,
+            this.BookCopiesTSMI});
+            this.bookToolStripMenuItem.Name = "bookToolStripMenuItem";
+            this.bookToolStripMenuItem.Size = new System.Drawing.Size(112, 46);
+            this.bookToolStripMenuItem.Text = "Books";
+            // 
+            // BooksTSMI
+            // 
+            this.BooksTSMI.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.AddBookTSMI,
+            this.ListBooksTSMI});
+            this.BooksTSMI.Name = "BooksTSMI";
+            this.BooksTSMI.Size = new System.Drawing.Size(265, 46);
+            this.BooksTSMI.Text = "Books";
             // 
             // AddBookTSMI
             // 
@@ -111,27 +121,35 @@
             this.AddBookTSMI.Text = "Add";
             this.AddBookTSMI.Click += new System.EventHandler(this.AddBookTSMI_Click);
             // 
-            // ListBookCopiesTSMI
+            // ListBooksTSMI
             // 
-            this.ListBookCopiesTSMI.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.AddBookCopyTSMI});
-            this.ListBookCopiesTSMI.Name = "ListBookCopiesTSMI";
-            this.ListBookCopiesTSMI.Size = new System.Drawing.Size(265, 46);
-            this.ListBookCopiesTSMI.Text = "Book Copies";
-            this.ListBookCopiesTSMI.Click += new System.EventHandler(this.ListBookCopiesTSMI_Click);
+            this.ListBooksTSMI.Name = "ListBooksTSMI";
+            this.ListBooksTSMI.Size = new System.Drawing.Size(180, 46);
+            this.ListBooksTSMI.Text = "List";
+            this.ListBooksTSMI.Click += new System.EventHandler(this.ListBooksTSMI_Click);
             // 
-            // AddBookCopyTSMI
+            // BookCopiesTSMI
             // 
-            this.AddBookCopyTSMI.Name = "AddBookCopyTSMI";
-            this.AddBookCopyTSMI.Size = new System.Drawing.Size(180, 46);
-            this.AddBookCopyTSMI.Text = "Add";
-            this.AddBookCopyTSMI.Click += new System.EventHandler(this.AddBookCopyTSMI_Click);
-          
-            this.customersToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.listToolStripMenuItem4});
-            this.customersToolStripMenuItem.Name = "customersToolStripMenuItem";
-            this.customersToolStripMenuItem.Size = new System.Drawing.Size(176, 46);
-            this.customersToolStripMenuItem.Text = "Customers";
+            this.BookCopiesTSMI.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.AddCopyTSMI,
+            this.ListCopiesTSMI});
+            this.BookCopiesTSMI.Name = "BookCopiesTSMI";
+            this.BookCopiesTSMI.Size = new System.Drawing.Size(265, 46);
+            this.BookCopiesTSMI.Text = "Book Copies";
+            // 
+            // AddCopyTSMI
+            // 
+            this.AddCopyTSMI.Name = "AddCopyTSMI";
+            this.AddCopyTSMI.Size = new System.Drawing.Size(180, 46);
+            this.AddCopyTSMI.Text = "Add";
+            this.AddCopyTSMI.Click += new System.EventHandler(this.AddCopyTSMI_Click);
+            // 
+            // ListCopiesTSMI
+            // 
+            this.ListCopiesTSMI.Name = "ListCopiesTSMI";
+            this.ListCopiesTSMI.Size = new System.Drawing.Size(180, 46);
+            this.ListCopiesTSMI.Text = "List";
+            this.ListCopiesTSMI.Click += new System.EventHandler(this.ListCopiesTSMI_Click);
             // 
             // customersToolStripMenuItem
             // 
@@ -271,11 +289,8 @@
         private System.Windows.Forms.ToolStripMenuItem loanToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem addToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem listToolStripMenuItem;
-        private System.Windows.Forms.ToolStripMenuItem booksToolStripMenuItem;
-        private System.Windows.Forms.ToolStripMenuItem ListBooksTSMI;
-        private System.Windows.Forms.ToolStripMenuItem AddBookTSMI;
+        private System.Windows.Forms.ToolStripMenuItem bookToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem ListBookCopiesTSMI;
-        private System.Windows.Forms.ToolStripMenuItem AddBookCopyTSMI;
         private System.Windows.Forms.ToolStripMenuItem customersToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem listToolStripMenuItem4;
         private System.Windows.Forms.ToolStripMenuItem finesToolStripMenuItem;
@@ -291,6 +306,12 @@
         private System.Windows.Forms.ToolStripMenuItem logoutToolStripMenuItem;
         private System.Windows.Forms.PictureBox pbLogo;
         private System.Windows.Forms.Label lblTitle;
+        private System.Windows.Forms.ToolStripMenuItem BooksTSMI;
+        private System.Windows.Forms.ToolStripMenuItem BookCopiesTSMI;
+        private System.Windows.Forms.ToolStripMenuItem AddBookTSMI;
+        private System.Windows.Forms.ToolStripMenuItem ListBooksTSMI;
+        private System.Windows.Forms.ToolStripMenuItem AddCopyTSMI;
+        private System.Windows.Forms.ToolStripMenuItem ListCopiesTSMI;
     }
 }
 
