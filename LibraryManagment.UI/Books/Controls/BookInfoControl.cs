@@ -10,9 +10,9 @@ using System.Windows.Forms;
 
 namespace LibraryManagment.UI.Books.Controls
 {
-    public partial class BookCopiesInfoControl : UserControl
+    public partial class BookInfoControl : UserControl
     {
-        public BookCopiesInfoControl()
+        public BookInfoControl()
         {
             InitializeComponent();
         }

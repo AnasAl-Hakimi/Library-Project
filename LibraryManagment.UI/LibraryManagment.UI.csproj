@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
   <PropertyGroup>
@@ -52,11 +52,23 @@
     <Compile Include="Book Copies\Controls\BookCopiesInfoControl.Designer.cs">
       <DependentUpon>BookCopiesInfoControl.cs</DependentUpon>
     </Compile>
-    <Compile Include="Book Copies\Forms\frmListBookCopies.cs">
+    <Compile Include="Book Copies\Forms\BookCopyEditorForm.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="Book Copies\Forms\frmListBookCopies.Designer.cs">
-      <DependentUpon>frmListBookCopies.cs</DependentUpon>
+    <Compile Include="Book Copies\Forms\BookCopyEditorForm.Designer.cs">
+      <DependentUpon>BookCopyEditorForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Book Copies\Forms\BookCopyInfoForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Book Copies\Forms\BookCopyInfoForm.Designer.cs">
+      <DependentUpon>BookCopyInfoForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Book Copies\Forms\ListBookCopiesForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Book Copies\Forms\ListBookCopiesForm.Designer.cs">
+      <DependentUpon>ListBookCopiesForm.cs</DependentUpon>
     </Compile>
     <Compile Include="Books\Controls\BookInfoControl.cs">
       <SubType>UserControl</SubType>
@@ -64,11 +76,23 @@
     <Compile Include="Books\Controls\BookInfoControl.Designer.cs">
       <DependentUpon>BookInfoControl.cs</DependentUpon>
     </Compile>
-    <Compile Include="Books\Forms\frmListBooks.cs">
+    <Compile Include="Books\Forms\BookEditorForm.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="Books\Forms\frmListBooks.Designer.cs">
-      <DependentUpon>frmListBooks.cs</DependentUpon>
+    <Compile Include="Books\Forms\BookEditorForm.Designer.cs">
+      <DependentUpon>BookEditorForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Books\Forms\BookInfoForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Books\Forms\BookInfoForm.Designer.cs">
+      <DependentUpon>BookInfoForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Books\Forms\ListBooksForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Books\Forms\ListBooksForm.Designer.cs">
+      <DependentUpon>ListBooksForm.cs</DependentUpon>
     </Compile>
     <Compile Include="Customers\Controls\CustomerInfoControl.cs">
       <SubType>UserControl</SubType>
@@ -150,14 +174,26 @@
     <EmbeddedResource Include="Book Copies\Controls\BookCopiesInfoControl.resx">
       <DependentUpon>BookCopiesInfoControl.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Book Copies\Forms\frmListBookCopies.resx">
-      <DependentUpon>frmListBookCopies.cs</DependentUpon>
+    <EmbeddedResource Include="Book Copies\Forms\BookCopyEditorForm.resx">
+      <DependentUpon>BookCopyEditorForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Book Copies\Forms\BookCopyInfoForm.resx">
+      <DependentUpon>BookCopyInfoForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Book Copies\Forms\ListBookCopiesForm.resx">
+      <DependentUpon>ListBookCopiesForm.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Books\Controls\BookInfoControl.resx">
       <DependentUpon>BookInfoControl.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Books\Forms\frmListBooks.resx">
-      <DependentUpon>frmListBooks.cs</DependentUpon>
+    <EmbeddedResource Include="Books\Forms\BookEditorForm.resx">
+      <DependentUpon>BookEditorForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Books\Forms\BookInfoForm.resx">
+      <DependentUpon>BookInfoForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Books\Forms\ListBooksForm.resx">
+      <DependentUpon>ListBooksForm.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Customers\Controls\CustomerInfoControl.resx">
       <DependentUpon>CustomerInfoControl.cs</DependentUpon>
@@ -229,10 +265,8 @@
     <None Include="Resources\ImageLogin.png" />
   </ItemGroup>
   <ItemGroup>
-    <Content Include="obj\Debug\TempPE\Properties.Resources.Designer.cs.dll" />
-  </ItemGroup>
-  <ItemGroup>
     <Folder Include="bin\Debug\" />
   </ItemGroup>
+  <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

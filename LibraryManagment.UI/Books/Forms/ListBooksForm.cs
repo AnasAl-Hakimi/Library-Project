@@ -1,4 +1,6 @@
-﻿using System;
+﻿using LibraryManagment.BLL;
+using LibraryManagment.UI.Books.Forms;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -7,15 +9,14 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using LibraryManagment.BLL;
 
 namespace LibraryManagment.UI.Books
 {
-    public partial class frmListBooks : Form
+    public partial class ListBooksForm : Form
     {
         private DataTable _dtBooks = BookService.GetAllBooks();
 
-        public frmListBooks()
+        public ListBooksForm()
         {
             InitializeComponent();
         }
@@ -54,18 +55,50 @@ namespace LibraryManagment.UI.Books
                 dgvBooks.Columns[5].Width = 120;
 
                 dgvBooks.Columns[6].HeaderText = "Publisher";
-                dgvBooks.Columns[6].Width = 180;
+                dgvBooks.Columns[6].Width = 150;
 
                 dgvBooks.Columns[7].HeaderText = "Description";
-                dgvBooks.Columns[7].Width = 300;
+                dgvBooks.Columns[7].Width = 200;
 
-                dgvBooks.RowTemplate.Height = 30;
+                dgvBooks.Columns[8].HeaderText = "Image Path";
+                dgvBooks.Columns[8].Width = 200;
             }
         }
 
         private void btnCancel_Click(object sender, EventArgs e)
         {
             this.Close();
+        }
+
+        private void pbAddBook_Click(object sender, EventArgs e)
+        {
+            BookEditorForm frm = new BookEditorForm();
+            frm.ShowDialog();
+        }
+
+        private void AddTSMI_Click(object sender, EventArgs e)
+        {
+            BookEditorForm frm = new BookEditorForm();
+            frm.ShowDialog();
+        }
+
+        private void EditTSMI_Click(object sender, EventArgs e)
+        {
+            int BookID = (int)dgvBooks.CurrentRow.Cells[0].Value;
+            BookEditorForm frm = new BookEditorForm(BookID);
+            frm.ShowDialog();
+        }
+
+        private void DeleteTSMI_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void ShowTSMI_Click(object sender, EventArgs e)
+        {
+            int BookID = (int)dgvBooks.CurrentRow.Cells[0].Value;
+            BookInfoForm frm = new BookInfoForm(BookID);
+            frm.ShowDialog();
         }
     }
 }

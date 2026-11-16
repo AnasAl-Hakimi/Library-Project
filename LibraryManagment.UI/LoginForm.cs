@@ -81,6 +81,7 @@ namespace LibraryManagment.UI
                 clsGlobal.CurrentUser = User;
 
                 MainForm frm = new MainForm();
+
                 this.Hide();
                 frm.ShowDialog();
                 this.Close();

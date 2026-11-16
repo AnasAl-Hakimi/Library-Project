@@ -1,6 +1,6 @@
 ﻿namespace LibraryManagment.UI.Book_Copies.Forms
 {
-    partial class frmListBookCopies
+    partial class ListBookCopiesForm
     {
         /// <summary>
         /// Required designer variable.
@@ -34,18 +34,19 @@
             this.lblTital = new System.Windows.Forms.Label();
             this.dgvBookCopies = new System.Windows.Forms.DataGridView();
             this.cmsBookCopies = new System.Windows.Forms.ContextMenuStrip(this.components);
-            this.addToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.editToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.deleteToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.AddTSMI = new System.Windows.Forms.ToolStripMenuItem();
+            this.EditTSMI = new System.Windows.Forms.ToolStripMenuItem();
+            this.DeleteTSMI = new System.Windows.Forms.ToolStripMenuItem();
+            this.ShowTSMI = new System.Windows.Forms.ToolStripMenuItem();
             this.btnCancel = new System.Windows.Forms.Button();
             this.lblRecordsCount = new System.Windows.Forms.Label();
             this.lblRecords = new System.Windows.Forms.Label();
-            this.pbAddBook = new System.Windows.Forms.PictureBox();
+            this.pbAddBookCopy = new System.Windows.Forms.PictureBox();
             this.panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pbManageBookCopies)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.dgvBookCopies)).BeginInit();
             this.cmsBookCopies.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.pbAddBook)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pbAddBookCopy)).BeginInit();
             this.SuspendLayout();
             // 
             // panel1
@@ -89,35 +90,51 @@
             this.dgvBookCopies.Location = new System.Drawing.Point(16, 248);
             this.dgvBookCopies.Margin = new System.Windows.Forms.Padding(4);
             this.dgvBookCopies.Name = "dgvBookCopies";
+            this.dgvBookCopies.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
             this.dgvBookCopies.Size = new System.Drawing.Size(714, 267);
             this.dgvBookCopies.TabIndex = 33;
             // 
             // cmsBookCopies
             // 
             this.cmsBookCopies.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.addToolStripMenuItem,
-            this.editToolStripMenuItem,
-            this.deleteToolStripMenuItem});
+            this.AddTSMI,
+            this.EditTSMI,
+            this.DeleteTSMI,
+            this.ShowTSMI});
             this.cmsBookCopies.Name = "cmsBooks";
-            this.cmsBookCopies.Size = new System.Drawing.Size(108, 70);
+            this.cmsBookCopies.Size = new System.Drawing.Size(122, 108);
             // 
-            // addToolStripMenuItem
+            // AddTSMI
             // 
-            this.addToolStripMenuItem.Name = "addToolStripMenuItem";
-            this.addToolStripMenuItem.Size = new System.Drawing.Size(107, 22);
-            this.addToolStripMenuItem.Text = "Show";
+            this.AddTSMI.Font = new System.Drawing.Font("Segoe UI", 12F);
+            this.AddTSMI.Name = "AddTSMI";
+            this.AddTSMI.Size = new System.Drawing.Size(121, 26);
+            this.AddTSMI.Text = "Add";
+            this.AddTSMI.Click += new System.EventHandler(this.AddTSMI_Click);
             // 
-            // editToolStripMenuItem
+            // EditTSMI
             // 
-            this.editToolStripMenuItem.Name = "editToolStripMenuItem";
-            this.editToolStripMenuItem.Size = new System.Drawing.Size(107, 22);
-            this.editToolStripMenuItem.Text = "Edit";
+            this.EditTSMI.Font = new System.Drawing.Font("Segoe UI", 12F);
+            this.EditTSMI.Name = "EditTSMI";
+            this.EditTSMI.Size = new System.Drawing.Size(121, 26);
+            this.EditTSMI.Text = "Edit";
+            this.EditTSMI.Click += new System.EventHandler(this.EditTSMI_Click);
             // 
-            // deleteToolStripMenuItem
+            // DeleteTSMI
             // 
-            this.deleteToolStripMenuItem.Name = "deleteToolStripMenuItem";
-            this.deleteToolStripMenuItem.Size = new System.Drawing.Size(107, 22);
-            this.deleteToolStripMenuItem.Text = "Delete";
+            this.DeleteTSMI.Font = new System.Drawing.Font("Segoe UI", 12F);
+            this.DeleteTSMI.Name = "DeleteTSMI";
+            this.DeleteTSMI.Size = new System.Drawing.Size(121, 26);
+            this.DeleteTSMI.Text = "Delete";
+            this.DeleteTSMI.Click += new System.EventHandler(this.DeleteTSMI_Click);
+            // 
+            // ShowTSMI
+            // 
+            this.ShowTSMI.Font = new System.Drawing.Font("Segoe UI", 12F);
+            this.ShowTSMI.Name = "ShowTSMI";
+            this.ShowTSMI.Size = new System.Drawing.Size(121, 26);
+            this.ShowTSMI.Text = "Show";
+            this.ShowTSMI.Click += new System.EventHandler(this.ShowTSMI_Click);
             // 
             // btnCancel
             // 
@@ -132,6 +149,7 @@
             this.btnCancel.TabIndex = 37;
             this.btnCancel.Text = "Cancel";
             this.btnCancel.UseVisualStyleBackColor = false;
+            this.btnCancel.Click += new System.EventHandler(this.btnCancel_Click_1);
             // 
             // lblRecordsCount
             // 
@@ -155,30 +173,32 @@
             this.lblRecords.TabIndex = 34;
             this.lblRecords.Text = "Records:";
             // 
-            // pbAddBook
+            // pbAddBookCopy
             // 
-            this.pbAddBook.Location = new System.Drawing.Point(650, 184);
-            this.pbAddBook.Margin = new System.Windows.Forms.Padding(4);
-            this.pbAddBook.Name = "pbAddBook";
-            this.pbAddBook.Size = new System.Drawing.Size(80, 54);
-            this.pbAddBook.TabIndex = 36;
-            this.pbAddBook.TabStop = false;
+            this.pbAddBookCopy.Location = new System.Drawing.Point(650, 184);
+            this.pbAddBookCopy.Margin = new System.Windows.Forms.Padding(4);
+            this.pbAddBookCopy.Name = "pbAddBookCopy";
+            this.pbAddBookCopy.Size = new System.Drawing.Size(80, 54);
+            this.pbAddBookCopy.TabIndex = 36;
+            this.pbAddBookCopy.TabStop = false;
+            this.pbAddBookCopy.Click += new System.EventHandler(this.pbAddBookCopy_Click);
             // 
-            // frmListBookCopies
+            // ListBookCopiesForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.AutoSize = true;
             this.ClientSize = new System.Drawing.Size(753, 602);
             this.Controls.Add(this.panel1);
             this.Controls.Add(this.dgvBookCopies);
             this.Controls.Add(this.btnCancel);
-            this.Controls.Add(this.pbAddBook);
+            this.Controls.Add(this.pbAddBookCopy);
             this.Controls.Add(this.lblRecordsCount);
             this.Controls.Add(this.lblRecords);
             this.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(254)));
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedToolWindow;
             this.Margin = new System.Windows.Forms.Padding(4);
-            this.Name = "frmListBookCopies";
+            this.Name = "ListBookCopiesForm";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "List Book Copies";
             this.Load += new System.EventHandler(this.frmListBookCopies_Load);
@@ -187,7 +207,7 @@
             ((System.ComponentModel.ISupportInitialize)(this.pbManageBookCopies)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.dgvBookCopies)).EndInit();
             this.cmsBookCopies.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)(this.pbAddBook)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pbAddBookCopy)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -200,12 +220,13 @@
         private System.Windows.Forms.Label lblTital;
         private System.Windows.Forms.DataGridView dgvBookCopies;
         private System.Windows.Forms.ContextMenuStrip cmsBookCopies;
-        private System.Windows.Forms.ToolStripMenuItem addToolStripMenuItem;
-        private System.Windows.Forms.ToolStripMenuItem editToolStripMenuItem;
-        private System.Windows.Forms.ToolStripMenuItem deleteToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem AddTSMI;
+        private System.Windows.Forms.ToolStripMenuItem EditTSMI;
+        private System.Windows.Forms.ToolStripMenuItem DeleteTSMI;
         private System.Windows.Forms.Button btnCancel;
-        private System.Windows.Forms.PictureBox pbAddBook;
+        private System.Windows.Forms.PictureBox pbAddBookCopy;
         private System.Windows.Forms.Label lblRecordsCount;
         private System.Windows.Forms.Label lblRecords;
+        private System.Windows.Forms.ToolStripMenuItem ShowTSMI;
     }
 }
