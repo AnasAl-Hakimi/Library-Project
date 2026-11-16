@@ -8,7 +8,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
-namespace LibraryManagment.UI.Fines.Controls
+namespace LibraryManagment.UI.Loans.Controls
 {
     public partial class LoanInfoControl : UserControl
     {

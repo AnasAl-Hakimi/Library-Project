@@ -87,14 +87,16 @@
             // addToolStripMenuItem
             // 
             this.addToolStripMenuItem.Name = "addToolStripMenuItem";
-            this.addToolStripMenuItem.Size = new System.Drawing.Size(152, 46);
+            this.addToolStripMenuItem.Size = new System.Drawing.Size(180, 46);
             this.addToolStripMenuItem.Text = "Add";
+            this.addToolStripMenuItem.Click += new System.EventHandler(this.addToolStripMenuItem_Click);
             // 
             // listToolStripMenuItem
             // 
             this.listToolStripMenuItem.Name = "listToolStripMenuItem";
-            this.listToolStripMenuItem.Size = new System.Drawing.Size(152, 46);
+            this.listToolStripMenuItem.Size = new System.Drawing.Size(180, 46);
             this.listToolStripMenuItem.Text = "List";
+            this.listToolStripMenuItem.Click += new System.EventHandler(this.listToolStripMenuItem_Click);
             // 
             // bookToolStripMenuItem
             // 
@@ -117,14 +119,14 @@
             // AddBookTSMI
             // 
             this.AddBookTSMI.Name = "AddBookTSMI";
-            this.AddBookTSMI.Size = new System.Drawing.Size(180, 46);
+            this.AddBookTSMI.Size = new System.Drawing.Size(152, 46);
             this.AddBookTSMI.Text = "Add";
             this.AddBookTSMI.Click += new System.EventHandler(this.AddBookTSMI_Click);
             // 
             // ListBooksTSMI
             // 
             this.ListBooksTSMI.Name = "ListBooksTSMI";
-            this.ListBooksTSMI.Size = new System.Drawing.Size(180, 46);
+            this.ListBooksTSMI.Size = new System.Drawing.Size(152, 46);
             this.ListBooksTSMI.Text = "List";
             this.ListBooksTSMI.Click += new System.EventHandler(this.ListBooksTSMI_Click);
             // 
@@ -140,14 +142,14 @@
             // AddCopyTSMI
             // 
             this.AddCopyTSMI.Name = "AddCopyTSMI";
-            this.AddCopyTSMI.Size = new System.Drawing.Size(180, 46);
+            this.AddCopyTSMI.Size = new System.Drawing.Size(152, 46);
             this.AddCopyTSMI.Text = "Add";
             this.AddCopyTSMI.Click += new System.EventHandler(this.AddCopyTSMI_Click);
             // 
             // ListCopiesTSMI
             // 
             this.ListCopiesTSMI.Name = "ListCopiesTSMI";
-            this.ListCopiesTSMI.Size = new System.Drawing.Size(180, 46);
+            this.ListCopiesTSMI.Size = new System.Drawing.Size(152, 46);
             this.ListCopiesTSMI.Text = "List";
             this.ListCopiesTSMI.Click += new System.EventHandler(this.ListCopiesTSMI_Click);
             // 

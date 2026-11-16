@@ -191,7 +191,7 @@ namespace LibraryManagment.DAL
                         connection.Open();
                         using (SqlDataReader reader = command.ExecuteReader())
                         {
-                            if (reader.Read())
+                            if (reader.HasRows)
                             {
                                 dtAllLoans.Load(reader);
                             }

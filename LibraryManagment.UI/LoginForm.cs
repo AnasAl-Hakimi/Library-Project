@@ -19,6 +19,8 @@ namespace LibraryManagment.UI
         public LoginForm()
         {
             InitializeComponent();
+            HeaderMovmentHelper movmentHelper = new HeaderMovmentHelper(this);
+            pnlContent.MouseDown += movmentHelper.pnlContent_MouseDown;
         }
 
         private void textBox1_Validating(object sender, CancelEventArgs e)
