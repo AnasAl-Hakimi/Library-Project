@@ -155,6 +155,18 @@
     <Compile Include="Loans\Forms\LoanEditorForm.Designer.cs">
       <DependentUpon>LoanEditorForm.cs</DependentUpon>
     </Compile>
+    <Compile Include="Loans\Forms\SelectBookCopyForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Loans\Forms\SelectBookCopyForm.Designer.cs">
+      <DependentUpon>SelectBookCopyForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Loans\Forms\SelectCustomerForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Loans\Forms\SelectCustomerForm.Designer.cs">
+      <DependentUpon>SelectCustomerForm.cs</DependentUpon>
+    </Compile>
     <Compile Include="LoginForm.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -218,6 +230,12 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Loans\Forms\LoanEditorForm.resx">
       <DependentUpon>LoanEditorForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Loans\Forms\SelectBookCopyForm.resx">
+      <DependentUpon>SelectBookCopyForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Loans\Forms\SelectCustomerForm.resx">
+      <DependentUpon>SelectCustomerForm.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="LoginForm.resx">
       <DependentUpon>LoginForm.cs</DependentUpon>

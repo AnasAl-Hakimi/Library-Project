@@ -54,5 +54,17 @@ namespace LibraryManagment.UI
             ListBooksForm frm = new ListBooksForm();
             frm.ShowDialog();
         }
+
+        private void addToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            LoanEditorForm frm = new LoanEditorForm();
+            frm.ShowDialog();
+        }
+
+        private void listToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            ListLoansForm frm = new ListLoansForm();
+            frm.ShowDialog();
+        }
     }
 }

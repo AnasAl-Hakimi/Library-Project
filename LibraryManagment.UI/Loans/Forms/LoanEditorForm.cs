@@ -110,6 +110,10 @@ namespace LibraryManagment.UI.Loans.Forms
 
         private void btnSave_Click(object sender, EventArgs e)
         {
+            if (!this.ValidateChildren())
+                return;
+
+
             LoanDTO LoanData=new LoanDTO();
 
             if(CustomerID==null)
@@ -157,12 +161,60 @@ namespace LibraryManagment.UI.Loans.Forms
 
         private void btnSelectCustomer_Click(object sender, EventArgs e)
         {
+            using(SelectCustomerForm frm=new SelectCustomerForm())
+            {
+                frm.ShowDialog();
+                
+                if(frm.SelectedCustomerID!=null&&frm.SelectedCustomerID > 0)
+                 CustomerID= frm.SelectedCustomerID;
 
+
+            }
         }
 
         private void btnSelectBookCopy_Click(object sender, EventArgs e)
         {
+            using(SelectBookCopyForm frm=new SelectBookCopyForm())
+            {
+                frm.ShowDialog();
 
+                if(frm.SelectedBookCopyID!=null&&frm.SelectedBookCopyID>0)
+                    CopyID= frm.SelectedBookCopyID;
+
+            }
+        }
+
+        private void dtpDueDate_Validating(object sender, CancelEventArgs e)
+        {
+            if(dtpDueDate.Value<dtpBorrowDate.Value)
+            {
+                e.Cancel = true;
+                errorProvider.SetError(dtpDueDate, "Due Date Cannot Be Before Borrow Date");
+            }
+            else
+            {
+                e.Cancel= false;
+                errorProvider.SetError(dtpDueDate, null);
+            }
+        }
+
+        private void txtLoanFee_Validating(object sender, CancelEventArgs e)
+        {
+            if(string.IsNullOrEmpty(txtLoanFee.Text))
+            {
+                e.Cancel = true;
+                errorProvider.SetError(txtLoanFee, "Invalid Fee");
+            }
+            else
+            {
+                e.Cancel = false;
+                errorProvider.SetError(txtLoanFee, null);
+            }
+        }
+
+        private void txtLoanFee_KeyPress(object sender, KeyPressEventArgs e)
+        {
+            e.Handled = !(char.IsDigit(e.KeyChar));
         }
     }
 }
