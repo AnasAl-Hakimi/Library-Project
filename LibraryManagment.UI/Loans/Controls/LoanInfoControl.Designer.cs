@@ -1,4 +1,4 @@
-﻿namespace LibraryManagment.UI.Fines.Controls
+﻿namespace LibraryManagment.UI.Loans.Controls
 {
     partial class LoanInfoControl
     {
