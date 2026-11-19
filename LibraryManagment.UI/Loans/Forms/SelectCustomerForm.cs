@@ -25,7 +25,7 @@ namespace LibraryManagment.UI.Loans.Forms
 
         private void SelectCustomerForm_Load(object sender, EventArgs e)
         {
-            //    dgvCustomers.DataSource = BLL.CustomerService.GetAllCustomers();
+               dgvCustomers.DataSource = BLL.CustomerService.GetAllCustomers();
 
             cmbSearch.SelectedIndex = 0;
 
@@ -51,7 +51,8 @@ namespace LibraryManagment.UI.Loans.Forms
 
         private void btnSelect_Click(object sender, EventArgs e)
         {
-            
+            SelectedCustomerID=(int)dgvCustomers.SelectedRows[0].Cells[0].Value;
+            this.Close();
         }
     }
 }

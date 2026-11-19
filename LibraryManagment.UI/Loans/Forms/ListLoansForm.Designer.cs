@@ -38,11 +38,13 @@
             this.editToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.toolStripMenuItem2 = new System.Windows.Forms.ToolStripMenuItem();
             this.sendEmailToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.emailToCustomerToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.addFineToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.lblTotalRecords = new System.Windows.Forms.Label();
             this.lblCount = new System.Windows.Forms.Label();
             this.lblNoLoans = new System.Windows.Forms.Label();
             this.pnlContent = new System.Windows.Forms.Panel();
+            this.button1 = new System.Windows.Forms.Button();
             this.pnlHeader.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvLoans)).BeginInit();
             this.contextMenuStrip.SuspendLayout();
@@ -88,7 +90,7 @@
             this.dgvLoans.BackgroundColor = System.Drawing.Color.White;
             this.dgvLoans.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvLoans.ContextMenuStrip = this.contextMenuStrip;
-            this.dgvLoans.Location = new System.Drawing.Point(21, 123);
+            this.dgvLoans.Location = new System.Drawing.Point(21, 132);
             this.dgvLoans.Name = "dgvLoans";
             this.dgvLoans.ReadOnly = true;
             this.dgvLoans.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
@@ -97,6 +99,7 @@
             // 
             // contextMenuStrip
             // 
+            this.contextMenuStrip.Font = new System.Drawing.Font("Segoe UI", 13F);
             this.contextMenuStrip.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.informationToolStripMenuItem,
             this.editToolStripMenuItem,
@@ -104,36 +107,45 @@
             this.sendEmailToolStripMenuItem,
             this.addFineToolStripMenuItem});
             this.contextMenuStrip.Name = "contextMenuStrip";
-            this.contextMenuStrip.Size = new System.Drawing.Size(158, 114);
+            this.contextMenuStrip.Size = new System.Drawing.Size(211, 176);
             // 
             // informationToolStripMenuItem
             // 
             this.informationToolStripMenuItem.Name = "informationToolStripMenuItem";
-            this.informationToolStripMenuItem.Size = new System.Drawing.Size(157, 22);
+            this.informationToolStripMenuItem.Size = new System.Drawing.Size(210, 30);
             this.informationToolStripMenuItem.Text = "Information";
             // 
             // editToolStripMenuItem
             // 
             this.editToolStripMenuItem.Name = "editToolStripMenuItem";
-            this.editToolStripMenuItem.Size = new System.Drawing.Size(157, 22);
+            this.editToolStripMenuItem.Size = new System.Drawing.Size(210, 30);
             this.editToolStripMenuItem.Text = "Edit";
+            this.editToolStripMenuItem.Click += new System.EventHandler(this.editToolStripMenuItem_Click);
             // 
             // toolStripMenuItem2
             // 
             this.toolStripMenuItem2.Name = "toolStripMenuItem2";
-            this.toolStripMenuItem2.Size = new System.Drawing.Size(157, 22);
+            this.toolStripMenuItem2.Size = new System.Drawing.Size(210, 30);
             this.toolStripMenuItem2.Text = "Set As Returned";
             // 
             // sendEmailToolStripMenuItem
             // 
+            this.sendEmailToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.emailToCustomerToolStripMenuItem});
             this.sendEmailToolStripMenuItem.Name = "sendEmailToolStripMenuItem";
-            this.sendEmailToolStripMenuItem.Size = new System.Drawing.Size(157, 22);
-            this.sendEmailToolStripMenuItem.Text = "Send Email";
+            this.sendEmailToolStripMenuItem.Size = new System.Drawing.Size(210, 30);
+            this.sendEmailToolStripMenuItem.Text = "Send";
+            // 
+            // emailToCustomerToolStripMenuItem
+            // 
+            this.emailToCustomerToolStripMenuItem.Name = "emailToCustomerToolStripMenuItem";
+            this.emailToCustomerToolStripMenuItem.Size = new System.Drawing.Size(231, 30);
+            this.emailToCustomerToolStripMenuItem.Text = "Email To Customer";
             // 
             // addFineToolStripMenuItem
             // 
             this.addFineToolStripMenuItem.Name = "addFineToolStripMenuItem";
-            this.addFineToolStripMenuItem.Size = new System.Drawing.Size(157, 22);
+            this.addFineToolStripMenuItem.Size = new System.Drawing.Size(210, 30);
             this.addFineToolStripMenuItem.Text = "Add Fine";
             // 
             // lblTotalRecords
@@ -170,6 +182,7 @@
             // pnlContent
             // 
             this.pnlContent.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.pnlContent.Controls.Add(this.button1);
             this.pnlContent.Controls.Add(this.dgvLoans);
             this.pnlContent.Controls.Add(this.lblNoLoans);
             this.pnlContent.Controls.Add(this.lblCount);
@@ -179,6 +192,17 @@
             this.pnlContent.Name = "pnlContent";
             this.pnlContent.Size = new System.Drawing.Size(1000, 600);
             this.pnlContent.TabIndex = 5;
+            // 
+            // button1
+            // 
+            this.button1.Font = new System.Drawing.Font("Microsoft Sans Serif", 15.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.button1.Location = new System.Drawing.Point(843, 72);
+            this.button1.Name = "button1";
+            this.button1.Size = new System.Drawing.Size(136, 50);
+            this.button1.TabIndex = 3;
+            this.button1.Text = "Add";
+            this.button1.UseVisualStyleBackColor = true;
+            this.button1.Click += new System.EventHandler(this.button1_Click);
             // 
             // ListLoansForm
             // 
@@ -219,5 +243,7 @@
         private System.Windows.Forms.ToolStripMenuItem toolStripMenuItem2;
         private System.Windows.Forms.ToolStripMenuItem sendEmailToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem addFineToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem emailToCustomerToolStripMenuItem;
+        private System.Windows.Forms.Button button1;
     }
 }

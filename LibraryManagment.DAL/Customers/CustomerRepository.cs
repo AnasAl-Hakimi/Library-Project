@@ -13,7 +13,7 @@ namespace LibraryManagment.DAL
     {
         public static CustomerDTO GetCustomerInfoByID(int CustomerID)
         {
-            CustomerDTO Customers = null;
+            CustomerDTO Customers= new CustomerDTO();
             string query = "SELECT * FROM Customers WHERE CustomerID=@CustomerID";
 
             using (SqlConnection Connection = new SqlConnection(DataAccessSettings.ConnectionString))
@@ -21,7 +21,7 @@ namespace LibraryManagment.DAL
                 using (SqlCommand command = new SqlCommand(query, Connection))
                 {
 
-                    command.Parameters.AddWithValue("@CustomerID", Customers.CustomerID);
+                    command.Parameters.AddWithValue("@CustomerID",CustomerID);
                     try
                     {
                         Connection.Open();
@@ -61,12 +61,11 @@ namespace LibraryManagment.DAL
         {
             DataTable dt = new DataTable();
 
-            string query = @"select CustomerID, FullName, Phone, Email, RegistrationDate, IsActive from @Customers";
+            string query = @"select CustomerID, FullName, Phone, Email, RegistrationDate, IsActive from Customers";
 
             using (SqlConnection connection = new SqlConnection(DataAccessSettings.ConnectionString))
             {
                 SqlCommand command = new SqlCommand(query, connection);
-                command.Parameters.AddWithValue("@Customers", "Customers");
 
                 try
                 {

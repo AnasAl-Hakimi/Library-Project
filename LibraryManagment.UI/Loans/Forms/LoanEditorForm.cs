@@ -14,10 +14,11 @@ namespace LibraryManagment.UI.Loans.Forms
     public partial class LoanEditorForm : Form
     {
 
-        enum enFormMode {enAddNew=1,enUpdate=2 };
+        enum enFormMode { enAddNew = 1, enUpdate = 2 };
 
-        private enFormMode _Mode=enFormMode.enAddNew;
+        private enFormMode _Mode = enFormMode.enAddNew;
 
+        private bool IsConfirmed;
         private int? _LoanID = null;
 
         private int? CustomerID = null;
@@ -29,9 +30,9 @@ namespace LibraryManagment.UI.Loans.Forms
         {
             InitializeComponent();
             HeaderMovmentHelper movmentHelper = new HeaderMovmentHelper(this);
-            pnlHeader.MouseDown +=movmentHelper.pnlContent_MouseDown;
+            pnlHeader.MouseDown += movmentHelper.pnlContent_MouseDown;
 
-            _Mode=enFormMode.enAddNew;
+            _Mode = enFormMode.enAddNew;
 
         }
 
@@ -52,18 +53,20 @@ namespace LibraryManagment.UI.Loans.Forms
         private void LoanEditorForm_Load(object sender, EventArgs e)
         {
             HeaderMovmentHelper movmentHelper = new HeaderMovmentHelper(this);
-            pnlHeader.MouseDown +=movmentHelper.pnlContent_MouseDown;
+            pnlHeader.MouseDown += movmentHelper.pnlContent_MouseDown;
 
             lblTitle.Text = "Add Loan";
             this.Text = lblTitle.Text;
 
-            _ResetForm();
 
             if (_Mode == enFormMode.enAddNew)
+            {
+                _ResetForm();
                 return;
+            }
 
-            
-            if(_LoanID==null)
+
+            if (_LoanID == null)
             {
                 this.Enabled = false;
                 MessageBox.Show("Error While Loading LoanID (ID Was Null)", "Error", MessageBoxButtons.OKCancel, MessageBoxIcon.Error);
@@ -73,7 +76,7 @@ namespace LibraryManagment.UI.Loans.Forms
 
             LoanDTO LoanData = BLL.LoanService.GetLoanByID(_LoanID.Value);
 
-            if(LoanData==null)
+            if (LoanData == null)
             {
                 this.Enabled = false;
                 MessageBox.Show("Error While Loading LoanData From Database", "Database Error");
@@ -87,6 +90,9 @@ namespace LibraryManagment.UI.Loans.Forms
 
             lblCustomerInfo.Text = $"Selected CustomerID : {LoanData.CustomerID}";
             lblBookInfo.Text = $"Selected CopyID : {LoanData.CopyID}";
+            CustomerID= LoanData.CustomerID;
+            CopyID = LoanData.CopyID;
+
             lblBookInfo.Visible = true;
             lblCustomerInfo.Visible = true;
 
@@ -94,18 +100,15 @@ namespace LibraryManagment.UI.Loans.Forms
             dtpDueDate.Value = LoanData.DueDate;
 
             txtLoanFee.Text = LoanData.LoanFee.ToString();
-        
+
         }
 
         private void _ResetForm()
         {
-            dtpBorrowDate.MinDate= DateTime.Now;
-            dtpDueDate.MinDate= DateTime.Now;
+            dtpBorrowDate.MinDate = DateTime.Now;
+            dtpDueDate.MinDate = DateTime.Now;
             lblCustomerInfo.Visible = false;
             lblBookInfo.Visible = false;
-
-
-
         }
 
         private void btnSave_Click(object sender, EventArgs e)
@@ -114,15 +117,16 @@ namespace LibraryManagment.UI.Loans.Forms
                 return;
 
 
-            LoanDTO LoanData=new LoanDTO();
 
-            if(CustomerID==null)
+            LoanDTO LoanData = new LoanDTO();
+
+            if (CustomerID == null)
             {
-                MessageBox.Show("Select Customer First", "No Customer Selected",MessageBoxButtons.OK,MessageBoxIcon.Information);
+                MessageBox.Show("Select Customer First", "No Customer Selected", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 return;
             }
 
-            if(CopyID==null)
+            if (CopyID == null)
             {
                 MessageBox.Show("Select Book First", "No BookCopy Selected", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 return;
@@ -130,20 +134,34 @@ namespace LibraryManagment.UI.Loans.Forms
 
 
             LoanData.CustomerID = CustomerID.Value;
-            LoanData.CopyID= CopyID.Value;
+            LoanData.CopyID = CopyID.Value;
             LoanData.LoanFee = Convert.ToDecimal(txtLoanFee.Text);
             LoanData.BorrowDate = dtpBorrowDate.Value;
             LoanData.DueDate = dtpDueDate.Value;
             LoanData.UserID = Global.clsGlobal.CurrentUser.UserID;
-            
 
-            if(_Mode==enFormMode.enAddNew)
+
+            if (!IsConfirmed)
             {
-                _LoanID=BLL.LoanService.CreateLoan(LoanData);
+                pnlInput.Enabled = false;
+                btnClose.Enabled = true;
+                btnSave.Enabled = true;
+                loanSummeryControl.LoadLoanData(LoanData);
+                loanSummeryControl.Visible = true;
+                IsConfirmed = true;
+                btnSave.Text = "Save";
+                return;
+            }
+
+
+
+            if (_Mode == enFormMode.enAddNew)
+            {
+                _LoanID = BLL.LoanService.CreateLoan(LoanData);
                 if (_LoanID != null)
                     MessageBox.Show($"Loan Created Successfully With ID : {_LoanID}", "Created", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 else
-                    MessageBox.Show($"Error While Creating New Loan","Error",MessageBoxButtons.OK,MessageBoxIcon.Error);
+                    MessageBox.Show($"Error While Creating New Loan", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
 
                 this.Close();
 
@@ -151,7 +169,7 @@ namespace LibraryManagment.UI.Loans.Forms
             else
             {
                 if (BLL.LoanService.UpdateLoan(LoanData))
-                    MessageBox.Show("Updated Successsfully", "Update", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    MessageBox.Show("Updated Successfully", "Update", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 else
                     MessageBox.Show("Error While Updateing", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
@@ -161,46 +179,56 @@ namespace LibraryManagment.UI.Loans.Forms
 
         private void btnSelectCustomer_Click(object sender, EventArgs e)
         {
-            using(SelectCustomerForm frm=new SelectCustomerForm())
+            using (SelectCustomerForm frm = new SelectCustomerForm())
             {
                 frm.ShowDialog();
-                
-                if(frm.SelectedCustomerID!=null&&frm.SelectedCustomerID > 0)
-                 CustomerID= frm.SelectedCustomerID;
 
+                if (frm.SelectedCustomerID != null && frm.SelectedCustomerID > 0)
+                {
+                    CustomerID = frm.SelectedCustomerID;
+                    lblCustomerInfo.Text = $"Selected With ID : {CustomerID}";
+                    lblCustomerInfo.Visible = true;
+                }
+                else
+                    lblCustomerInfo.Visible = false;
 
             }
         }
 
         private void btnSelectBookCopy_Click(object sender, EventArgs e)
         {
-            using(SelectBookCopyForm frm=new SelectBookCopyForm())
+            using (SelectBookCopyForm frm = new SelectBookCopyForm())
             {
                 frm.ShowDialog();
 
-                if(frm.SelectedBookCopyID!=null&&frm.SelectedBookCopyID>0)
-                    CopyID= frm.SelectedBookCopyID;
-
+                if (frm.SelectedBookCopyID != null && frm.SelectedBookCopyID > 0)
+                {
+                    CopyID = frm.SelectedBookCopyID;
+                    lblBookInfo.Text = $"Selected With ID :{CopyID}";
+                    lblBookInfo.Visible = true;
+                }
+                else
+                    lblBookInfo.Visible = false;
             }
         }
 
         private void dtpDueDate_Validating(object sender, CancelEventArgs e)
         {
-            if(dtpDueDate.Value<dtpBorrowDate.Value)
+            if (dtpDueDate.Value < dtpBorrowDate.Value)
             {
                 e.Cancel = true;
                 errorProvider.SetError(dtpDueDate, "Due Date Cannot Be Before Borrow Date");
             }
             else
             {
-                e.Cancel= false;
+                e.Cancel = false;
                 errorProvider.SetError(dtpDueDate, null);
             }
         }
 
         private void txtLoanFee_Validating(object sender, CancelEventArgs e)
         {
-            if(string.IsNullOrEmpty(txtLoanFee.Text))
+            if (string.IsNullOrEmpty(txtLoanFee.Text))
             {
                 e.Cancel = true;
                 errorProvider.SetError(txtLoanFee, "Invalid Fee");

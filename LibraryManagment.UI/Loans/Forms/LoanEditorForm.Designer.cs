@@ -43,14 +43,18 @@
             this.pnlContent = new System.Windows.Forms.Panel();
             this.txtLoanFee = new System.Windows.Forms.TextBox();
             this.panel1 = new System.Windows.Forms.Panel();
+            this.loanSummeryControl = new LibraryManagment.UI.Loans.Controls.LoanSummeryControl();
             this.dtpDueDate = new System.Windows.Forms.DateTimePicker();
             this.dtpBorrowDate = new System.Windows.Forms.DateTimePicker();
             this.lblBookInfo = new System.Windows.Forms.Label();
             this.lblCustomerInfo = new System.Windows.Forms.Label();
             this.errorProvider = new System.Windows.Forms.ErrorProvider(this.components);
+            this.pnlInput = new System.Windows.Forms.Panel();
             this.pnlHeader.SuspendLayout();
             this.pnlContent.SuspendLayout();
+            this.panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.errorProvider)).BeginInit();
+            this.pnlInput.SuspendLayout();
             this.SuspendLayout();
             // 
             // btnClose
@@ -89,7 +93,7 @@
             // 
             this.lblTitleSelectCustomer.AutoSize = true;
             this.lblTitleSelectCustomer.Font = new System.Drawing.Font("Microsoft Sans Serif", 18F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblTitleSelectCustomer.Location = new System.Drawing.Point(34, 109);
+            this.lblTitleSelectCustomer.Location = new System.Drawing.Point(22, 15);
             this.lblTitleSelectCustomer.Name = "lblTitleSelectCustomer";
             this.lblTitleSelectCustomer.Size = new System.Drawing.Size(203, 29);
             this.lblTitleSelectCustomer.TabIndex = 2;
@@ -99,7 +103,7 @@
             // 
             this.label1.AutoSize = true;
             this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 18F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label1.Location = new System.Drawing.Point(34, 227);
+            this.label1.Location = new System.Drawing.Point(22, 134);
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(217, 29);
             this.label1.TabIndex = 3;
@@ -108,7 +112,7 @@
             // btnSelectCustomer
             // 
             this.btnSelectCustomer.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnSelectCustomer.Location = new System.Drawing.Point(275, 105);
+            this.btnSelectCustomer.Location = new System.Drawing.Point(263, 10);
             this.btnSelectCustomer.Name = "btnSelectCustomer";
             this.btnSelectCustomer.Size = new System.Drawing.Size(197, 45);
             this.btnSelectCustomer.TabIndex = 4;
@@ -119,7 +123,7 @@
             // btnSelectBookCopy
             // 
             this.btnSelectBookCopy.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnSelectBookCopy.Location = new System.Drawing.Point(275, 223);
+            this.btnSelectBookCopy.Location = new System.Drawing.Point(263, 129);
             this.btnSelectBookCopy.Name = "btnSelectBookCopy";
             this.btnSelectBookCopy.Size = new System.Drawing.Size(197, 45);
             this.btnSelectBookCopy.TabIndex = 5;
@@ -131,7 +135,7 @@
             // 
             this.label2.AutoSize = true;
             this.label2.Font = new System.Drawing.Font("Microsoft Sans Serif", 18F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label2.Location = new System.Drawing.Point(503, 186);
+            this.label2.Location = new System.Drawing.Point(492, 93);
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(125, 29);
             this.label2.TabIndex = 6;
@@ -141,7 +145,7 @@
             // 
             this.label3.AutoSize = true;
             this.label3.Font = new System.Drawing.Font("Microsoft Sans Serif", 18F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label3.Location = new System.Drawing.Point(503, 107);
+            this.label3.Location = new System.Drawing.Point(492, 15);
             this.label3.Name = "label3";
             this.label3.Size = new System.Drawing.Size(159, 29);
             this.label3.TabIndex = 7;
@@ -151,7 +155,7 @@
             // 
             this.label4.AutoSize = true;
             this.label4.Font = new System.Drawing.Font("Microsoft Sans Serif", 18F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label4.Location = new System.Drawing.Point(503, 261);
+            this.label4.Location = new System.Drawing.Point(492, 168);
             this.label4.Name = "label4";
             this.label4.Size = new System.Drawing.Size(127, 29);
             this.label4.TabIndex = 8;
@@ -160,27 +164,20 @@
             // btnSave
             // 
             this.btnSave.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnSave.Location = new System.Drawing.Point(754, 526);
+            this.btnSave.Location = new System.Drawing.Point(757, 526);
             this.btnSave.Name = "btnSave";
             this.btnSave.Size = new System.Drawing.Size(230, 61);
             this.btnSave.TabIndex = 9;
-            this.btnSave.Text = "Save";
+            this.btnSave.Text = "Confirm";
             this.btnSave.UseVisualStyleBackColor = true;
             this.btnSave.Click += new System.EventHandler(this.btnSave_Click);
             // 
             // pnlContent
             // 
             this.pnlContent.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.pnlContent.Controls.Add(this.txtLoanFee);
             this.pnlContent.Controls.Add(this.panel1);
-            this.pnlContent.Controls.Add(this.label4);
-            this.pnlContent.Controls.Add(this.dtpDueDate);
-            this.pnlContent.Controls.Add(this.label2);
-            this.pnlContent.Controls.Add(this.label3);
-            this.pnlContent.Controls.Add(this.dtpBorrowDate);
-            this.pnlContent.Controls.Add(this.lblBookInfo);
-            this.pnlContent.Controls.Add(this.lblCustomerInfo);
             this.pnlContent.Controls.Add(this.btnSave);
+            this.pnlContent.Controls.Add(this.pnlInput);
             this.pnlContent.Dock = System.Windows.Forms.DockStyle.Fill;
             this.pnlContent.Location = new System.Drawing.Point(0, 0);
             this.pnlContent.Name = "pnlContent";
@@ -190,7 +187,7 @@
             // txtLoanFee
             // 
             this.txtLoanFee.Font = new System.Drawing.Font("Microsoft Sans Serif", 15.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtLoanFee.Location = new System.Drawing.Point(684, 261);
+            this.txtLoanFee.Location = new System.Drawing.Point(673, 166);
             this.txtLoanFee.Name = "txtLoanFee";
             this.txtLoanFee.Size = new System.Drawing.Size(267, 31);
             this.txtLoanFee.TabIndex = 16;
@@ -200,16 +197,26 @@
             // panel1
             // 
             this.panel1.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.panel1.Location = new System.Drawing.Point(11, 334);
+            this.panel1.Controls.Add(this.loanSummeryControl);
+            this.panel1.Location = new System.Drawing.Point(11, 311);
             this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(669, 253);
+            this.panel1.Size = new System.Drawing.Size(976, 209);
             this.panel1.TabIndex = 15;
+            // 
+            // loanSummeryControl
+            // 
+            this.loanSummeryControl.LoanData = null;
+            this.loanSummeryControl.Location = new System.Drawing.Point(-1, -1);
+            this.loanSummeryControl.Name = "loanSummeryControl";
+            this.loanSummeryControl.Size = new System.Drawing.Size(976, 209);
+            this.loanSummeryControl.TabIndex = 0;
+            this.loanSummeryControl.Visible = false;
             // 
             // dtpDueDate
             // 
             this.dtpDueDate.CalendarFont = new System.Drawing.Font("Microsoft Sans Serif", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.dtpDueDate.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.dtpDueDate.Location = new System.Drawing.Point(684, 189);
+            this.dtpDueDate.Location = new System.Drawing.Point(673, 96);
             this.dtpDueDate.Name = "dtpDueDate";
             this.dtpDueDate.Size = new System.Drawing.Size(270, 26);
             this.dtpDueDate.TabIndex = 14;
@@ -219,7 +226,7 @@
             // 
             this.dtpBorrowDate.CalendarFont = new System.Drawing.Font("Microsoft Sans Serif", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.dtpBorrowDate.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.dtpBorrowDate.Location = new System.Drawing.Point(684, 110);
+            this.dtpBorrowDate.Location = new System.Drawing.Point(673, 18);
             this.dtpBorrowDate.Name = "dtpBorrowDate";
             this.dtpBorrowDate.Size = new System.Drawing.Size(270, 26);
             this.dtpBorrowDate.TabIndex = 13;
@@ -228,7 +235,7 @@
             // 
             this.lblBookInfo.AutoSize = true;
             this.lblBookInfo.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblBookInfo.Location = new System.Drawing.Point(270, 270);
+            this.lblBookInfo.Location = new System.Drawing.Point(259, 175);
             this.lblBookInfo.Name = "lblBookInfo";
             this.lblBookInfo.Size = new System.Drawing.Size(79, 20);
             this.lblBookInfo.TabIndex = 12;
@@ -238,7 +245,7 @@
             // 
             this.lblCustomerInfo.AutoSize = true;
             this.lblCustomerInfo.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblCustomerInfo.Location = new System.Drawing.Point(270, 152);
+            this.lblCustomerInfo.Location = new System.Drawing.Point(259, 58);
             this.lblCustomerInfo.Name = "lblCustomerInfo";
             this.lblCustomerInfo.Size = new System.Drawing.Size(111, 20);
             this.lblCustomerInfo.TabIndex = 11;
@@ -248,16 +255,31 @@
             // 
             this.errorProvider.ContainerControl = this;
             // 
+            // pnlInput
+            // 
+            this.pnlInput.Controls.Add(this.lblTitleSelectCustomer);
+            this.pnlInput.Controls.Add(this.label1);
+            this.pnlInput.Controls.Add(this.btnSelectBookCopy);
+            this.pnlInput.Controls.Add(this.lblBookInfo);
+            this.pnlInput.Controls.Add(this.txtLoanFee);
+            this.pnlInput.Controls.Add(this.btnSelectCustomer);
+            this.pnlInput.Controls.Add(this.lblCustomerInfo);
+            this.pnlInput.Controls.Add(this.label3);
+            this.pnlInput.Controls.Add(this.label2);
+            this.pnlInput.Controls.Add(this.label4);
+            this.pnlInput.Controls.Add(this.dtpDueDate);
+            this.pnlInput.Controls.Add(this.dtpBorrowDate);
+            this.pnlInput.Location = new System.Drawing.Point(11, 93);
+            this.pnlInput.Name = "pnlInput";
+            this.pnlInput.Size = new System.Drawing.Size(976, 212);
+            this.pnlInput.TabIndex = 17;
+            // 
             // LoanEditorForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.AutoValidate = System.Windows.Forms.AutoValidate.EnableAllowFocusChange;
             this.ClientSize = new System.Drawing.Size(1000, 600);
-            this.Controls.Add(this.btnSelectBookCopy);
-            this.Controls.Add(this.btnSelectCustomer);
-            this.Controls.Add(this.label1);
-            this.Controls.Add(this.lblTitleSelectCustomer);
             this.Controls.Add(this.pnlHeader);
             this.Controls.Add(this.pnlContent);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;
@@ -268,10 +290,11 @@
             this.pnlHeader.ResumeLayout(false);
             this.pnlHeader.PerformLayout();
             this.pnlContent.ResumeLayout(false);
-            this.pnlContent.PerformLayout();
+            this.panel1.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.errorProvider)).EndInit();
+            this.pnlInput.ResumeLayout(false);
+            this.pnlInput.PerformLayout();
             this.ResumeLayout(false);
-            this.PerformLayout();
 
         }
 
@@ -296,5 +319,7 @@
         private System.Windows.Forms.Label lblBookInfo;
         private System.Windows.Forms.TextBox txtLoanFee;
         private System.Windows.Forms.ErrorProvider errorProvider;
+        private Controls.LoanSummeryControl loanSummeryControl;
+        private System.Windows.Forms.Panel pnlInput;
     }
 }
