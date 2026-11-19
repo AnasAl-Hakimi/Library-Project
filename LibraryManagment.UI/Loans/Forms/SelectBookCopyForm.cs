@@ -26,7 +26,7 @@ namespace LibraryManagment.UI.Loans.Forms
 
         private void SelectBookCopyForm_Load(object sender, EventArgs e)
         {
-            //dgvCopies.DataSource = BLL.BookCopyService.GetAllBookCopies();
+            dgvCopies.DataSource = BLL.BookCopyService.GetAllBookCopies();
 
             if (dgvCopies.RowCount == 0) return;
 
@@ -35,6 +35,12 @@ namespace LibraryManagment.UI.Loans.Forms
 
         private void btnClose_Click(object sender, EventArgs e)
         {
+            this.Close();
+        }
+
+        private void btnSelect_Click(object sender, EventArgs e)
+        {
+            SelectedBookCopyID = (int)dgvCopies.SelectedRows[0].Cells[0].Value;
             this.Close();
         }
     }

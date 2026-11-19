@@ -143,6 +143,12 @@
     <Compile Include="Loans\Controls\LoanInfoControl.Designer.cs">
       <DependentUpon>LoanInfoControl.cs</DependentUpon>
     </Compile>
+    <Compile Include="Loans\Controls\LoanSummeryControl.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Loans\Controls\LoanSummeryControl.Designer.cs">
+      <DependentUpon>LoanSummeryControl.cs</DependentUpon>
+    </Compile>
     <Compile Include="Loans\Forms\ListLoansForm.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -224,6 +230,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Loans\Controls\LoanInfoControl.resx">
       <DependentUpon>LoanInfoControl.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Loans\Controls\LoanSummeryControl.resx">
+      <DependentUpon>LoanSummeryControl.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Loans\Forms\ListLoansForm.resx">
       <DependentUpon>ListLoansForm.cs</DependentUpon>

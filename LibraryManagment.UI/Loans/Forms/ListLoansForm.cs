@@ -32,6 +32,7 @@ namespace LibraryManagment.UI.Loans.Forms
 
         private void ListLoansForm_Load(object sender, EventArgs e)
         {
+            
             dgvLoans.DataSource = BLL.LoanService.GetAllLoans();
 
             if (dgvLoans.Rows.Count <= 0)
@@ -44,6 +45,25 @@ namespace LibraryManagment.UI.Loans.Forms
 
             lblCount.Text = dgvLoans.RowCount.ToString();
 
+        }
+
+        private void button1_Click(object sender, EventArgs e)
+        {
+            using (Form frm = new LoanEditorForm())
+            {
+                frm.ShowDialog();
+                    ListLoansForm_Load(this, null);
+            }
+
+        }
+
+        private void editToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            using (Form frm = new LoanEditorForm((int)dgvLoans.SelectedRows[0].Cells[0].Value))
+            {
+                frm.ShowDialog();
+                ListLoansForm_Load(this, null);
+            }
         }
     }
 }
