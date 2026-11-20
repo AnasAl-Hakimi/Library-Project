@@ -35,6 +35,7 @@
             this.dgvCustomerBorrow = new System.Windows.Forms.DataGridView();
             this.contextMenuStrip1 = new System.Windows.Forms.ContextMenuStrip(this.components);
             this.showBookDetailsToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.customerInfoControl1 = new LibraryManagment.UI.Customers.Controls.CustomerInfoControl();
             this.panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvCustomerBorrow)).BeginInit();
             this.contextMenuStrip1.SuspendLayout();
@@ -52,6 +53,7 @@
             this.btnCancel.TabIndex = 30;
             this.btnCancel.Text = "Cancel";
             this.btnCancel.UseVisualStyleBackColor = false;
+            this.btnCancel.Click += new System.EventHandler(this.btnCancel_Click);
             // 
             // panel1
             // 
@@ -99,12 +101,21 @@
             this.showBookDetailsToolStripMenuItem.Size = new System.Drawing.Size(202, 24);
             this.showBookDetailsToolStripMenuItem.Text = "Show Book Details";
             // 
+            // customerInfoControl1
+            // 
+            this.customerInfoControl1.BackColor = System.Drawing.Color.White;
+            this.customerInfoControl1.Location = new System.Drawing.Point(13, 114);
+            this.customerInfoControl1.Name = "customerInfoControl1";
+            this.customerInfoControl1.Size = new System.Drawing.Size(862, 226);
+            this.customerInfoControl1.TabIndex = 34;
+            // 
             // CustomerInfoForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.White;
             this.ClientSize = new System.Drawing.Size(887, 554);
+            this.Controls.Add(this.customerInfoControl1);
             this.Controls.Add(this.dgvCustomerBorrow);
             this.Controls.Add(this.panel1);
             this.Controls.Add(this.btnCancel);
@@ -129,5 +140,6 @@
         private System.Windows.Forms.DataGridView dgvCustomerBorrow;
         private System.Windows.Forms.ContextMenuStrip contextMenuStrip1;
         private System.Windows.Forms.ToolStripMenuItem showBookDetailsToolStripMenuItem;
+        private Controls.CustomerInfoControl customerInfoControl1;
     }
 }

@@ -111,26 +111,26 @@
             this.showDetailsToolStripMenuItem,
             this.sendEmailToolStripMenuItem});
             this.contextMenuStrip1.Name = "contextMenuStrip1";
-            this.contextMenuStrip1.Size = new System.Drawing.Size(190, 148);
+            this.contextMenuStrip1.Size = new System.Drawing.Size(211, 176);
             // 
             // addCustomerToolStripMenuItem
             // 
             this.addCustomerToolStripMenuItem.Name = "addCustomerToolStripMenuItem";
-            this.addCustomerToolStripMenuItem.Size = new System.Drawing.Size(189, 24);
+            this.addCustomerToolStripMenuItem.Size = new System.Drawing.Size(210, 24);
             this.addCustomerToolStripMenuItem.Text = "Add Customer";
             this.addCustomerToolStripMenuItem.Click += new System.EventHandler(this.addCustomerToolStripMenuItem_Click);
             // 
             // editCustomerToolStripMenuItem
             // 
             this.editCustomerToolStripMenuItem.Name = "editCustomerToolStripMenuItem";
-            this.editCustomerToolStripMenuItem.Size = new System.Drawing.Size(189, 24);
+            this.editCustomerToolStripMenuItem.Size = new System.Drawing.Size(210, 24);
             this.editCustomerToolStripMenuItem.Text = "Edit Customer";
             this.editCustomerToolStripMenuItem.Click += new System.EventHandler(this.editCustomerToolStripMenuItem_Click);
             // 
             // deleteCustomerToolStripMenuItem
             // 
             this.deleteCustomerToolStripMenuItem.Name = "deleteCustomerToolStripMenuItem";
-            this.deleteCustomerToolStripMenuItem.Size = new System.Drawing.Size(189, 24);
+            this.deleteCustomerToolStripMenuItem.Size = new System.Drawing.Size(210, 24);
             this.deleteCustomerToolStripMenuItem.Text = "Delete Customer";
             // 
             // bookToolStripMenuItem
@@ -139,32 +139,32 @@
             this.borrowToolStripMenuItem,
             this.returnToolStripMenuItem});
             this.bookToolStripMenuItem.Name = "bookToolStripMenuItem";
-            this.bookToolStripMenuItem.Size = new System.Drawing.Size(189, 24);
+            this.bookToolStripMenuItem.Size = new System.Drawing.Size(210, 24);
             this.bookToolStripMenuItem.Text = "Book";
             // 
             // borrowToolStripMenuItem
             // 
             this.borrowToolStripMenuItem.Name = "borrowToolStripMenuItem";
-            this.borrowToolStripMenuItem.Size = new System.Drawing.Size(140, 26);
+            this.borrowToolStripMenuItem.Size = new System.Drawing.Size(224, 26);
             this.borrowToolStripMenuItem.Text = "Borrow";
             // 
             // returnToolStripMenuItem
             // 
             this.returnToolStripMenuItem.Name = "returnToolStripMenuItem";
-            this.returnToolStripMenuItem.Size = new System.Drawing.Size(140, 26);
+            this.returnToolStripMenuItem.Size = new System.Drawing.Size(224, 26);
             this.returnToolStripMenuItem.Text = "Return";
             // 
             // showDetailsToolStripMenuItem
             // 
             this.showDetailsToolStripMenuItem.Name = "showDetailsToolStripMenuItem";
-            this.showDetailsToolStripMenuItem.Size = new System.Drawing.Size(189, 24);
+            this.showDetailsToolStripMenuItem.Size = new System.Drawing.Size(210, 24);
             this.showDetailsToolStripMenuItem.Text = "Show Details";
             this.showDetailsToolStripMenuItem.Click += new System.EventHandler(this.showDetailsToolStripMenuItem_Click);
             // 
             // sendEmailToolStripMenuItem
             // 
             this.sendEmailToolStripMenuItem.Name = "sendEmailToolStripMenuItem";
-            this.sendEmailToolStripMenuItem.Size = new System.Drawing.Size(189, 24);
+            this.sendEmailToolStripMenuItem.Size = new System.Drawing.Size(210, 24);
             this.sendEmailToolStripMenuItem.Text = "Send Email";
             this.sendEmailToolStripMenuItem.Click += new System.EventHandler(this.sendEmailToolStripMenuItem_Click);
             // 

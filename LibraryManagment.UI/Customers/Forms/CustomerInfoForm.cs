@@ -23,7 +23,12 @@ namespace LibraryManagment.UI.Customers.Forms
 
         private void CustomerInfoForm_Load(object sender, EventArgs e)
         {
-            //CustomerInfoControl1.LoadInfo(_CustomerID);
+            customerInfoControl1.LoadInfo(customerID);
+        }
+
+        private void btnCancel_Click(object sender, EventArgs e)
+        {
+            this.Close();
         }
     }
 }
