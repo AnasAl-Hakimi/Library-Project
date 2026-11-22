@@ -28,10 +28,11 @@
         /// </summary>
         private void InitializeComponent()
         {
+            this.components = new System.ComponentModel.Container();
             this.panel1 = new System.Windows.Forms.Panel();
             this.lTitle = new System.Windows.Forms.Label();
             this.btnCancel = new System.Windows.Forms.Button();
-            this.TabLoginInfo = new System.Windows.Forms.TabControl();
+            this.tabControl = new System.Windows.Forms.TabControl();
             this.tabPage1 = new System.Windows.Forms.TabPage();
             this.btnNext = new System.Windows.Forms.Button();
             this.cbRole = new System.Windows.Forms.ComboBox();
@@ -53,10 +54,12 @@
             this.lUserName = new System.Windows.Forms.Label();
             this.label5 = new System.Windows.Forms.Label();
             this.btnSave = new System.Windows.Forms.Button();
+            this.errorProvider1 = new System.Windows.Forms.ErrorProvider(this.components);
             this.panel1.SuspendLayout();
-            this.TabLoginInfo.SuspendLayout();
+            this.tabControl.SuspendLayout();
             this.tabPage1.SuspendLayout();
             this.tabPage2.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.errorProvider1)).BeginInit();
             this.SuspendLayout();
             // 
             // panel1
@@ -93,15 +96,15 @@
             this.btnCancel.UseVisualStyleBackColor = false;
             this.btnCancel.Click += new System.EventHandler(this.btnCancel_Click);
             // 
-            // TabLoginInfo
+            // tabControl
             // 
-            this.TabLoginInfo.Controls.Add(this.tabPage1);
-            this.TabLoginInfo.Controls.Add(this.tabPage2);
-            this.TabLoginInfo.Location = new System.Drawing.Point(13, 107);
-            this.TabLoginInfo.Name = "TabLoginInfo";
-            this.TabLoginInfo.SelectedIndex = 0;
-            this.TabLoginInfo.Size = new System.Drawing.Size(869, 346);
-            this.TabLoginInfo.TabIndex = 35;
+            this.tabControl.Controls.Add(this.tabPage1);
+            this.tabControl.Controls.Add(this.tabPage2);
+            this.tabControl.Location = new System.Drawing.Point(13, 107);
+            this.tabControl.Name = "tabControl";
+            this.tabControl.SelectedIndex = 0;
+            this.tabControl.Size = new System.Drawing.Size(869, 346);
+            this.tabControl.TabIndex = 35;
             // 
             // tabPage1
             // 
@@ -138,7 +141,7 @@
             // 
             this.cbRole.FormattingEnabled = true;
             this.cbRole.Items.AddRange(new object[] {
-            "Super Admin",
+            "User",
             "Admin"});
             this.cbRole.Location = new System.Drawing.Point(160, 180);
             this.cbRole.Name = "cbRole";
@@ -160,8 +163,9 @@
             this.txtName.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.8F);
             this.txtName.Location = new System.Drawing.Point(160, 99);
             this.txtName.Name = "txtName";
-            this.txtName.Size = new System.Drawing.Size(283, 30);
+            this.txtName.Size = new System.Drawing.Size(276, 30);
             this.txtName.TabIndex = 48;
+            this.txtName.Validating += new System.ComponentModel.CancelEventHandler(this.txtName_Validating);
             // 
             // lUserID
             // 
@@ -226,6 +230,7 @@
             this.btnBack.TabIndex = 61;
             this.btnBack.Text = "Back";
             this.btnBack.UseVisualStyleBackColor = false;
+            this.btnBack.Click += new System.EventHandler(this.btnBack_Click);
             // 
             // chkIsActive
             // 
@@ -245,6 +250,7 @@
             this.txtConfirmPassword.Name = "txtConfirmPassword";
             this.txtConfirmPassword.Size = new System.Drawing.Size(239, 30);
             this.txtConfirmPassword.TabIndex = 59;
+            this.txtConfirmPassword.Validating += new System.ComponentModel.CancelEventHandler(this.txtConfirmPassword_Validating);
             // 
             // label7
             // 
@@ -273,6 +279,7 @@
             this.txtPassword.Name = "txtPassword";
             this.txtPassword.Size = new System.Drawing.Size(239, 30);
             this.txtPassword.TabIndex = 56;
+            this.txtPassword.Validating += new System.ComponentModel.CancelEventHandler(this.txtPassword_Validating);
             // 
             // label3
             // 
@@ -301,6 +308,7 @@
             this.txtUserName.Name = "txtUserName";
             this.txtUserName.Size = new System.Drawing.Size(175, 30);
             this.txtUserName.TabIndex = 53;
+            this.txtUserName.Validating += new System.ComponentModel.CancelEventHandler(this.txtUserName_Validating);
             // 
             // lUserName
             // 
@@ -334,6 +342,11 @@
             this.btnSave.TabIndex = 36;
             this.btnSave.Text = "Save";
             this.btnSave.UseVisualStyleBackColor = false;
+            this.btnSave.Click += new System.EventHandler(this.btnSave_Click);
+            // 
+            // errorProvider1
+            // 
+            this.errorProvider1.ContainerControl = this;
             // 
             // AddUpdateUserForm
             // 
@@ -342,18 +355,20 @@
             this.BackColor = System.Drawing.Color.White;
             this.ClientSize = new System.Drawing.Size(893, 534);
             this.Controls.Add(this.btnSave);
-            this.Controls.Add(this.TabLoginInfo);
+            this.Controls.Add(this.tabControl);
             this.Controls.Add(this.btnCancel);
             this.Controls.Add(this.panel1);
             this.Name = "AddUpdateUserForm";
             this.Text = "AddUpdateUserForm";
+            this.Load += new System.EventHandler(this.AddUpdateUserForm_Load);
             this.panel1.ResumeLayout(false);
             this.panel1.PerformLayout();
-            this.TabLoginInfo.ResumeLayout(false);
+            this.tabControl.ResumeLayout(false);
             this.tabPage1.ResumeLayout(false);
             this.tabPage1.PerformLayout();
             this.tabPage2.ResumeLayout(false);
             this.tabPage2.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.errorProvider1)).EndInit();
             this.ResumeLayout(false);
 
         }
@@ -363,7 +378,7 @@
         private System.Windows.Forms.Panel panel1;
         private System.Windows.Forms.Label lTitle;
         private System.Windows.Forms.Button btnCancel;
-        private System.Windows.Forms.TabControl TabLoginInfo;
+        private System.Windows.Forms.TabControl tabControl;
         private System.Windows.Forms.TabPage tabPage1;
         private System.Windows.Forms.Label label4;
         private System.Windows.Forms.TextBox txtName;
@@ -385,5 +400,6 @@
         private System.Windows.Forms.Button btnNext;
         private System.Windows.Forms.Button btnSave;
         private System.Windows.Forms.Button btnBack;
+        private System.Windows.Forms.ErrorProvider errorProvider1;
     }
 }

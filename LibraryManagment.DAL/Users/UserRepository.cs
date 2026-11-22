@@ -11,7 +11,7 @@ namespace LibraryManagment.DAL
     public class UserRepository
     {
 
-        public static UserDTO GetUserInfoByID(int UserID)
+        public static UserDTO GetUserInfoByID(int ?UserID)
         {
             UserDTO User = null;
             string query = "SELECT * FROM Users WHERE UserID=@UserID";

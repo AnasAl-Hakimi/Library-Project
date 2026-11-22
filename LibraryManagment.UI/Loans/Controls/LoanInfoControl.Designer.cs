@@ -1,4 +1,4 @@
-﻿namespace LibraryManagment.UI.Fines.Controls
+﻿namespace LibraryManagment.UI.Loans.Controls
 {
     partial class LoanInfoControl
     {
@@ -35,7 +35,7 @@
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.Name = "LoanInfoControl";
-            this.Size = new System.Drawing.Size(967, 277);
+            this.Size = new System.Drawing.Size(639, 274);
             this.ResumeLayout(false);
 
         }
