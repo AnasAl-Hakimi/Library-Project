@@ -21,7 +21,7 @@ namespace LibraryManagment.UI.Customers.Controls
             InitializeComponent();
         }
 
-        public void LoadInfo(int customerID)
+        public void LoadInfo(int? customerID)
         {
             _CustomerID = customerID;
 

@@ -25,7 +25,7 @@ namespace LibraryManagment.BLL
         {
             return UserRepository.DeleteUser(UserID);
         }
-        public static UserDTO GetUserByID(int UserID)
+        public static UserDTO GetUserByID(int? UserID)
         {
             if (UserID < 1)
                 return null;

@@ -30,19 +30,20 @@ namespace LibraryManagment.DAL
                         {
                             if (reader.Read())
                             {
-                                Customers.FullName = (string)reader["FullName"];
+                                Customers.CustomerID = Convert.ToInt32(reader["CustomerID"]);
+                                Customers.FullName =Convert.ToString(reader["FullName"]);
 
                                 if (reader["Phone"] != DBNull.Value)
-                                    Customers.Phone = (string)reader["Phone"];
+                                    Customers.Phone = Convert.ToString(reader["Phone"]);
                                 else
                                     Customers.Phone = "";
                                 if (reader["Email"] != DBNull.Value)
-                                    Customers.Email = (string)reader["Email"];
+                                    Customers.Email = Convert.ToString(reader["Email"]);
                                 else
                                     Customers.Email = "";
 
-                                Customers.RegistrationDate = (DateTime)reader["RegistrationDate"];
-                                Customers.IsActive = (bool)reader["IsActive"];
+                                Customers.RegistrationDate = Convert.ToDateTime(reader["RegistrationDate"]);
+                                Customers.IsActive = Convert.ToBoolean(reader["IsActive"]);
                             }
                         }
                     }

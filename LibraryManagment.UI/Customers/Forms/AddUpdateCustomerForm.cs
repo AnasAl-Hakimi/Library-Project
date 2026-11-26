@@ -101,7 +101,7 @@ namespace LibraryManagment.UI.Customers.Forms
                 if (customerID.HasValue)
                 {
                     MessageBox.Show("Customer created successfully.", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                    lCustomerID.Text = customer.CustomerID.ToString();
+                    lCustomerID.Text = customerID.ToString();
                     return;
                 }
                 else
