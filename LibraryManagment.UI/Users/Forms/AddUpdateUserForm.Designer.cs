@@ -129,7 +129,7 @@
             this.btnNext.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnNext.Font = new System.Drawing.Font("Microsoft Sans Serif", 13.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnNext.ForeColor = System.Drawing.SystemColors.ControlText;
-            this.btnNext.Location = new System.Drawing.Point(686, 263);
+            this.btnNext.Location = new System.Drawing.Point(676, 263);
             this.btnNext.Name = "btnNext";
             this.btnNext.Size = new System.Drawing.Size(164, 39);
             this.btnNext.TabIndex = 36;
@@ -359,6 +359,7 @@
             this.Controls.Add(this.btnCancel);
             this.Controls.Add(this.panel1);
             this.Name = "AddUpdateUserForm";
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "AddUpdateUserForm";
             this.Load += new System.EventHandler(this.AddUpdateUserForm_Load);
             this.panel1.ResumeLayout(false);

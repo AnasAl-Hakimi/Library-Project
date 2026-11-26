@@ -1,4 +1,5 @@
 ﻿using LibraryManagment.BLL;
+using LibraryManagment.DTO;
 using LibraryManagment.UI.Global;
 using System;
 using System.Collections.Generic;
@@ -15,9 +16,14 @@ namespace LibraryManagment.UI.Users.Forms
     public partial class ChangeUserPasswodForm : Form
     {
 
-        public ChangeUserPasswodForm()
+        int? _userID = null;
+
+        UserDTO User;
+
+        public ChangeUserPasswodForm(int? userID)
         {
             InitializeComponent();
+            _userID = userID;
         }
 
         private void btnLogin_Click(object sender, EventArgs e)
@@ -27,7 +33,16 @@ namespace LibraryManagment.UI.Users.Forms
 
         private void ChangeUserPasswodForm_Load(object sender, EventArgs e)
         {
-            userInfoControl1.LoadUserInfo(clsGlobal.CurrentUser.UserID);
+            User = UserService.GetUserByID(_userID);
+
+            if (User != null)
+                userInfoControl1.LoadUserInfo(_userID);
+            else
+            {
+                MessageBox.Show("User not found.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            
+            }
         }
 
         private void txtCurrentPassword_Validating(object sender, CancelEventArgs e)
@@ -38,7 +53,7 @@ namespace LibraryManagment.UI.Users.Forms
             else
                 errorProvider1.SetError(txtCurrentPassword, null);
 
-            if(clsGlobal.CurrentUser.PasswordHash != txtCurrentPassword.Text)
+            if(User.PasswordHash != txtCurrentPassword.Text)
                 errorProvider1.SetError(txtCurrentPassword, "The password is incorrect.");
             else
                 errorProvider1.SetError(txtCurrentPassword, null);
@@ -51,9 +66,9 @@ namespace LibraryManagment.UI.Users.Forms
             if (!ValidateChildren())
                 return;
                          
-            clsGlobal.CurrentUser.PasswordHash = txtNewPassword.Text;
+            User.PasswordHash = txtNewPassword.Text;
 
-            if(UserService.Update(clsGlobal.CurrentUser))
+            if(UserService.Update(User))
             {
                 MessageBox.Show("Password updated successfully.");
                 

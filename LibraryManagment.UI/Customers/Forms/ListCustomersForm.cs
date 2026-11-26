@@ -56,12 +56,20 @@ namespace LibraryManagment.UI.Customers.Forms
         private void button1_Click(object sender, EventArgs e)
         {
             AddUpdateCustomerForm addCustomerForm = new AddUpdateCustomerForm();
-            addCustomerForm.Show();
+            addCustomerForm.ShowDialog();
+            ListCustomersForm_Load(null, null);
         }
 
         private void cbFilter_SelectedIndexChanged(object sender, EventArgs e)
         {
-            txtFilter.Visible = cbFilter.Text.Trim() != "None";
+
+            if (cbFilter.Text == "None")
+            {
+                txtFilter.Visible = false;
+                cbIsActive.Visible = false;
+                txtFilter.Text = "";
+            }
+
 
             if (cbFilter.Text == "Full Name")
             {
@@ -114,26 +122,62 @@ namespace LibraryManagment.UI.Customers.Forms
         private void addCustomerToolStripMenuItem_Click(object sender, EventArgs e)
         {
             AddUpdateCustomerForm addCustomerForm = new AddUpdateCustomerForm();
-            addCustomerForm.Show();
+            addCustomerForm.ShowDialog();
+            ListCustomersForm_Load(null, null);
+
         }
 
         private void showDetailsToolStripMenuItem_Click(object sender, EventArgs e)
         {
             int? CustomerID = (int)dgvListCustomers.CurrentRow.Cells[0].Value;
             CustomerInfoForm customerInfoForm = new CustomerInfoForm(CustomerID);
-            customerInfoForm.Show();
+            customerInfoForm.ShowDialog();
         }
 
         private void editCustomerToolStripMenuItem_Click(object sender, EventArgs e)
         {
             int? CustomerID = (int)dgvListCustomers.CurrentRow.Cells[0].Value;
             AddUpdateCustomerForm addCustomerForm = new AddUpdateCustomerForm(CustomerID);
-            addCustomerForm.Show();
+            addCustomerForm.ShowDialog();
+            ListCustomersForm_Load(null, null);
+
         }
 
         private void sendEmailToolStripMenuItem_Click(object sender, EventArgs e)
         {
             MessageBox.Show("The feature is not implement yet", "Not ready", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+
+        }
+
+        private void cbIsActive_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            string stringCulomn = "IsActive";
+            string stringValue = "";
+
+            switch (cbIsActive.Text)
+            {
+                case "All":
+                    stringValue = "All";
+                    break;
+                case "Yes":
+                    stringValue = "1";
+                    break;
+                case "No":
+                    stringValue = "0";
+                    break;
+            }
+
+            if (stringValue == "All")
+                _dtListCustomer.DefaultView.RowFilter = "";
+            else
+                _dtListCustomer.DefaultView.RowFilter = string.Format("[{0}]={1}", stringCulomn, stringValue);
+
+            lRecordCustomers.Text = dgvListCustomers.Rows.Count.ToString();
+
+        }
+
+        private void deleteCustomerToolStripMenuItem_Click(object sender, EventArgs e)
+        {
 
         }
     }

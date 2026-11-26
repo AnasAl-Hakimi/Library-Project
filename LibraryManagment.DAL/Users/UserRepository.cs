@@ -29,13 +29,14 @@ namespace LibraryManagment.DAL
                     {
                         if (reader.Read())
                         {
-                            
-                            User.UserID = (int)reader["UserID"];
-                            User.FullName = (string)reader["FullName"];
-                            User.Username = (string)reader["Username"];
-                            User.PasswordHash = (string)reader["PasswordHash"];
-                            User.Role = (string)reader["Roll"];
-                            User.IsActive = (bool)reader["IsActive"];
+                            User = new UserDTO();
+                            User.FullName = Convert.ToString( reader["FullName"]);
+                            User.Username = Convert.ToString(reader["Username"]);
+                            User.PasswordHash = Convert.ToString(reader["PasswordHash"]);
+                            User.Role = Convert.ToString(reader["Role"]);
+                            User.IsActive = Convert.ToBoolean(reader["IsActive"]);
+                            User.UserID = Convert.ToInt32(reader["UserID"]);
+
                         }
                     }
                 }
@@ -110,7 +111,6 @@ namespace LibraryManagment.DAL
                 }
                 catch (Exception ex)
                 {
-                    Console.WriteLine(ex.Message); // أو MessageBox.Show(ex.Message);
                     throw;
                 }
             }
@@ -159,7 +159,7 @@ namespace LibraryManagment.DAL
         {
             int ?UserID =null;
             string query = @"insert into Users (FullName, Username, PasswordHash, Roll, IsActive) 
-                             values (@FullName, @Username, @PasswordHash, @Roll, @IsActive)
+                             values (@FullName, @Username, @PasswordHash, @Role, @IsActive)
                                     select scope_Identity()";
             using (SqlConnection connection = new SqlConnection(DataAccessSettings.ConnectionString))
             {
@@ -167,7 +167,7 @@ namespace LibraryManagment.DAL
                 command.Parameters.AddWithValue("@FullName", User.FullName);
                 command.Parameters.AddWithValue("@Username", User.Username);
                 command.Parameters.AddWithValue("@PasswordHash", User.PasswordHash);
-                command.Parameters.AddWithValue("@Roll", User.Role);
+                command.Parameters.AddWithValue("@Role", User.Role);
                 command.Parameters.AddWithValue("@IsActive", User.IsActive);
                 try
                 {
@@ -193,7 +193,7 @@ namespace LibraryManagment.DAL
         {
             int IsUpdated = 0;
             string query = @"update Users set FullName=@FullName, Username=@Username, PasswordHash=@PasswordHash,
-                             Roll=@Roll, IsActive=@IsActive where UserID=@UserID";
+                             Role=@Role, IsActive=@IsActive where UserID=@UserID";
             using (SqlConnection connection = new SqlConnection(DataAccessSettings.ConnectionString))
             {
                 SqlCommand command = new SqlCommand(query, connection);
@@ -201,7 +201,7 @@ namespace LibraryManagment.DAL
                 command.Parameters.AddWithValue("@FullName", User.FullName);
                 command.Parameters.AddWithValue("@Username", User.Username);
                 command.Parameters.AddWithValue("@PasswordHash", User.PasswordHash);
-                command.Parameters.AddWithValue("@Roll", User.Role);
+                command.Parameters.AddWithValue("@Role", User.Role);
                 command.Parameters.AddWithValue("@IsActive", User.IsActive);
 
                 try

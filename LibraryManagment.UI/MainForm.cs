@@ -11,6 +11,9 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using LibraryManagment.UI.Loans.Forms;
+using LibraryManagment.UI.Customers.Forms;
+using LibraryManagment.UI.Users.Forms;
+using LibraryManagment.UI.Global;
 namespace LibraryManagment.UI
 {
     public partial class MainForm : Form
@@ -64,6 +67,47 @@ namespace LibraryManagment.UI
         private void listToolStripMenuItem_Click(object sender, EventArgs e)
         {
             ListLoansForm frm = new ListLoansForm();
+            frm.ShowDialog();
+        }
+
+        private void listToolStripMenuItem4_Click(object sender, EventArgs e)
+        {
+            ListCustomersForm frm = new ListCustomersForm();
+            frm.ShowDialog();
+        }
+
+        private void addToolStripMenuItem1_Click(object sender, EventArgs e)
+        {
+            AddUpdateCustomerForm frm = new AddUpdateCustomerForm();
+            frm.ShowDialog();
+        }
+
+        private void addToolStripMenuItem4_Click(object sender, EventArgs e)
+        {
+            ListUsersForm frm = new ListUsersForm();
+            frm.ShowDialog();
+        }
+
+        private void listToolStripMenuItem6_Click(object sender, EventArgs e)
+        {
+            AddUpdateUserForm frm = new AddUpdateUserForm();
+            frm.ShowDialog();
+        }
+
+        private void changePasswordToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            ChangeUserPasswodForm frm = new ChangeUserPasswodForm(clsGlobal.CurrentUser.UserID);
+            frm.ShowDialog();
+        }
+
+        private void aboutToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void applicationToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            UserInfoForm frm = new UserInfoForm(clsGlobal.CurrentUser.UserID);
             frm.ShowDialog();
         }
     }

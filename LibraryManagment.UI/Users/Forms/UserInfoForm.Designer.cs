@@ -42,7 +42,7 @@
             this.panel1.Dock = System.Windows.Forms.DockStyle.Top;
             this.panel1.Location = new System.Drawing.Point(0, 0);
             this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(779, 90);
+            this.panel1.Size = new System.Drawing.Size(752, 90);
             this.panel1.TabIndex = 0;
             // 
             // label1
@@ -61,7 +61,7 @@
             this.btnLogin.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnLogin.Font = new System.Drawing.Font("Microsoft Sans Serif", 13.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnLogin.ForeColor = System.Drawing.SystemColors.ControlText;
-            this.btnLogin.Location = new System.Drawing.Point(581, 369);
+            this.btnLogin.Location = new System.Drawing.Point(561, 371);
             this.btnLogin.Name = "btnLogin";
             this.btnLogin.Size = new System.Drawing.Size(175, 46);
             this.btnLogin.TabIndex = 33;
@@ -74,7 +74,7 @@
             this.userInfoControl1.BackColor = System.Drawing.Color.White;
             this.userInfoControl1.Location = new System.Drawing.Point(3, 96);
             this.userInfoControl1.Name = "userInfoControl1";
-            this.userInfoControl1.Size = new System.Drawing.Size(753, 231);
+            this.userInfoControl1.Size = new System.Drawing.Size(747, 231);
             this.userInfoControl1.TabIndex = 34;
             // 
             // UserInfoForm
@@ -82,7 +82,7 @@
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.White;
-            this.ClientSize = new System.Drawing.Size(779, 429);
+            this.ClientSize = new System.Drawing.Size(752, 429);
             this.Controls.Add(this.userInfoControl1);
             this.Controls.Add(this.btnLogin);
             this.Controls.Add(this.panel1);
