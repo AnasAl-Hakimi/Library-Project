@@ -139,13 +139,15 @@
             // 
             // cbRole
             // 
+            this.cbRole.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cbRole.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.8F);
             this.cbRole.FormattingEnabled = true;
             this.cbRole.Items.AddRange(new object[] {
             "User",
             "Admin"});
             this.cbRole.Location = new System.Drawing.Point(160, 180);
             this.cbRole.Name = "cbRole";
-            this.cbRole.Size = new System.Drawing.Size(188, 24);
+            this.cbRole.Size = new System.Drawing.Size(188, 28);
             this.cbRole.TabIndex = 54;
             // 
             // label4
@@ -163,8 +165,9 @@
             this.txtName.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.8F);
             this.txtName.Location = new System.Drawing.Point(160, 99);
             this.txtName.Name = "txtName";
-            this.txtName.Size = new System.Drawing.Size(276, 30);
+            this.txtName.Size = new System.Drawing.Size(347, 30);
             this.txtName.TabIndex = 48;
+            this.txtName.TextChanged += new System.EventHandler(this.txtName_TextChanged);
             this.txtName.Validating += new System.ComponentModel.CancelEventHandler(this.txtName_Validating);
             // 
             // lUserID

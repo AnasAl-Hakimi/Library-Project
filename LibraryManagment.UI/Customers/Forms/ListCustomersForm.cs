@@ -1,4 +1,5 @@
 ﻿using LibraryManagment.BLL;
+using LibraryManagment.DTO;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -176,9 +177,33 @@ namespace LibraryManagment.UI.Customers.Forms
 
         }
 
-        private void deleteCustomerToolStripMenuItem_Click(object sender, EventArgs e)
+        private void contextMenuStrip1_Opening(object sender, CancelEventArgs e)
         {
 
+            bool IsActive = Convert.ToBoolean(dgvListCustomers.CurrentRow.Cells[5].Value);
+
+            ActiveCustomerToolStripMenuItem.Text = IsActive == true ? "DeActive Customer" : "Active Customer";
+            
+
+        
+        }
+
+        private void ActiveCustomerToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            if(dgvListCustomers.CurrentRow == null) return;
+
+            if (MessageBox.Show("Are you sure you want to change the status of this customer?", "Confirm Status Change",
+                MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.No)
+                return;
+
+            int customerID = (int)dgvListCustomers.CurrentRow.Cells[0].Value;
+            CustomerDTO user = CustomerService.GetCustomerByID(customerID);
+            if (user != null) {
+                user.IsActive = !user.IsActive;
+                CustomerService.Update(user);
+                ListCustomersForm_Load(null, null);
+
+            }
         }
     }
 }

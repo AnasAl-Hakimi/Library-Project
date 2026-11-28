@@ -122,7 +122,7 @@ namespace LibraryManagment.DAL
             DataTable dt = new DataTable();
 
             string query = @"select UserID, FullName, Username,Role,
-            case when  IsActive = 1 then 'Active' else 'UnActive' end as Status from @Users";
+            case when  IsActive = 1 then 'Active' else 'UnActive' end as Status from Users order by IsActive desc";
 
             using (SqlConnection connection = new SqlConnection(DataAccessSettings.ConnectionString))
             {
@@ -158,7 +158,7 @@ namespace LibraryManagment.DAL
         public static int? CreatedUser(UserDTO User)
         {
             int ?UserID =null;
-            string query = @"insert into Users (FullName, Username, PasswordHash, Roll, IsActive) 
+            string query = @"insert into Users (FullName, Username, PasswordHash, Role, IsActive) 
                              values (@FullName, @Username, @PasswordHash, @Role, @IsActive)
                                     select scope_Identity()";
             using (SqlConnection connection = new SqlConnection(DataAccessSettings.ConnectionString))
@@ -182,8 +182,7 @@ namespace LibraryManagment.DAL
                 }
                 catch (Exception)
                 {
-                    UserID = -1;
-                    throw;
+
                 }
             }
             return UserID;
