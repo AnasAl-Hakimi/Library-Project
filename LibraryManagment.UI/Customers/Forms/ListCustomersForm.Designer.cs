@@ -156,13 +156,13 @@
             // borrowToolStripMenuItem
             // 
             this.borrowToolStripMenuItem.Name = "borrowToolStripMenuItem";
-            this.borrowToolStripMenuItem.Size = new System.Drawing.Size(224, 32);
+            this.borrowToolStripMenuItem.Size = new System.Drawing.Size(161, 32);
             this.borrowToolStripMenuItem.Text = "Borrow";
             // 
             // returnToolStripMenuItem
             // 
             this.returnToolStripMenuItem.Name = "returnToolStripMenuItem";
-            this.returnToolStripMenuItem.Size = new System.Drawing.Size(224, 32);
+            this.returnToolStripMenuItem.Size = new System.Drawing.Size(161, 32);
             this.returnToolStripMenuItem.Text = "Return";
             // 
             // showDetailsToolStripMenuItem

@@ -32,12 +32,11 @@
             this.btnCancel = new System.Windows.Forms.Button();
             this.panel1 = new System.Windows.Forms.Panel();
             this.label1 = new System.Windows.Forms.Label();
-            this.dgvCustomerBorrow = new System.Windows.Forms.DataGridView();
             this.contextMenuStrip1 = new System.Windows.Forms.ContextMenuStrip(this.components);
             this.showBookDetailsToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.usLoanHistory1 = new LibraryManagment.UI.Customers.Controls.LoanHistoryControl();
             this.customerInfoControl1 = new LibraryManagment.UI.Customers.Controls.CustomerInfoControl();
             this.panel1.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.dgvCustomerBorrow)).BeginInit();
             this.contextMenuStrip1.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -47,10 +46,10 @@
             this.btnCancel.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnCancel.Font = new System.Drawing.Font("Microsoft Sans Serif", 13.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnCancel.ForeColor = System.Drawing.SystemColors.ControlText;
-            this.btnCancel.Location = new System.Drawing.Point(654, 564);
+            this.btnCancel.Location = new System.Drawing.Point(852, 617);
             this.btnCancel.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.btnCancel.Name = "btnCancel";
-            this.btnCancel.Size = new System.Drawing.Size(215, 46);
+            this.btnCancel.Size = new System.Drawing.Size(206, 46);
             this.btnCancel.TabIndex = 30;
             this.btnCancel.Text = "Cancel";
             this.btnCancel.UseVisualStyleBackColor = false;
@@ -64,36 +63,18 @@
             this.panel1.Location = new System.Drawing.Point(0, 0);
             this.panel1.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(881, 108);
+            this.panel1.Size = new System.Drawing.Size(1080, 108);
             this.panel1.TabIndex = 31;
             // 
             // label1
             // 
             this.label1.AutoSize = true;
             this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 23.8F);
-            this.label1.Location = new System.Drawing.Point(233, 38);
+            this.label1.Location = new System.Drawing.Point(326, 39);
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(403, 46);
             this.label1.TabIndex = 32;
             this.label1.Text = "Customer Information";
-            // 
-            // dgvCustomerBorrow
-            // 
-            this.dgvCustomerBorrow.AllowUserToAddRows = false;
-            this.dgvCustomerBorrow.AllowUserToDeleteRows = false;
-            this.dgvCustomerBorrow.BackgroundColor = System.Drawing.Color.White;
-            this.dgvCustomerBorrow.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dgvCustomerBorrow.ContextMenuStrip = this.contextMenuStrip1;
-            this.dgvCustomerBorrow.Location = new System.Drawing.Point(13, 385);
-            this.dgvCustomerBorrow.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
-            this.dgvCustomerBorrow.MultiSelect = false;
-            this.dgvCustomerBorrow.Name = "dgvCustomerBorrow";
-            this.dgvCustomerBorrow.ReadOnly = true;
-            this.dgvCustomerBorrow.RowHeadersWidth = 51;
-            this.dgvCustomerBorrow.RowTemplate.Height = 24;
-            this.dgvCustomerBorrow.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dgvCustomerBorrow.Size = new System.Drawing.Size(861, 162);
-            this.dgvCustomerBorrow.TabIndex = 32;
             // 
             // contextMenuStrip1
             // 
@@ -109,13 +90,21 @@
             this.showBookDetailsToolStripMenuItem.Size = new System.Drawing.Size(202, 24);
             this.showBookDetailsToolStripMenuItem.Text = "Show Book Details";
             // 
+            // usLoanHistory1
+            // 
+            this.usLoanHistory1.BackColor = System.Drawing.Color.White;
+            this.usLoanHistory1.Location = new System.Drawing.Point(0, 350);
+            this.usLoanHistory1.Name = "usLoanHistory1";
+            this.usLoanHistory1.Size = new System.Drawing.Size(1080, 262);
+            this.usLoanHistory1.TabIndex = 36;
+            // 
             // customerInfoControl1
             // 
             this.customerInfoControl1.BackColor = System.Drawing.Color.White;
             this.customerInfoControl1.Location = new System.Drawing.Point(13, 114);
-            this.customerInfoControl1.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.customerInfoControl1.Margin = new System.Windows.Forms.Padding(4);
             this.customerInfoControl1.Name = "customerInfoControl1";
-            this.customerInfoControl1.Size = new System.Drawing.Size(857, 265);
+            this.customerInfoControl1.Size = new System.Drawing.Size(849, 239);
             this.customerInfoControl1.TabIndex = 34;
             // 
             // CustomerInfoForm
@@ -123,9 +112,9 @@
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.White;
-            this.ClientSize = new System.Drawing.Size(881, 621);
+            this.ClientSize = new System.Drawing.Size(1080, 674);
+            this.Controls.Add(this.usLoanHistory1);
             this.Controls.Add(this.customerInfoControl1);
-            this.Controls.Add(this.dgvCustomerBorrow);
             this.Controls.Add(this.panel1);
             this.Controls.Add(this.btnCancel);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedToolWindow;
@@ -136,7 +125,6 @@
             this.Load += new System.EventHandler(this.CustomerInfoForm_Load);
             this.panel1.ResumeLayout(false);
             this.panel1.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.dgvCustomerBorrow)).EndInit();
             this.contextMenuStrip1.ResumeLayout(false);
             this.ResumeLayout(false);
 
@@ -147,9 +135,9 @@
         private System.Windows.Forms.Button btnCancel;
         private System.Windows.Forms.Panel panel1;
         private System.Windows.Forms.Label label1;
-        private System.Windows.Forms.DataGridView dgvCustomerBorrow;
         private System.Windows.Forms.ContextMenuStrip contextMenuStrip1;
         private System.Windows.Forms.ToolStripMenuItem showBookDetailsToolStripMenuItem;
         private Controls.CustomerInfoControl customerInfoControl1;
+        private Controls.LoanHistoryControl usLoanHistory1;
     }
 }
