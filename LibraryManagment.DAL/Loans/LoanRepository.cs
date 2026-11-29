@@ -208,6 +208,39 @@ namespace LibraryManagment.DAL
             return dtAllLoans;
         }
 
+        public static DataTable GetByCustomerID(int?    CustomerID)
+        {
+            DataTable dtCustomerLoans = new DataTable();
+            string query = @"SELECT Loans.LoanID, Books.Title, Books.ISBN,
+ BookCopies.Barcode, Loans.BorrowDate, Loans.ReturnDate, Loans.LoanFee, BookCopies.BookStatus
+FROM     Books INNER JOIN
+                  BookCopies ON Books.BookID = BookCopies.BookID INNER JOIN
+                  Loans ON BookCopies.CopyID = Loans.CopyID
+                  where CustomerID =  @CustomerID";
+            using (SqlConnection connection = new SqlConnection(DataAccessSettings.ConnectionString))
+            {
+                using (SqlCommand command = new SqlCommand(query, connection))
+                {
+                    command.Parameters.AddWithValue("@CustomerID", CustomerID);
+                    try
+                    {
+                        connection.Open();
+                        using (SqlDataReader reader = command.ExecuteReader())
+                        {
+                            if (reader.HasRows)
+                            {
+                                dtCustomerLoans.Load(reader);
+                            }
+                        }
+                    }
+                    catch (Exception ex)
+                    {
+                        throw ex;
+                    }
+                }
+            }
+            return dtCustomerLoans;
+        }
 
     }
 }

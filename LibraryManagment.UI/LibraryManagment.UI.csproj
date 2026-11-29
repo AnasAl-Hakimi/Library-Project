@@ -100,6 +100,12 @@
     <Compile Include="Customers\Controls\CustomerInfoControl.Designer.cs">
       <DependentUpon>CustomerInfoControl.cs</DependentUpon>
     </Compile>
+    <Compile Include="Loans\Controls\LoanHistoryControl.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Loans\Controls\LoanHistoryControl.Designer.cs">
+      <DependentUpon>LoanHistoryControl.cs</DependentUpon>
+    </Compile>
     <Compile Include="Customers\Forms\AddUpdateCustomerForm.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -245,6 +251,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Customers\Controls\CustomerInfoControl.resx">
       <DependentUpon>CustomerInfoControl.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Loans\Controls\LoanHistoryControl.resx">
+      <DependentUpon>LoanHistoryControl.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Customers\Forms\AddUpdateCustomerForm.resx">
       <DependentUpon>AddUpdateCustomerForm.cs</DependentUpon>

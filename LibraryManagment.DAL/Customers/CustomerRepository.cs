@@ -62,7 +62,7 @@ namespace LibraryManagment.DAL
         {
             DataTable dt = new DataTable();
 
-            string query = @"select CustomerID, FullName, Phone, Email, RegistrationDate, IsActive from Customers";
+            string query = @"select CustomerID, FullName, Phone, Email, RegistrationDate, IsActive from Customers order by IsActive desc";
 
             using (SqlConnection connection = new SqlConnection(DataAccessSettings.ConnectionString))
             {

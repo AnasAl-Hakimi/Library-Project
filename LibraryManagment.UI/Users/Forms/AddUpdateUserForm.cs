@@ -68,6 +68,7 @@ namespace LibraryManagment.UI.Users.Forms
                 txtPassword.Text = User.PasswordHash;
                 txtConfirmPassword.Text = User.PasswordHash;
                 chkIsActive.Checked = User.IsActive;
+
             }
         }
 
@@ -76,6 +77,8 @@ namespace LibraryManagment.UI.Users.Forms
             cbRole.SelectedIndex = 0;
             if(_Mode == enMode.AddNew)
             {
+                btnNext.Enabled = false;
+                tabPage2.Enabled = false;
                 User = new UserDTO();
                 lTitle.Text = "Add New User";
                 return;
@@ -111,10 +114,11 @@ namespace LibraryManagment.UI.Users.Forms
                 {
                     MessageBox.Show("User created successfully.", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
                     lUserID.Text = userID.ToString();
+                    lTitle.Text = "Update User";
                     return;
                 }
                 else
-                    MessageBox.Show("Failed to create customer.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    MessageBox.Show("Failed to create User.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
             else
             {
@@ -124,7 +128,7 @@ namespace LibraryManagment.UI.Users.Forms
 
                 }
                 else
-                    MessageBox.Show("Failed to Update customer.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    MessageBox.Show("Failed to Update User.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
 
         }
@@ -138,7 +142,9 @@ namespace LibraryManagment.UI.Users.Forms
             else
             {
                 errorProvider1.SetError(txtName,null);
+
             }
+
         }
 
         private void txtUserName_Validating(object sender, CancelEventArgs e)
@@ -185,6 +191,15 @@ namespace LibraryManagment.UI.Users.Forms
                 errorProvider1.SetError(txtConfirmPassword, null);
             }
 
+        }
+
+        private void txtName_TextChanged(object sender, EventArgs e)
+        {
+            if(txtName.Text != "")
+            {
+                btnNext.Enabled = true;
+                tabPage2.Enabled = true;
+            }
         }
     }
 }

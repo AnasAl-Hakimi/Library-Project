@@ -45,6 +45,11 @@ namespace LibraryManagment.UI.Customers.Controls
             lEmail.Text = customer.Email;
             lbRegistrationDate.Text = customer.RegistrationDate.ToShortDateString();
             lIsActive.Text = customer.IsActive ? "Yes" : "No";
-        }   
+        }
+
+        private void CustomerInfoControl_Load(object sender, EventArgs e)
+        {
+
+        }
     }
 }
