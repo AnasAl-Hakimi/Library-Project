@@ -99,6 +99,32 @@ namespace LibraryManagment.DAL
             return table;
         }
 
+        public static DataTable GetAll_View()
+        {
+            const string query = "SELECT * FROM Book_Copies_View";
+            DataTable table = new DataTable();
+
+            using (SqlConnection connection = new SqlConnection(DataAccessSettings.ConnectionString))
+            using (SqlCommand command = new SqlCommand(query, connection))
+            {
+
+                try
+                {
+                    connection.Open();
+                    using (SqlDataReader reader = command.ExecuteReader())
+                    {
+                        table.Load(reader);
+                    }
+                }
+                catch (Exception ex)
+                {
+                    throw ex;
+                }
+            }
+
+            return table;
+        }
+
         public static int? Add(BookCopyDTO bookCopy)
         {
             const string query = @"INSERT INTO BookCopies (BookID, Barcode, BookStatus)

@@ -14,6 +14,7 @@ namespace LibraryManagment.UI.Loans.Forms
     public partial class SelectBookCopyForm : Form
     {
 
+        DataTable dtbooks;
 
         public int? SelectedBookCopyID { get; set; }
 
@@ -26,7 +27,10 @@ namespace LibraryManagment.UI.Loans.Forms
 
         private void SelectBookCopyForm_Load(object sender, EventArgs e)
         {
-            dgvCopies.DataSource = BLL.BookCopyService.GetAllBookCopies();
+            cmbSearch.SelectedIndex= 0;
+            dtbooks =  BLL.BookCopyService.GetAllBookCopies_View();
+            dgvCopies.DataSource = dtbooks;
+
 
             if (dgvCopies.RowCount == 0) return;
 
@@ -42,6 +46,37 @@ namespace LibraryManagment.UI.Loans.Forms
         {
             SelectedBookCopyID = (int)dgvCopies.SelectedRows[0].Cells[0].Value;
             this.Close();
+        }
+
+        private void cmbSearch_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            txtSearch.Clear();
+        }
+
+        private void txtSearch_KeyPress(object sender, KeyPressEventArgs e)
+        {
+            if(cmbSearch.SelectedIndex<2)
+              e.Handled = char.IsLetter(e.KeyChar);
+        }
+
+        private void txtSearch_TextChanged(object sender, EventArgs e)
+        {
+           string column=cmbSearch.Text;
+           string value=txtSearch.Text.Trim();
+            
+            if(column.Contains("ID"))
+            {
+                if (int.TryParse(value, out int id))
+                    dtbooks.DefaultView.RowFilter = $"{column} = {id}";
+                else
+                    dtbooks.DefaultView.RowFilter = "";
+
+            }
+            else
+            {
+                dtbooks.DefaultView.RowFilter = $"[{column}] LIKE '%{value}%'";
+            }
+
         }
     }
 }
