@@ -41,20 +41,20 @@
             this.label4 = new System.Windows.Forms.Label();
             this.btnSave = new System.Windows.Forms.Button();
             this.pnlContent = new System.Windows.Forms.Panel();
-            this.txtLoanFee = new System.Windows.Forms.TextBox();
             this.panel1 = new System.Windows.Forms.Panel();
             this.loanSummeryControl = new LibraryManagment.UI.Loans.Controls.LoanSummeryControl();
+            this.pnlInput = new System.Windows.Forms.Panel();
+            this.lblBookInfo = new System.Windows.Forms.Label();
+            this.txtLoanFee = new System.Windows.Forms.TextBox();
+            this.lblCustomerInfo = new System.Windows.Forms.Label();
             this.dtpDueDate = new System.Windows.Forms.DateTimePicker();
             this.dtpBorrowDate = new System.Windows.Forms.DateTimePicker();
-            this.lblBookInfo = new System.Windows.Forms.Label();
-            this.lblCustomerInfo = new System.Windows.Forms.Label();
             this.errorProvider = new System.Windows.Forms.ErrorProvider(this.components);
-            this.pnlInput = new System.Windows.Forms.Panel();
             this.pnlHeader.SuspendLayout();
             this.pnlContent.SuspendLayout();
             this.panel1.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.errorProvider)).BeginInit();
             this.pnlInput.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.errorProvider)).BeginInit();
             this.SuspendLayout();
             // 
             // btnClose
@@ -184,16 +184,6 @@
             this.pnlContent.Size = new System.Drawing.Size(1000, 600);
             this.pnlContent.TabIndex = 10;
             // 
-            // txtLoanFee
-            // 
-            this.txtLoanFee.Font = new System.Drawing.Font("Microsoft Sans Serif", 15.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtLoanFee.Location = new System.Drawing.Point(673, 166);
-            this.txtLoanFee.Name = "txtLoanFee";
-            this.txtLoanFee.Size = new System.Drawing.Size(267, 31);
-            this.txtLoanFee.TabIndex = 16;
-            this.txtLoanFee.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.txtLoanFee_KeyPress);
-            this.txtLoanFee.Validating += new System.ComponentModel.CancelEventHandler(this.txtLoanFee_Validating);
-            // 
             // panel1
             // 
             this.panel1.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
@@ -211,49 +201,6 @@
             this.loanSummeryControl.Size = new System.Drawing.Size(976, 209);
             this.loanSummeryControl.TabIndex = 0;
             this.loanSummeryControl.Visible = false;
-            // 
-            // dtpDueDate
-            // 
-            this.dtpDueDate.CalendarFont = new System.Drawing.Font("Microsoft Sans Serif", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.dtpDueDate.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.dtpDueDate.Location = new System.Drawing.Point(673, 96);
-            this.dtpDueDate.Name = "dtpDueDate";
-            this.dtpDueDate.Size = new System.Drawing.Size(270, 26);
-            this.dtpDueDate.TabIndex = 14;
-            this.dtpDueDate.Validating += new System.ComponentModel.CancelEventHandler(this.dtpDueDate_Validating);
-            // 
-            // dtpBorrowDate
-            // 
-            this.dtpBorrowDate.CalendarFont = new System.Drawing.Font("Microsoft Sans Serif", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.dtpBorrowDate.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.dtpBorrowDate.Location = new System.Drawing.Point(673, 18);
-            this.dtpBorrowDate.Name = "dtpBorrowDate";
-            this.dtpBorrowDate.Size = new System.Drawing.Size(270, 26);
-            this.dtpBorrowDate.TabIndex = 13;
-            // 
-            // lblBookInfo
-            // 
-            this.lblBookInfo.AutoSize = true;
-            this.lblBookInfo.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblBookInfo.Location = new System.Drawing.Point(259, 175);
-            this.lblBookInfo.Name = "lblBookInfo";
-            this.lblBookInfo.Size = new System.Drawing.Size(79, 20);
-            this.lblBookInfo.TabIndex = 12;
-            this.lblBookInfo.Text = "Book-Info";
-            // 
-            // lblCustomerInfo
-            // 
-            this.lblCustomerInfo.AutoSize = true;
-            this.lblCustomerInfo.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblCustomerInfo.Location = new System.Drawing.Point(259, 58);
-            this.lblCustomerInfo.Name = "lblCustomerInfo";
-            this.lblCustomerInfo.Size = new System.Drawing.Size(111, 20);
-            this.lblCustomerInfo.TabIndex = 11;
-            this.lblCustomerInfo.Text = "Customer-Info";
-            // 
-            // errorProvider
-            // 
-            this.errorProvider.ContainerControl = this;
             // 
             // pnlInput
             // 
@@ -274,6 +221,59 @@
             this.pnlInput.Size = new System.Drawing.Size(976, 212);
             this.pnlInput.TabIndex = 17;
             // 
+            // lblBookInfo
+            // 
+            this.lblBookInfo.AutoSize = true;
+            this.lblBookInfo.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F);
+            this.lblBookInfo.Location = new System.Drawing.Point(260, 176);
+            this.lblBookInfo.Name = "lblBookInfo";
+            this.lblBookInfo.Size = new System.Drawing.Size(68, 17);
+            this.lblBookInfo.TabIndex = 12;
+            this.lblBookInfo.Text = "Book-Info";
+            // 
+            // txtLoanFee
+            // 
+            this.txtLoanFee.Font = new System.Drawing.Font("Microsoft Sans Serif", 15.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtLoanFee.Location = new System.Drawing.Point(673, 166);
+            this.txtLoanFee.Name = "txtLoanFee";
+            this.txtLoanFee.Size = new System.Drawing.Size(267, 31);
+            this.txtLoanFee.TabIndex = 16;
+            this.txtLoanFee.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.txtLoanFee_KeyPress);
+            this.txtLoanFee.Validating += new System.ComponentModel.CancelEventHandler(this.txtLoanFee_Validating);
+            // 
+            // lblCustomerInfo
+            // 
+            this.lblCustomerInfo.AutoSize = true;
+            this.lblCustomerInfo.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F);
+            this.lblCustomerInfo.Location = new System.Drawing.Point(260, 58);
+            this.lblCustomerInfo.Name = "lblCustomerInfo";
+            this.lblCustomerInfo.Size = new System.Drawing.Size(96, 17);
+            this.lblCustomerInfo.TabIndex = 11;
+            this.lblCustomerInfo.Text = "Customer-Info";
+            // 
+            // dtpDueDate
+            // 
+            this.dtpDueDate.CalendarFont = new System.Drawing.Font("Microsoft Sans Serif", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.dtpDueDate.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.dtpDueDate.Location = new System.Drawing.Point(673, 96);
+            this.dtpDueDate.Name = "dtpDueDate";
+            this.dtpDueDate.Size = new System.Drawing.Size(270, 26);
+            this.dtpDueDate.TabIndex = 14;
+            this.dtpDueDate.Validating += new System.ComponentModel.CancelEventHandler(this.dtpDueDate_Validating);
+            // 
+            // dtpBorrowDate
+            // 
+            this.dtpBorrowDate.CalendarFont = new System.Drawing.Font("Microsoft Sans Serif", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.dtpBorrowDate.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.dtpBorrowDate.Location = new System.Drawing.Point(673, 18);
+            this.dtpBorrowDate.Name = "dtpBorrowDate";
+            this.dtpBorrowDate.Size = new System.Drawing.Size(270, 26);
+            this.dtpBorrowDate.TabIndex = 13;
+            // 
+            // errorProvider
+            // 
+            this.errorProvider.ContainerControl = this;
+            // 
             // LoanEditorForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -291,9 +291,9 @@
             this.pnlHeader.PerformLayout();
             this.pnlContent.ResumeLayout(false);
             this.panel1.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)(this.errorProvider)).EndInit();
             this.pnlInput.ResumeLayout(false);
             this.pnlInput.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.errorProvider)).EndInit();
             this.ResumeLayout(false);
 
         }

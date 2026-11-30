@@ -82,9 +82,9 @@
             // btnAddCustomer
             // 
             this.btnAddCustomer.Font = new System.Drawing.Font("Microsoft Sans Serif", 14.75F);
-            this.btnAddCustomer.Location = new System.Drawing.Point(597, 37);
+            this.btnAddCustomer.Location = new System.Drawing.Point(597, 49);
             this.btnAddCustomer.Name = "btnAddCustomer";
-            this.btnAddCustomer.Size = new System.Drawing.Size(176, 50);
+            this.btnAddCustomer.Size = new System.Drawing.Size(176, 38);
             this.btnAddCustomer.TabIndex = 4;
             this.btnAddCustomer.Text = "Add New";
             this.btnAddCustomer.UseVisualStyleBackColor = true;
@@ -93,9 +93,9 @@
             // btnSelect
             // 
             this.btnSelect.Font = new System.Drawing.Font("Microsoft Sans Serif", 14.75F);
-            this.btnSelect.Location = new System.Drawing.Point(779, 37);
+            this.btnSelect.Location = new System.Drawing.Point(779, 49);
             this.btnSelect.Name = "btnSelect";
-            this.btnSelect.Size = new System.Drawing.Size(176, 50);
+            this.btnSelect.Size = new System.Drawing.Size(176, 38);
             this.btnSelect.TabIndex = 3;
             this.btnSelect.Text = "Select";
             this.btnSelect.UseVisualStyleBackColor = true;
@@ -107,19 +107,20 @@
             this.cmbSearch.Font = new System.Drawing.Font("Microsoft Sans Serif", 12.25F);
             this.cmbSearch.FormattingEnabled = true;
             this.cmbSearch.Items.AddRange(new object[] {
-            "ID",
+            "CustomerID",
             "Fullname",
             "Email"});
-            this.cmbSearch.Location = new System.Drawing.Point(159, 46);
+            this.cmbSearch.Location = new System.Drawing.Point(143, 59);
             this.cmbSearch.Name = "cmbSearch";
-            this.cmbSearch.Size = new System.Drawing.Size(172, 28);
+            this.cmbSearch.Size = new System.Drawing.Size(188, 28);
             this.cmbSearch.TabIndex = 3;
+            this.cmbSearch.SelectedIndexChanged += new System.EventHandler(this.cmbSearch_SelectedIndexChanged);
             // 
             // label1
             // 
             this.label1.AutoSize = true;
             this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 13.25F);
-            this.label1.Location = new System.Drawing.Point(50, 52);
+            this.label1.Location = new System.Drawing.Point(34, 65);
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(103, 22);
             this.label1.TabIndex = 2;
@@ -128,10 +129,12 @@
             // txtSearch
             // 
             this.txtSearch.Font = new System.Drawing.Font("Microsoft Sans Serif", 12.25F);
-            this.txtSearch.Location = new System.Drawing.Point(346, 48);
+            this.txtSearch.Location = new System.Drawing.Point(337, 59);
             this.txtSearch.Name = "txtSearch";
-            this.txtSearch.Size = new System.Drawing.Size(225, 26);
+            this.txtSearch.Size = new System.Drawing.Size(254, 26);
             this.txtSearch.TabIndex = 1;
+            this.txtSearch.TextChanged += new System.EventHandler(this.txtSearch_TextChanged);
+            this.txtSearch.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.txtSearch_KeyPress);
             // 
             // dgvCustomers
             // 

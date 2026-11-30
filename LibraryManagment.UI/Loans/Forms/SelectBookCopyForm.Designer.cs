@@ -91,9 +91,9 @@
             // btnSelect
             // 
             this.btnSelect.Font = new System.Drawing.Font("Microsoft Sans Serif", 14.75F);
-            this.btnSelect.Location = new System.Drawing.Point(736, 37);
+            this.btnSelect.Location = new System.Drawing.Point(736, 51);
             this.btnSelect.Name = "btnSelect";
-            this.btnSelect.Size = new System.Drawing.Size(222, 50);
+            this.btnSelect.Size = new System.Drawing.Size(222, 36);
             this.btnSelect.TabIndex = 7;
             this.btnSelect.Text = "Select";
             this.btnSelect.UseVisualStyleBackColor = true;
@@ -101,22 +101,25 @@
             // 
             // cmbSearch
             // 
+            this.cmbSearch.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cmbSearch.Font = new System.Drawing.Font("Microsoft Sans Serif", 12.25F);
             this.cmbSearch.FormattingEnabled = true;
             this.cmbSearch.Items.AddRange(new object[] {
-            "ID",
-            "BookTitle",
-            "Parcode"});
-            this.cmbSearch.Location = new System.Drawing.Point(162, 59);
+            "CopyID",
+            "BookID",
+            "Title",
+            "Barcode"});
+            this.cmbSearch.Location = new System.Drawing.Point(146, 59);
             this.cmbSearch.Name = "cmbSearch";
-            this.cmbSearch.Size = new System.Drawing.Size(172, 28);
+            this.cmbSearch.Size = new System.Drawing.Size(197, 28);
             this.cmbSearch.TabIndex = 8;
+            this.cmbSearch.SelectedIndexChanged += new System.EventHandler(this.cmbSearch_SelectedIndexChanged);
             // 
             // label1
             // 
             this.label1.AutoSize = true;
             this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 13.25F);
-            this.label1.Location = new System.Drawing.Point(53, 65);
+            this.label1.Location = new System.Drawing.Point(37, 65);
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(103, 22);
             this.label1.TabIndex = 6;
@@ -127,8 +130,10 @@
             this.txtSearch.Font = new System.Drawing.Font("Microsoft Sans Serif", 12.25F);
             this.txtSearch.Location = new System.Drawing.Point(349, 61);
             this.txtSearch.Name = "txtSearch";
-            this.txtSearch.Size = new System.Drawing.Size(283, 26);
+            this.txtSearch.Size = new System.Drawing.Size(365, 26);
             this.txtSearch.TabIndex = 5;
+            this.txtSearch.TextChanged += new System.EventHandler(this.txtSearch_TextChanged);
+            this.txtSearch.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.txtSearch_KeyPress);
             // 
             // dgvCopies
             // 
