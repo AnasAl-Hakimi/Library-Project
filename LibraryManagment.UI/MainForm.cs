@@ -14,6 +14,7 @@ using LibraryManagment.UI.Loans.Forms;
 using LibraryManagment.UI.Customers.Forms;
 using LibraryManagment.UI.Users.Forms;
 using LibraryManagment.UI.Global;
+using LibraryManagment.UI.settings;
 namespace LibraryManagment.UI
 {
     public partial class MainForm : Form
@@ -100,14 +101,32 @@ namespace LibraryManagment.UI
             frm.ShowDialog();
         }
 
-        private void aboutToolStripMenuItem_Click(object sender, EventArgs e)
+        private void UserInfoToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            UserInfoForm frm = new UserInfoForm(clsGlobal.CurrentUser.UserID);
+            frm.ShowDialog();
+        }
+
+        private void aboutToolStripMenuItem1_Click(object sender, EventArgs e)
+        {
+            AboutForm frm = new AboutForm();
+            frm.ShowDialog();
+        }
+
+        private void settingsToolStripMenuItem_Click(object sender, EventArgs e)
         {
 
         }
 
-        private void applicationToolStripMenuItem_Click(object sender, EventArgs e)
+        private void loanFineSettingsToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            UserInfoForm frm = new UserInfoForm(clsGlobal.CurrentUser.UserID);
+            LoanFineForm frm = new LoanFineForm();
+            frm.ShowDialog();
+        }
+
+        private void databaseBackupToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            DataBaseBackupForm frm = new DataBaseBackupForm();
             frm.ShowDialog();
         }
     }
