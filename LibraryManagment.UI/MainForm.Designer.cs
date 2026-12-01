@@ -49,15 +49,15 @@
             this.addToolStripMenuItem4 = new System.Windows.Forms.ToolStripMenuItem();
             this.listToolStripMenuItem6 = new System.Windows.Forms.ToolStripMenuItem();
             this.settingsToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.applicationToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.UserInfoToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.changePasswordToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.aboutToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.logoutToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.lblTitle = new System.Windows.Forms.Label();
-            this.pbLogo = new System.Windows.Forms.PictureBox();
+            this.applicationToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.loanFineSettingsToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.databaseBackupToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.aboutToolStripMenuItem1 = new System.Windows.Forms.ToolStripMenuItem();
+            this.logoutToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.lblTitle = new System.Windows.Forms.Label();
+            this.pbLogo = new System.Windows.Forms.PictureBox();
             this.menuStripMain.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pbLogo)).BeginInit();
             this.SuspendLayout();
@@ -214,34 +214,35 @@
             // addToolStripMenuItem4
             // 
             this.addToolStripMenuItem4.Name = "addToolStripMenuItem4";
-            this.addToolStripMenuItem4.Size = new System.Drawing.Size(224, 56);
+            this.addToolStripMenuItem4.Size = new System.Drawing.Size(189, 56);
             this.addToolStripMenuItem4.Text = "List";
             this.addToolStripMenuItem4.Click += new System.EventHandler(this.addToolStripMenuItem4_Click);
             // 
             // listToolStripMenuItem6
             // 
             this.listToolStripMenuItem6.Name = "listToolStripMenuItem6";
-            this.listToolStripMenuItem6.Size = new System.Drawing.Size(224, 56);
+            this.listToolStripMenuItem6.Size = new System.Drawing.Size(189, 56);
             this.listToolStripMenuItem6.Text = "Add";
             this.listToolStripMenuItem6.Click += new System.EventHandler(this.listToolStripMenuItem6_Click);
             // 
             // settingsToolStripMenuItem
             // 
             this.settingsToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.applicationToolStripMenuItem,
+            this.UserInfoToolStripMenuItem,
             this.changePasswordToolStripMenuItem,
-            this.aboutToolStripMenuItem,
+            this.applicationToolStripMenuItem,
             this.aboutToolStripMenuItem1});
             this.settingsToolStripMenuItem.Name = "settingsToolStripMenuItem";
             this.settingsToolStripMenuItem.Size = new System.Drawing.Size(174, 56);
             this.settingsToolStripMenuItem.Text = "Settings";
+            this.settingsToolStripMenuItem.Click += new System.EventHandler(this.settingsToolStripMenuItem_Click);
             // 
-            // applicationToolStripMenuItem
+            // UserInfoToolStripMenuItem
             // 
-            this.applicationToolStripMenuItem.Name = "applicationToolStripMenuItem";
-            this.applicationToolStripMenuItem.Size = new System.Drawing.Size(423, 56);
-            this.applicationToolStripMenuItem.Text = "Current User Info";
-            this.applicationToolStripMenuItem.Click += new System.EventHandler(this.applicationToolStripMenuItem_Click);
+            this.UserInfoToolStripMenuItem.Name = "UserInfoToolStripMenuItem";
+            this.UserInfoToolStripMenuItem.Size = new System.Drawing.Size(423, 56);
+            this.UserInfoToolStripMenuItem.Text = "Current User Info";
+            this.UserInfoToolStripMenuItem.Click += new System.EventHandler(this.UserInfoToolStripMenuItem_Click);
             // 
             // changePasswordToolStripMenuItem
             // 
@@ -250,15 +251,35 @@
             this.changePasswordToolStripMenuItem.Text = "Change Password";
             this.changePasswordToolStripMenuItem.Click += new System.EventHandler(this.changePasswordToolStripMenuItem_Click);
             // 
-            // aboutToolStripMenuItem
+            // applicationToolStripMenuItem
             // 
-            this.aboutToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.applicationToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.loanFineSettingsToolStripMenuItem,
             this.databaseBackupToolStripMenuItem});
-            this.aboutToolStripMenuItem.Name = "aboutToolStripMenuItem";
-            this.aboutToolStripMenuItem.Size = new System.Drawing.Size(423, 56);
-            this.aboutToolStripMenuItem.Text = "Application";
-            this.aboutToolStripMenuItem.Click += new System.EventHandler(this.aboutToolStripMenuItem_Click);
+            this.applicationToolStripMenuItem.Name = "applicationToolStripMenuItem";
+            this.applicationToolStripMenuItem.Size = new System.Drawing.Size(423, 56);
+            this.applicationToolStripMenuItem.Text = "Application";
+            // 
+            // loanFineSettingsToolStripMenuItem
+            // 
+            this.loanFineSettingsToolStripMenuItem.Name = "loanFineSettingsToolStripMenuItem";
+            this.loanFineSettingsToolStripMenuItem.Size = new System.Drawing.Size(442, 56);
+            this.loanFineSettingsToolStripMenuItem.Text = "Loan & Fine Settings";
+            this.loanFineSettingsToolStripMenuItem.Click += new System.EventHandler(this.loanFineSettingsToolStripMenuItem_Click);
+            // 
+            // databaseBackupToolStripMenuItem
+            // 
+            this.databaseBackupToolStripMenuItem.Name = "databaseBackupToolStripMenuItem";
+            this.databaseBackupToolStripMenuItem.Size = new System.Drawing.Size(442, 56);
+            this.databaseBackupToolStripMenuItem.Text = "Database Backup";
+            this.databaseBackupToolStripMenuItem.Click += new System.EventHandler(this.databaseBackupToolStripMenuItem_Click);
+            // 
+            // aboutToolStripMenuItem1
+            // 
+            this.aboutToolStripMenuItem1.Name = "aboutToolStripMenuItem1";
+            this.aboutToolStripMenuItem1.Size = new System.Drawing.Size(423, 56);
+            this.aboutToolStripMenuItem1.Text = "About";
+            this.aboutToolStripMenuItem1.Click += new System.EventHandler(this.aboutToolStripMenuItem1_Click);
             // 
             // logoutToolStripMenuItem
             // 
@@ -287,24 +308,6 @@
             this.pbLogo.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.pbLogo.TabIndex = 1;
             this.pbLogo.TabStop = false;
-            // 
-            // loanFineSettingsToolStripMenuItem
-            // 
-            this.loanFineSettingsToolStripMenuItem.Name = "loanFineSettingsToolStripMenuItem";
-            this.loanFineSettingsToolStripMenuItem.Size = new System.Drawing.Size(442, 56);
-            this.loanFineSettingsToolStripMenuItem.Text = "Loan & Fine Settings";
-            // 
-            // databaseBackupToolStripMenuItem
-            // 
-            this.databaseBackupToolStripMenuItem.Name = "databaseBackupToolStripMenuItem";
-            this.databaseBackupToolStripMenuItem.Size = new System.Drawing.Size(442, 56);
-            this.databaseBackupToolStripMenuItem.Text = "Database Backup";
-            // 
-            // aboutToolStripMenuItem1
-            // 
-            this.aboutToolStripMenuItem1.Name = "aboutToolStripMenuItem1";
-            this.aboutToolStripMenuItem1.Size = new System.Drawing.Size(423, 56);
-            this.aboutToolStripMenuItem1.Text = "About";
             // 
             // MainForm
             // 
@@ -346,9 +349,9 @@
         private System.Windows.Forms.ToolStripMenuItem addToolStripMenuItem4;
         private System.Windows.Forms.ToolStripMenuItem listToolStripMenuItem6;
         private System.Windows.Forms.ToolStripMenuItem settingsToolStripMenuItem;
-        private System.Windows.Forms.ToolStripMenuItem applicationToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem UserInfoToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem changePasswordToolStripMenuItem;
-        private System.Windows.Forms.ToolStripMenuItem aboutToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem applicationToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem logoutToolStripMenuItem;
         private System.Windows.Forms.PictureBox pbLogo;
         private System.Windows.Forms.Label lblTitle;

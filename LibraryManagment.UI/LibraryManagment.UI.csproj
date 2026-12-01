@@ -195,6 +195,24 @@
     <Compile Include="obj\Debug\.NETFramework,Version=v4.8.AssemblyAttributes.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="settings\AboutForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="settings\AboutForm.Designer.cs">
+      <DependentUpon>AboutForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="settings\DataBaseBackupForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="settings\DataBaseBackupForm.Designer.cs">
+      <DependentUpon>DataBaseBackupForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="settings\LoanFineForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="settings\LoanFineForm.Designer.cs">
+      <DependentUpon>LoanFineForm.cs</DependentUpon>
+    </Compile>
     <Compile Include="Users\Controls\UserInfoControl.cs">
       <SubType>UserControl</SubType>
     </Compile>
@@ -295,6 +313,15 @@
       <Generator>ResXFileCodeGenerator</Generator>
       <SubType>Designer</SubType>
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="settings\AboutForm.resx">
+      <DependentUpon>AboutForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="settings\DataBaseBackupForm.resx">
+      <DependentUpon>DataBaseBackupForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="settings\LoanFineForm.resx">
+      <DependentUpon>LoanFineForm.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Users\Controls\UserInfoControl.resx">
       <DependentUpon>UserInfoControl.cs</DependentUpon>
