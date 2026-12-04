@@ -25,35 +25,44 @@ namespace LibraryManagment.DAL
 
         public static BookCopyDTO GetByID(int copyID)
         {
-            const string query = "SELECT CopyID, BookID, Barcode, BookStatus FROM BookCopies WHERE CopyID = @CopyID";
+            BookCopyDTO BookCopy = null;
+
 
             using (SqlConnection connection = new SqlConnection(DataAccessSettings.ConnectionString))
-            using (SqlCommand command = new SqlCommand(query, connection))
             {
-                command.Parameters.AddWithValue("@CopyID", copyID);
-                try
+                using (SqlCommand command = new SqlCommand("SP_BookCopy_GetByID", connection))
                 {
-                    connection.Open();
-
-                    using (SqlDataReader reader = command.ExecuteReader())
+                    command.CommandType = CommandType.StoredProcedure;
+                    command.Parameters.AddWithValue("@CopyID", copyID);
+                    try
                     {
-                        return reader.Read() ? MapBookCopy(reader) : null;
+                        connection.Open();
+
+                        using (SqlDataReader reader = command.ExecuteReader())
+                        {
+                            if (reader.Read())
+                            {
+                                BookCopy = MapBookCopy(reader);
+                            }
+                        }
+                    }
+                    catch (Exception ex)
+                    {
+                        throw ex;
                     }
                 }
-                catch (Exception ex)
-                {
-                    throw ex;
-                }
             }
+            return BookCopy;
         }
 
         public static BookCopyDTO GetByBarcode(string barcode)
         {
-            const string query = "SELECT CopyID, BookID, Barcode, BookStatus FROM BookCopies WHERE Barcode = @Barcode";
+            BookCopyDTO BookCopy = null;
 
             using (SqlConnection connection = new SqlConnection(DataAccessSettings.ConnectionString))
-            using (SqlCommand command = new SqlCommand(query, connection))
+            using (SqlCommand command = new SqlCommand("SP_BookCopy_GetByBarcode", connection))
             {
+                command.CommandType = CommandType.StoredProcedure;
                 command.Parameters.AddWithValue("@Barcode", barcode);
 
                 try
@@ -62,7 +71,11 @@ namespace LibraryManagment.DAL
 
                     using (SqlDataReader reader = command.ExecuteReader())
                     {
-                        return reader.Read() ? MapBookCopy(reader) : null;
+                        
+                        if (reader.Read())
+                        {
+                            BookCopy = MapBookCopy(reader);
+                        }
                     }
 
                 }
@@ -71,136 +84,152 @@ namespace LibraryManagment.DAL
                     throw ex;
                 }
             }
+            return BookCopy;
         }
 
         public static DataTable GetAll()
         {
-            const string query = "SELECT CopyID, BookID, Barcode, BookStatus FROM BookCopies";
-            DataTable table = new DataTable();
+            DataTable dtAllBookCopy = new DataTable();
 
             using (SqlConnection connection = new SqlConnection(DataAccessSettings.ConnectionString))
-            using (SqlCommand command = new SqlCommand(query, connection))
             {
-
-                try
+                using (SqlCommand command = new SqlCommand("SP_BookCopy_GetAll", connection))
                 {
-                    connection.Open();
-                    using (SqlDataReader reader = command.ExecuteReader())
+                    command.CommandType = CommandType.StoredProcedure; 
+                    try
                     {
-                        table.Load(reader);
+                        connection.Open();
+                        using (SqlDataReader reader = command.ExecuteReader())
+                        {
+                            dtAllBookCopy.Load(reader);
+                        }
+                    }
+                    catch (Exception ex)
+                    {
+                        throw ex;
                     }
                 }
-                catch (Exception ex)
-                {
-                    throw ex;
-                }
             }
-
-            return table;
+            return dtAllBookCopy;
         }
 
         public static DataTable GetAll_View()
         {
-            const string query = "SELECT * FROM Book_Copies_View";
-            DataTable table = new DataTable();
+            DataTable dtBookCopyView = new DataTable();
 
             using (SqlConnection connection = new SqlConnection(DataAccessSettings.ConnectionString))
-            using (SqlCommand command = new SqlCommand(query, connection))
             {
-
-                try
+                using (SqlCommand command = new SqlCommand("SP_BookCopies_View", connection))
                 {
-                    connection.Open();
-                    using (SqlDataReader reader = command.ExecuteReader())
+                    command.CommandType = CommandType.StoredProcedure;
+                    try
                     {
-                        table.Load(reader);
+                        connection.Open();
+                        using (SqlDataReader reader = command.ExecuteReader())
+                        {
+                            dtBookCopyView.Load(reader);
+                        }
+                    }
+                    catch (Exception ex)
+                    {
+                        throw ex;
                     }
                 }
-                catch (Exception ex)
-                {
-                    throw ex;
-                }
-            }
 
-            return table;
+                return dtBookCopyView;
+            }
         }
 
         public static int? Add(BookCopyDTO bookCopy)
         {
-            const string query = @"INSERT INTO BookCopies (BookID, Barcode, BookStatus)
-                                   VALUES (@BookID, @Barcode, @BookStatus);
-                                   SELECT SCOPE_IDENTITY();";
+            int? BookCopyID = null;
 
             using (SqlConnection connection = new SqlConnection(DataAccessSettings.ConnectionString))
-            using (SqlCommand command = new SqlCommand(query, connection))
             {
-                command.Parameters.AddWithValue("@BookID", bookCopy.BookID);
-                command.Parameters.AddWithValue("@Barcode", bookCopy.Barcode);
-                command.Parameters.AddWithValue("@BookStatus", (byte)bookCopy.BookStatus);
-
-                try
+                using (SqlCommand command = new SqlCommand("SP_BookCopy_Create", connection))
                 {
-                    connection.Open();
+                    command.CommandType = CommandType.StoredProcedure;
 
-                    object result = command.ExecuteScalar();
-                    return result == null ? (int?)null : Convert.ToInt32(result);
-                }
-                catch (Exception ex)
-                {
-                    throw ex;
+                    command.Parameters.AddWithValue("@BookID", bookCopy.BookID);
+                    command.Parameters.AddWithValue("@Barcode", bookCopy.Barcode);
+                    command.Parameters.AddWithValue("@BookStatus", (byte)bookCopy.BookStatus);
 
+                    try
+                    {
+                        connection.Open();
+                        object result = command.ExecuteScalar();
+
+                        if (result != null && int.TryParse(result.ToString(), out int ID))
+                        {
+                            BookCopyID = ID;
+                        }
+                    }
+                    catch (Exception ex)
+                    {
+                        throw ex;
+
+                    }
                 }
             }
+            return BookCopyID;
 
         }
 
         public static bool Update(BookCopyDTO bookCopy)
         {
-            const string query = @"UPDATE BookCopies
-                                   SET BookID = @BookID, Barcode = @Barcode, BookStatus = @BookStatus
-                                   WHERE CopyID = @CopyID";
+            bool IsUpdated = false;
 
             using (SqlConnection connection = new SqlConnection(DataAccessSettings.ConnectionString))
-            using (SqlCommand command = new SqlCommand(query, connection))
             {
-                command.Parameters.AddWithValue("@CopyID", bookCopy.CopyID);
-                command.Parameters.AddWithValue("@BookID", bookCopy.BookID);
-                command.Parameters.AddWithValue("@Barcode", bookCopy.Barcode);
-                command.Parameters.AddWithValue("@BookStatus", (byte)bookCopy.BookStatus);
-                connection.Open();
-                try
+                using (SqlCommand command = new SqlCommand("SP_BookCopy_Update", connection))
                 {
-                    return command.ExecuteNonQuery() > 0;
+                    command.CommandType = CommandType.StoredProcedure;
 
+                    command.Parameters.AddWithValue("@CopyID", bookCopy.CopyID);
+                    command.Parameters.AddWithValue("@BookID", bookCopy.BookID);
+                    command.Parameters.AddWithValue("@Barcode", bookCopy.Barcode);
+                    command.Parameters.AddWithValue("@BookStatus", (byte)bookCopy.BookStatus);
+                    connection.Open();
+                    try
+                    {
 
-                }
-                catch (Exception ex)
-                {
-                    throw ex;
+                        IsUpdated = command.ExecuteNonQuery() > 0;
+
+                    }
+                    catch (Exception ex)
+                    {
+                        throw ex;
+                    }
                 }
             }
+            return IsUpdated;
         }
 
         public static bool Delete(int copyID)
         {
-            const string query = "DELETE FROM BookCopies WHERE CopyID = @CopyID";
+            bool IsDeleted = false;
 
             using (SqlConnection connection = new SqlConnection(DataAccessSettings.ConnectionString))
-            using (SqlCommand command = new SqlCommand(query, connection))
             {
-                command.Parameters.AddWithValue("@CopyID", copyID);
-
-                try
+                using (SqlCommand command = new SqlCommand("SP_BookCopy_Delete", connection))
                 {
-                    connection.Open();
+                    command.CommandType = CommandType.StoredProcedure;
+                    command.Parameters.AddWithValue("@CopyID", copyID);
 
-                    return command.ExecuteNonQuery() > 0;
-                }
-                catch (Exception ex)
-                {
-                    throw ex;
+                    try
+                    {
+                        connection.Open();
+
+                        IsDeleted = command.ExecuteNonQuery() > 0;
+                    }
+                    catch (Exception ex)
+                    {
+                        throw ex;
+                    }
+
                 }
             }
+            return IsDeleted;
         }
     }
 }
