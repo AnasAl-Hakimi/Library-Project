@@ -65,5 +65,12 @@ namespace LibraryManagment.UI.Loans.Forms
                 ListLoansForm_Load(this, null);
             }
         }
+
+        private void informationToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            using (Form frm = new LoanInformationForm((int)dgvLoans.SelectedRows[0].Cells[0].Value))
+                frm.ShowDialog();
+            
+        }
     }
 }

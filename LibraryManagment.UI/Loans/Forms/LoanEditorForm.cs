@@ -88,8 +88,8 @@ namespace LibraryManagment.UI.Loans.Forms
             this.Text = lblTitle.Text;
             btnSave.Text = "Update";
 
-            lblCustomerInfo.Text = $"Selected CustomerID : {LoanData.CustomerID}";
-            lblBookInfo.Text = $"Selected CopyID : {LoanData.CopyID}";
+            lblCustomerInfo.Text = $"Selected^";
+            lblBookInfo.Text = $"Selected^";
             CustomerID= LoanData.CustomerID;
             CopyID = LoanData.CopyID;
 
@@ -185,8 +185,7 @@ namespace LibraryManagment.UI.Loans.Forms
 
                 if (frm.SelectedCustomerID != null && frm.SelectedCustomerID > 0)
                 {
-                    CustomerID = frm.SelectedCustomerID;
-                    lblCustomerInfo.Text = $"Selected With ID : {CustomerID}";
+                    lblCustomerInfo.Text = $"Selected^";
                     lblCustomerInfo.Visible = true;
                 }
                 else
@@ -203,8 +202,7 @@ namespace LibraryManagment.UI.Loans.Forms
 
                 if (frm.SelectedBookCopyID != null && frm.SelectedBookCopyID > 0)
                 {
-                    CopyID = frm.SelectedBookCopyID;
-                    lblBookInfo.Text = $"Selected With ID :{CopyID}";
+                    lblBookInfo.Text = $"Selected^";
                     lblBookInfo.Visible = true;
                 }
                 else
@@ -217,7 +215,7 @@ namespace LibraryManagment.UI.Loans.Forms
             if (dtpDueDate.Value < dtpBorrowDate.Value)
             {
                 e.Cancel = true;
-                errorProvider.SetError(dtpDueDate, "Due Date Cannot Be Before Borrow Date");
+                errorProvider.SetError(dtpDueDate, "due date must be after borrow date");
             }
             else
             {
@@ -242,7 +240,7 @@ namespace LibraryManagment.UI.Loans.Forms
 
         private void txtLoanFee_KeyPress(object sender, KeyPressEventArgs e)
         {
-            e.Handled = !(char.IsDigit(e.KeyChar));
+            e.Handled = (char.IsLetter(e.KeyChar));
         }
     }
 }

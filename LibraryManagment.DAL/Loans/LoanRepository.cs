@@ -79,7 +79,8 @@ namespace LibraryManagment.DAL
                     try
                     {
                         connection.Open();
-                        IsUpdated = command.ExecuteNonQuery() > 0;
+                        int rowsAffected = command.ExecuteNonQuery();
+                        IsUpdated = rowsAffected > 0;
                     }
                     catch (Exception ex)
                     {
@@ -150,7 +151,7 @@ namespace LibraryManagment.DAL
                                     CopyID = reader.GetInt32(reader.GetOrdinal("CopyID")),
                                     UserID = reader.GetInt32(reader.GetOrdinal("UserID")),
                                     BorrowDate = reader.GetDateTime(reader.GetOrdinal("BorrowDate")),
-                                    DueDate = reader.GetDateTime(reader.GetOrdinal("BorrowDate")),
+                                    DueDate = reader.GetDateTime(reader.GetOrdinal("DueDate")),
                                     LoanFee = reader.GetDecimal(reader.GetOrdinal("LoanFee"))
                                 };
 
