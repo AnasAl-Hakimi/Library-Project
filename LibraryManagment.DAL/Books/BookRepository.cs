@@ -17,27 +17,28 @@ namespace LibraryManagment.DAL
             return new BookDTO
             {
                 BookID = (int)reader["BookID"],
-                Title = (string)reader["Title"],
-                ISBN = reader["ISBN"] == DBNull.Value ? null : (string)reader["ISBN"],
-                Category = (BookCategory)(byte)reader["Category"],
+                Title  = (string)reader["Title"],
+                ISBN   = reader["ISBN"] == DBNull.Value ? null : (string)reader["ISBN"],
+                Category   = (BookCategory)(byte)reader["Category"],
                 AuthorName = (string)reader["AuthorName"],
                 PublicationYear = reader["PublicationYear"] == DBNull.Value ? (short?)null : (short)reader["PublicationYear"],
-                Publisher = reader["Publisher"] == DBNull.Value ? null : (string)reader["Publisher"],
+                Publisher   = reader["Publisher"] == DBNull.Value ? null : (string)reader["Publisher"],
                 Description = reader["Description"] == DBNull.Value ? null : (string)reader["Description"],
-                ImagePath = reader["ImagePath"] == DBNull.Value ? null : (string)reader["ImagePath"]
+                ImagePath   = reader["ImagePath"] == DBNull.Value ? null : (string)reader["ImagePath"]
             };
         }
 
         public static BookDTO GetByID(int BookID)
         {
             BookDTO Book = null;
-            string query = "SELECT BookID, Title, ISBN, Category, AuthorName, PublicationYear, Publisher, Description, ImagePath FROM Books WHERE BookID=@BookID";
 
             using (SqlConnection Connection = new SqlConnection(DataAccessSettings.ConnectionString))
             {
-                using (SqlCommand command = new SqlCommand(query, Connection))
+                using (SqlCommand command = new SqlCommand("SP_Book_GetByID", Connection))
                 {
+                    command.CommandType = CommandType.StoredProcedure;
                     command.Parameters.AddWithValue("@BookID", BookID);
+
                     try
                     {
                         Connection.Open();
@@ -52,7 +53,7 @@ namespace LibraryManagment.DAL
                     }
                     catch (Exception ex)
                     {
-                        throw;
+                        throw ex;
                     }
                 }
             }
@@ -60,15 +61,15 @@ namespace LibraryManagment.DAL
             return Book;
         }
 
-        public static BookDTO GetByISBN(string ISBN)
+        public static BookDTO GetByTitle(string Title)
         {
             BookDTO Book = null;
-            string query = "SELECT BookID, Title, ISBN, Category, AuthorName, PublicationYear, Publisher, Description,ImagePath FROM Books WHERE ISBN=@ISBN";
             using (SqlConnection Connection = new SqlConnection(DataAccessSettings.ConnectionString))
             {
-                using (SqlCommand command = new SqlCommand(query, Connection))
+                using (SqlCommand command = new SqlCommand("SP_Book_GetByTitle", Connection))
                 {
-                    command.Parameters.AddWithValue("@ISBN", ISBN);
+                    command.CommandType = CommandType.StoredProcedure;
+                    command.Parameters.AddWithValue("@Title", Title);
                     try
                     {
                         Connection.Open();
@@ -91,15 +92,15 @@ namespace LibraryManagment.DAL
 
         public static DataTable GetAll()
         {
-            DataTable dt = new DataTable();
+            DataTable dtAllBook = new DataTable();
 
-            string query = @"SELECT BookID, Title, ISBN, Category, AuthorName,
-            PublicationYear, Publisher, Description , ImagePath FROM Books";
 
             using (SqlConnection connection = new SqlConnection(DataAccessSettings.ConnectionString))
             {
-                using (SqlCommand command = new SqlCommand(query, connection))
+                using (SqlCommand command = new SqlCommand("SP_Book_GetAll", connection))
                 {
+                    command.CommandType = CommandType.StoredProcedure;
+
                     try
                     {
                         connection.Open();
@@ -108,34 +109,32 @@ namespace LibraryManagment.DAL
                         {
                             if (reader.HasRows)
                             {
-                                dt.Load(reader);
+                                dtAllBook.Load(reader);
                             }
 
                         }
                     }
                     catch (Exception ex)
                     {
-                         throw ;
+                        throw;
                     }
 
                 }
-                return dt;
+
             }
-
-
-
+            return dtAllBook;
         }
 
         public static int? Add(BookDTO Book)
         {
             int? BookID = null;
-            string query = @"INSERT INTO Books (Title, ISBN, Category, AuthorName, PublicationYear, Publisher, Description, ImagePath) 
-                             VALUES (@Title, @ISBN, @Category, @AuthorName, @PublicationYear, @Publisher, @Description, @ImagePath)
-                                    select scope_Identity()";
             using (SqlConnection connection = new SqlConnection(DataAccessSettings.ConnectionString))
             {
-                using (SqlCommand command = new SqlCommand(query, connection))
+                using (SqlCommand command = new SqlCommand("SP_Book_Create", connection))
                 {
+                   
+                    command.CommandType = CommandType.StoredProcedure;
+
                     command.Parameters.AddWithValue("@Title", Book.Title);
                     command.Parameters.AddWithValue("@ISBN", (object)Book.ISBN ?? DBNull.Value);
                     command.Parameters.AddWithValue("@Category", (byte)Book.Category);
@@ -149,9 +148,9 @@ namespace LibraryManagment.DAL
                     connection.Open();
                     object result = command.ExecuteScalar();
 
-                    if (result != null && int.TryParse(result.ToString(), out int insertedID))
+                    if (result != null && int.TryParse(result.ToString(), out int ID))
                     {
-                        BookID = insertedID;
+                        BookID = ID;
                     }
                 }
             }
@@ -160,14 +159,13 @@ namespace LibraryManagment.DAL
 
         public static bool Update(BookDTO Book)
         {
-            int IsUpdated = 0;
-            string query = @"UPDATE Books SET Title=@Title, ISBN=@ISBN, Category=@Category,
-                             AuthorName=@AuthorName, PublicationYear=@PublicationYear,
-                             Publisher=@Publisher, Description=@Description, ImagePath=@ImagePath WHERE BookID=@BookID";
+            bool IsUpdated = false;
             using (SqlConnection connection = new SqlConnection(DataAccessSettings.ConnectionString))
             {
-                using (SqlCommand command = new SqlCommand(query, connection))
+                using (SqlCommand command = new SqlCommand("SP_Book_Update", connection))
                 {
+                    command.CommandType = CommandType.StoredProcedure;
+
                     command.Parameters.AddWithValue("@Title", Book.Title);
                     command.Parameters.AddWithValue("@ISBN", (object)Book.ISBN ?? DBNull.Value);
                     command.Parameters.AddWithValue("@Category", (byte)Book.Category);
@@ -179,33 +177,32 @@ namespace LibraryManagment.DAL
                     command.Parameters.AddWithValue("@BookID", Book.BookID);
 
                     connection.Open();
-                    IsUpdated = command.ExecuteNonQuery();
+                    IsUpdated = command.ExecuteNonQuery() > 0;
                 }
             }
-            return IsUpdated > 0;
+            return IsUpdated;
         }
 
         public static bool Delete(int BookID)
         {
-            int IsDeleted = 0;
-            string query = @"delete from Books where BookID=@BookID";
+            bool IsDeleted = false;
             using (SqlConnection connection = new SqlConnection(DataAccessSettings.ConnectionString))
             {
-                using (SqlCommand command = new SqlCommand(query, connection))
+                using (SqlCommand command = new SqlCommand("SP_Book_Delete", connection))
                 {
                     command.Parameters.AddWithValue("@BookID", BookID);
                     try
                     {
                         connection.Open();
-                        IsDeleted = command.ExecuteNonQuery();
+                        IsDeleted = command.ExecuteNonQuery() > 0;
                     }
                     catch (Exception ex)
                     {
-                        return false;
+                        throw ex;
                     }
                 }
             }
-            return IsDeleted > 0;
+            return IsDeleted ;
         }
 
     }

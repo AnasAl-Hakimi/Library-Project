@@ -39,11 +39,11 @@ namespace LibraryManagment.BLL
             return BookRepository.GetByID(bookID);
         }
 
-        public static BookDTO GetBookByISBN(string isbn)
+        public static BookDTO GetBookByTitle(string title)
         {
-            if (string.IsNullOrWhiteSpace(isbn))
+            if (string.IsNullOrWhiteSpace(title))
                 return null;
-            return BookRepository.GetByISBN(isbn);
+            return BookRepository.GetByTitle(title);
         }
 
         public static DataTable GetAllBooks()

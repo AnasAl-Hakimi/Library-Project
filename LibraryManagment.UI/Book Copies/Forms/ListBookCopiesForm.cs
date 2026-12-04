@@ -15,7 +15,7 @@ namespace LibraryManagment.UI.Book_Copies.Forms
 {
     public partial class ListBookCopiesForm : Form
     {
-        private DataTable _dtBookCopies = BookCopyService.GetAllBookCopies();
+        private DataTable _dtBookCopies = BookCopyService.GetAllBookCopies_View();
 
         public ListBookCopiesForm()
         {
@@ -29,7 +29,7 @@ namespace LibraryManagment.UI.Book_Copies.Forms
 
         private void RefreshBookList()
         {
-            _dtBookCopies = BookCopyService.GetAllBookCopies();
+            _dtBookCopies = BookCopyService.GetAllBookCopies_View();
 
             dgvBookCopies.DataSource = _dtBookCopies;
             lblRecordsCount.Text = dgvBookCopies.Rows.Count.ToString();
@@ -37,18 +37,20 @@ namespace LibraryManagment.UI.Book_Copies.Forms
             if (dgvBookCopies.Rows.Count > 0)
             {
                 dgvBookCopies.Columns[0].HeaderText = "Copy ID";
-                dgvBookCopies.Columns[0].Width = 120;
+                dgvBookCopies.Columns[0].Width = 100;
 
                 dgvBookCopies.Columns[1].HeaderText = "Book ID";
-                dgvBookCopies.Columns[1].Width = 200;
+                dgvBookCopies.Columns[1].Width = 100;
  
                 dgvBookCopies.Columns[2].HeaderText = "Barcode";
                 dgvBookCopies.Columns[2].Width = 150;
 
-                dgvBookCopies.Columns[3].HeaderText = "BookStatus";
-                dgvBookCopies.Columns[3].Width = 200;
+                dgvBookCopies.Columns[3].HeaderText = "Title";
+                dgvBookCopies.Columns[3].Width = 180;
 
-                dgvBookCopies.RowTemplate.Height = 30;
+                dgvBookCopies.Columns[4].HeaderText = "ISBN";
+                dgvBookCopies.Columns[4].Width = 180;
+
             }
         }
         private void btnCancel_Click(object sender, EventArgs e)
