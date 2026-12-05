@@ -201,17 +201,17 @@
     <Compile Include="settings\AboutForm.Designer.cs">
       <DependentUpon>AboutForm.cs</DependentUpon>
     </Compile>
-    <Compile Include="settings\DataBaseBackupForm.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="settings\DataBaseBackupForm.Designer.cs">
-      <DependentUpon>DataBaseBackupForm.cs</DependentUpon>
-    </Compile>
     <Compile Include="settings\LoanFineForm.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="settings\LoanFineForm.Designer.cs">
       <DependentUpon>LoanFineForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="settings\SettingsForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="settings\SettingsForm.Designer.cs">
+      <DependentUpon>SettingsForm.cs</DependentUpon>
     </Compile>
     <Compile Include="Users\Controls\UserInfoControl.cs">
       <SubType>UserControl</SubType>
@@ -317,11 +317,11 @@
     <EmbeddedResource Include="settings\AboutForm.resx">
       <DependentUpon>AboutForm.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="settings\DataBaseBackupForm.resx">
-      <DependentUpon>DataBaseBackupForm.cs</DependentUpon>
-    </EmbeddedResource>
     <EmbeddedResource Include="settings\LoanFineForm.resx">
       <DependentUpon>LoanFineForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="settings\SettingsForm.resx">
+      <DependentUpon>SettingsForm.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Users\Controls\UserInfoControl.resx">
       <DependentUpon>UserInfoControl.cs</DependentUpon>

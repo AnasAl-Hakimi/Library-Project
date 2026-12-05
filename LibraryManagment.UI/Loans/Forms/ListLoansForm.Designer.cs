@@ -58,15 +58,17 @@
             this.pnlHeader.Controls.Add(this.lblTitle);
             this.pnlHeader.Dock = System.Windows.Forms.DockStyle.Top;
             this.pnlHeader.Location = new System.Drawing.Point(0, 0);
+            this.pnlHeader.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.pnlHeader.Name = "pnlHeader";
-            this.pnlHeader.Size = new System.Drawing.Size(1000, 67);
+            this.pnlHeader.Size = new System.Drawing.Size(1333, 82);
             this.pnlHeader.TabIndex = 0;
             // 
             // btnClose
             // 
-            this.btnClose.Location = new System.Drawing.Point(898, 9);
+            this.btnClose.Location = new System.Drawing.Point(1197, 11);
+            this.btnClose.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.btnClose.Name = "btnClose";
-            this.btnClose.Size = new System.Drawing.Size(89, 50);
+            this.btnClose.Size = new System.Drawing.Size(119, 62);
             this.btnClose.TabIndex = 2;
             this.btnClose.Text = "Close";
             this.btnClose.UseVisualStyleBackColor = true;
@@ -76,9 +78,10 @@
             // 
             this.lblTitle.AutoSize = true;
             this.lblTitle.Font = new System.Drawing.Font("Microsoft Sans Serif", 28.25F);
-            this.lblTitle.Location = new System.Drawing.Point(37, 9);
+            this.lblTitle.Location = new System.Drawing.Point(49, 11);
+            this.lblTitle.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblTitle.Name = "lblTitle";
-            this.lblTitle.Size = new System.Drawing.Size(122, 44);
+            this.lblTitle.Size = new System.Drawing.Size(156, 55);
             this.lblTitle.TabIndex = 1;
             this.lblTitle.Text = "Loans";
             // 
@@ -90,16 +93,19 @@
             this.dgvLoans.BackgroundColor = System.Drawing.Color.White;
             this.dgvLoans.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvLoans.ContextMenuStrip = this.contextMenuStrip;
-            this.dgvLoans.Location = new System.Drawing.Point(21, 132);
+            this.dgvLoans.Location = new System.Drawing.Point(28, 162);
+            this.dgvLoans.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.dgvLoans.Name = "dgvLoans";
             this.dgvLoans.ReadOnly = true;
+            this.dgvLoans.RowHeadersWidth = 51;
             this.dgvLoans.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dgvLoans.Size = new System.Drawing.Size(958, 435);
+            this.dgvLoans.Size = new System.Drawing.Size(1277, 535);
             this.dgvLoans.TabIndex = 1;
             // 
             // contextMenuStrip
             // 
             this.contextMenuStrip.Font = new System.Drawing.Font("Segoe UI", 13F);
+            this.contextMenuStrip.ImageScalingSize = new System.Drawing.Size(20, 20);
             this.contextMenuStrip.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.informationToolStripMenuItem,
             this.editToolStripMenuItem,
@@ -107,25 +113,25 @@
             this.sendEmailToolStripMenuItem,
             this.addFineToolStripMenuItem});
             this.contextMenuStrip.Name = "contextMenuStrip";
-            this.contextMenuStrip.Size = new System.Drawing.Size(211, 154);
+            this.contextMenuStrip.Size = new System.Drawing.Size(241, 174);
             // 
             // informationToolStripMenuItem
             // 
             this.informationToolStripMenuItem.Name = "informationToolStripMenuItem";
-            this.informationToolStripMenuItem.Size = new System.Drawing.Size(210, 30);
+            this.informationToolStripMenuItem.Size = new System.Drawing.Size(240, 34);
             this.informationToolStripMenuItem.Text = "Information";
             // 
             // editToolStripMenuItem
             // 
             this.editToolStripMenuItem.Name = "editToolStripMenuItem";
-            this.editToolStripMenuItem.Size = new System.Drawing.Size(210, 30);
+            this.editToolStripMenuItem.Size = new System.Drawing.Size(240, 34);
             this.editToolStripMenuItem.Text = "Edit";
             this.editToolStripMenuItem.Click += new System.EventHandler(this.editToolStripMenuItem_Click);
             // 
             // toolStripMenuItem2
             // 
             this.toolStripMenuItem2.Name = "toolStripMenuItem2";
-            this.toolStripMenuItem2.Size = new System.Drawing.Size(210, 30);
+            this.toolStripMenuItem2.Size = new System.Drawing.Size(240, 34);
             this.toolStripMenuItem2.Text = "Set As Returned";
             // 
             // sendEmailToolStripMenuItem
@@ -133,28 +139,29 @@
             this.sendEmailToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.emailToCustomerToolStripMenuItem});
             this.sendEmailToolStripMenuItem.Name = "sendEmailToolStripMenuItem";
-            this.sendEmailToolStripMenuItem.Size = new System.Drawing.Size(210, 30);
+            this.sendEmailToolStripMenuItem.Size = new System.Drawing.Size(240, 34);
             this.sendEmailToolStripMenuItem.Text = "Send";
             // 
             // emailToCustomerToolStripMenuItem
             // 
             this.emailToCustomerToolStripMenuItem.Name = "emailToCustomerToolStripMenuItem";
-            this.emailToCustomerToolStripMenuItem.Size = new System.Drawing.Size(231, 30);
+            this.emailToCustomerToolStripMenuItem.Size = new System.Drawing.Size(280, 34);
             this.emailToCustomerToolStripMenuItem.Text = "Email To Customer";
             // 
             // addFineToolStripMenuItem
             // 
             this.addFineToolStripMenuItem.Name = "addFineToolStripMenuItem";
-            this.addFineToolStripMenuItem.Size = new System.Drawing.Size(210, 30);
+            this.addFineToolStripMenuItem.Size = new System.Drawing.Size(240, 34);
             this.addFineToolStripMenuItem.Text = "Add Fine";
             // 
             // lblTotalRecords
             // 
             this.lblTotalRecords.AutoSize = true;
             this.lblTotalRecords.Font = new System.Drawing.Font("Microsoft Sans Serif", 12.25F);
-            this.lblTotalRecords.Location = new System.Drawing.Point(17, 570);
+            this.lblTotalRecords.Location = new System.Drawing.Point(23, 702);
+            this.lblTotalRecords.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblTotalRecords.Name = "lblTotalRecords";
-            this.lblTotalRecords.Size = new System.Drawing.Size(91, 20);
+            this.lblTotalRecords.Size = new System.Drawing.Size(116, 25);
             this.lblTotalRecords.TabIndex = 2;
             this.lblTotalRecords.Text = "#Records :";
             // 
@@ -162,9 +169,10 @@
             // 
             this.lblCount.AutoSize = true;
             this.lblCount.Font = new System.Drawing.Font("Microsoft Sans Serif", 12.25F);
-            this.lblCount.Location = new System.Drawing.Point(114, 570);
+            this.lblCount.Location = new System.Drawing.Point(152, 702);
+            this.lblCount.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblCount.Name = "lblCount";
-            this.lblCount.Size = new System.Drawing.Size(45, 20);
+            this.lblCount.Size = new System.Drawing.Size(60, 25);
             this.lblCount.TabIndex = 3;
             this.lblCount.Text = "0000";
             // 
@@ -172,9 +180,10 @@
             // 
             this.lblNoLoans.AutoSize = true;
             this.lblNoLoans.Font = new System.Drawing.Font("Microsoft Sans Serif", 18.25F);
-            this.lblNoLoans.Location = new System.Drawing.Point(366, 254);
+            this.lblNoLoans.Location = new System.Drawing.Point(488, 313);
+            this.lblNoLoans.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblNoLoans.Name = "lblNoLoans";
-            this.lblNoLoans.Size = new System.Drawing.Size(213, 29);
+            this.lblNoLoans.Size = new System.Drawing.Size(258, 35);
             this.lblNoLoans.TabIndex = 4;
             this.lblNoLoans.Text = "No Loans Found .";
             this.lblNoLoans.Visible = false;
@@ -189,16 +198,18 @@
             this.pnlContent.Controls.Add(this.lblTotalRecords);
             this.pnlContent.Dock = System.Windows.Forms.DockStyle.Fill;
             this.pnlContent.Location = new System.Drawing.Point(0, 0);
+            this.pnlContent.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.pnlContent.Name = "pnlContent";
-            this.pnlContent.Size = new System.Drawing.Size(1000, 600);
+            this.pnlContent.Size = new System.Drawing.Size(1333, 738);
             this.pnlContent.TabIndex = 5;
             // 
             // button1
             // 
             this.button1.Font = new System.Drawing.Font("Microsoft Sans Serif", 15.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.button1.Location = new System.Drawing.Point(843, 72);
+            this.button1.Location = new System.Drawing.Point(1124, 89);
+            this.button1.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.button1.Name = "button1";
-            this.button1.Size = new System.Drawing.Size(136, 50);
+            this.button1.Size = new System.Drawing.Size(181, 62);
             this.button1.TabIndex = 3;
             this.button1.Text = "Add";
             this.button1.UseVisualStyleBackColor = true;
@@ -206,13 +217,14 @@
             // 
             // ListLoansForm
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.AutoValidate = System.Windows.Forms.AutoValidate.EnableAllowFocusChange;
-            this.ClientSize = new System.Drawing.Size(1000, 600);
+            this.ClientSize = new System.Drawing.Size(1333, 738);
             this.Controls.Add(this.pnlHeader);
             this.Controls.Add(this.pnlContent);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;
+            this.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.Name = "ListLoansForm";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Loans";

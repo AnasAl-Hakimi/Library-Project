@@ -126,8 +126,20 @@ namespace LibraryManagment.UI
 
         private void databaseBackupToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            DataBaseBackupForm frm = new DataBaseBackupForm();
+            SettingsForm frm = new SettingsForm();
             frm.ShowDialog();
+        }
+
+        private void MainForm_Load(object sender, EventArgs e)
+        {
+            _ApplyPermissions();
+        }
+
+        private void _ApplyPermissions()
+        {
+            usersToolStripMenuItem.Visible = clsGlobal.CurrentUser.IsAdmin;
+            applicationToolStripMenuItem.Visible = clsGlobal.CurrentUser.IsAdmin;
+
         }
     }
 }

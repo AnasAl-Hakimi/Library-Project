@@ -10,9 +10,9 @@ using System.Windows.Forms;
 
 namespace LibraryManagment.UI.settings
 {
-    public partial class DataBaseBackupForm : Form
+    public partial class SettingsForm : Form
     {
-        public DataBaseBackupForm()
+        public SettingsForm()
         {
             InitializeComponent();
         }
