@@ -15,14 +15,14 @@ namespace LibraryManagment.UI.Global
 
         public static UserDTO CurrentUser = null;
 
-        public static string ComputeHash(string Password)
-        {
-            using (SHA256 sha256 = SHA256.Create())
-            {
-                byte[] hashbyte = sha256.ComputeHash(Encoding.UTF8.GetBytes(Password));
-                return BitConverter.ToString(hashbyte).Replace("-", "").ToLower();
-            }
-        }
+        //public static string ComputeHash(string Password)
+        //{
+        //    using (SHA256 sha256 = SHA256.Create())
+        //    {
+        //        byte[] hashbyte = sha256.ComputeHash(Encoding.UTF8.GetBytes(Password));
+        //        return BitConverter.ToString(hashbyte).Replace("-", "").ToLower();
+        //    }
+        //}
         public static void WriteInRegister(string valueName, string valueData)
         {
             string keyPath = @"HKEY_CURRENT_USER\SOFTWARE\Library Managment";
