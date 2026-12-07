@@ -58,11 +58,12 @@ namespace LibraryManagment.UI
             else
                 errorProvider1.SetError(btnLogin, null);
 
-            string UserName = txtUserName.Text.Trim();
-            //string PasswordHash = clsGlobal.ComputeHash(txtPassword.Text.Trim());
-           string PasswordHash = txtPassword.Text.Trim();
+           string UserName = txtUserName.Text.Trim();
+           string PasswordHash = clsGlobal.Encrypt(txtPassword.Text.Trim());
+           //string PasswordHash = txtPassword.Text.Trim();
 
             UserDTO User = UserService.GetUserByUsernameAndPassword(UserName,PasswordHash);
+
 
             if (User != null)
             {
@@ -77,7 +78,7 @@ namespace LibraryManagment.UI
                     clsGlobal.WriteInRegister(UserName, PasswordHash);
                 else
                     clsGlobal.DeleteInRegister(UserName);
-
+                    
                 clsGlobal.CurrentUser = User;
 
                 MainForm frm = new MainForm();

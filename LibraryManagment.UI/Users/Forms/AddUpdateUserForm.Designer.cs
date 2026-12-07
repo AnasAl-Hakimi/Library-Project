@@ -249,7 +249,7 @@
             // txtConfirmPassword
             // 
             this.txtConfirmPassword.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.8F);
-            this.txtConfirmPassword.Location = new System.Drawing.Point(246, 148);
+            this.txtConfirmPassword.Location = new System.Drawing.Point(258, 150);
             this.txtConfirmPassword.Name = "txtConfirmPassword";
             this.txtConfirmPassword.Size = new System.Drawing.Size(239, 30);
             this.txtConfirmPassword.TabIndex = 59;
@@ -278,7 +278,7 @@
             // txtPassword
             // 
             this.txtPassword.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.8F);
-            this.txtPassword.Location = new System.Drawing.Point(246, 102);
+            this.txtPassword.Location = new System.Drawing.Point(258, 104);
             this.txtPassword.Name = "txtPassword";
             this.txtPassword.Size = new System.Drawing.Size(239, 30);
             this.txtPassword.TabIndex = 56;
@@ -307,7 +307,7 @@
             // txtUserName
             // 
             this.txtUserName.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.8F);
-            this.txtUserName.Location = new System.Drawing.Point(246, 44);
+            this.txtUserName.Location = new System.Drawing.Point(258, 46);
             this.txtUserName.Name = "txtUserName";
             this.txtUserName.Size = new System.Drawing.Size(175, 30);
             this.txtUserName.TabIndex = 53;
