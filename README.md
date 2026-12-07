@@ -41,14 +41,12 @@ The project follows a layered architecture to keep the code organized and mainta
 
 This project was collaboratively developed by:
 
-- **Omar Sami**
+- **Anas Mufed**
 - **Miyad Ayad**
-- **[Third Developer's Name]**
+- **Amar Samir**
 
 ## Project Purpose
 
 This project was developed as part of our university studies to gain practical experience in desktop application development, database design, object-oriented programming, and teamwork.
 
----
 
-*Developed with teamwork, learning, and continuous improvement in mind.*
