@@ -37,6 +37,30 @@ The project follows a layered architecture to keep the code organized and mainta
 - **DAL (Data Access Layer):** Manages communication with the database.
 - **DTO (Data Transfer Objects):** Transfers data between application layers.
 
+## Screenshots
+
+Here are some screenshots of the application:
+
+- Login
+- Dashboard
+- Books
+- Members
+- Borrowing
+
+## Database
+
+The following Schema shows the database structure and relationships between tables.
+
+!(ImagesDataBase-Schema.png)
+
+## Installation
+
+1. Clone the repository.
+2. Open the project in Visual Studio.
+3. Set up the database using SQL Server.
+4. Update the database connection string.
+5. Build and run the project.
+
 ## Development Team
 
 This project was collaboratively developed by:
