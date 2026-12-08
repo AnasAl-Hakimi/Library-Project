@@ -120,6 +120,7 @@
             this.informationToolStripMenuItem.Name = "informationToolStripMenuItem";
             this.informationToolStripMenuItem.Size = new System.Drawing.Size(240, 34);
             this.informationToolStripMenuItem.Text = "Information";
+            this.informationToolStripMenuItem.Click += new System.EventHandler(this.informationToolStripMenuItem_Click);
             // 
             // editToolStripMenuItem
             // 
@@ -153,6 +154,7 @@
             this.addFineToolStripMenuItem.Name = "addFineToolStripMenuItem";
             this.addFineToolStripMenuItem.Size = new System.Drawing.Size(240, 34);
             this.addFineToolStripMenuItem.Text = "Add Fine";
+            this.addFineToolStripMenuItem.Click += new System.EventHandler(this.addFineToolStripMenuItem_Click);
             // 
             // lblTotalRecords
             // 
@@ -192,10 +194,10 @@
             // 
             this.pnlContent.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.pnlContent.Controls.Add(this.button1);
-            this.pnlContent.Controls.Add(this.dgvLoans);
-            this.pnlContent.Controls.Add(this.lblNoLoans);
             this.pnlContent.Controls.Add(this.lblCount);
             this.pnlContent.Controls.Add(this.lblTotalRecords);
+            this.pnlContent.Controls.Add(this.dgvLoans);
+            this.pnlContent.Controls.Add(this.lblNoLoans);
             this.pnlContent.Dock = System.Windows.Forms.DockStyle.Fill;
             this.pnlContent.Location = new System.Drawing.Point(0, 0);
             this.pnlContent.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);

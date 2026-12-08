@@ -100,6 +100,18 @@
     <Compile Include="Customers\Controls\CustomerInfoControl.Designer.cs">
       <DependentUpon>CustomerInfoControl.cs</DependentUpon>
     </Compile>
+    <Compile Include="Fines\Forms\FineInformationForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Fines\Forms\FineInformationForm.Designer.cs">
+      <DependentUpon>FineInformationForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Fines\Forms\SelectLoanForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Fines\Forms\SelectLoanForm.Designer.cs">
+      <DependentUpon>SelectLoanForm.cs</DependentUpon>
+    </Compile>
     <Compile Include="Loans\Controls\LoanHistoryControl.cs">
       <SubType>UserControl</SubType>
     </Compile>
@@ -166,6 +178,18 @@
     </Compile>
     <Compile Include="Loans\Forms\LoanEditorForm.Designer.cs">
       <DependentUpon>LoanEditorForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Loans\Forms\LoanInformationForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Loans\Forms\LoanInformationForm.Designer.cs">
+      <DependentUpon>LoanInformationForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Loans\Forms\ReturnLoanForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Loans\Forms\ReturnLoanForm.Designer.cs">
+      <DependentUpon>ReturnLoanForm.cs</DependentUpon>
     </Compile>
     <Compile Include="Loans\Forms\SelectBookCopyForm.cs">
       <SubType>Form</SubType>
@@ -270,6 +294,18 @@
     <EmbeddedResource Include="Customers\Controls\CustomerInfoControl.resx">
       <DependentUpon>CustomerInfoControl.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="Fines\Forms\FineEditorForm.resx">
+      <DependentUpon>FineEditorForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Fines\Forms\FineInformationForm.resx">
+      <DependentUpon>FineInformationForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Fines\Forms\ListFinesForm.resx">
+      <DependentUpon>ListFinesForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Fines\Forms\SelectLoanForm.resx">
+      <DependentUpon>SelectLoanForm.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Loans\Controls\LoanHistoryControl.resx">
       <DependentUpon>LoanHistoryControl.cs</DependentUpon>
     </EmbeddedResource>
@@ -296,6 +332,12 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Loans\Forms\LoanEditorForm.resx">
       <DependentUpon>LoanEditorForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Loans\Forms\LoanInformationForm.resx">
+      <DependentUpon>LoanInformationForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Loans\Forms\ReturnLoanForm.resx">
+      <DependentUpon>ReturnLoanForm.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Loans\Forms\SelectBookCopyForm.resx">
       <DependentUpon>SelectBookCopyForm.cs</DependentUpon>
