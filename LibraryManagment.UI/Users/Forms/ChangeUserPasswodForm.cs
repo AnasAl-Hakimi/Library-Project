@@ -53,7 +53,7 @@ namespace LibraryManagment.UI.Users.Forms
             else
                 errorProvider1.SetError(txtCurrentPassword, null);
 
-            if(User.PasswordHash != txtCurrentPassword.Text)
+            if(User.PasswordHash !=clsGlobal.Encrypt(txtCurrentPassword.Text))
                 errorProvider1.SetError(txtCurrentPassword, "The password is incorrect.");
             else
                 errorProvider1.SetError(txtCurrentPassword, null);
@@ -65,8 +65,8 @@ namespace LibraryManagment.UI.Users.Forms
         {
             if (!ValidateChildren())
                 return;
-                         
-            User.PasswordHash = txtNewPassword.Text;
+                   
+            User.PasswordHash = clsGlobal.Encrypt(txtNewPassword.Text);
 
             if(UserService.Update(User))
             {

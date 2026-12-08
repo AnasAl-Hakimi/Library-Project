@@ -35,21 +35,19 @@ namespace LibraryManagment.UI.Customers.Controls
             {
 
                 dgvLoansHistory.Columns[0].HeaderText = "Loan ID";
-                dgvLoansHistory.Columns[0].Width = 30;
+                dgvLoansHistory.Columns[0].Width = 70;
                 dgvLoansHistory.Columns[1].HeaderText = "Book Title";
-                dgvLoansHistory.Columns[1].Width = 150;
-                dgvLoansHistory.Columns[2].HeaderText = "ISBN";
-                dgvLoansHistory.Columns[2].Width = 100;
-                dgvLoansHistory.Columns[3].HeaderText = "Barcode";
+                dgvLoansHistory.Columns[1].Width = 100;
+                dgvLoansHistory.Columns[2].HeaderText = "Barcode";
+                dgvLoansHistory.Columns[2].Width = 80;
+                dgvLoansHistory.Columns[3].HeaderText = "Borrow Date";
                 dgvLoansHistory.Columns[3].Width = 100;
-                dgvLoansHistory.Columns[4].HeaderText = "Borrow Date";
+                dgvLoansHistory.Columns[4].HeaderText = "Return Date";
                 dgvLoansHistory.Columns[4].Width = 100;
-                dgvLoansHistory.Columns[5].HeaderText = "Return Date";
+                dgvLoansHistory.Columns[5].HeaderText = "Loan Fee";
                 dgvLoansHistory.Columns[5].Width = 100;
-                dgvLoansHistory.Columns[6].HeaderText = "Loan Fee";
+                dgvLoansHistory.Columns[6].HeaderText = "Book Status";
                 dgvLoansHistory.Columns[6].Width = 100;
-                dgvLoansHistory.Columns[7].HeaderText = "Book Status";
-                dgvLoansHistory.Columns[7].Width = 100;
 
                 lblRecords.Text = $"Total Records: {dgvLoansHistory.RowCount}";
 

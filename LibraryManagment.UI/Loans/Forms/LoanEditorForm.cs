@@ -26,13 +26,14 @@ namespace LibraryManagment.UI.Loans.Forms
         private int? CopyID = null;
 
 
-        public LoanEditorForm()
+        public LoanEditorForm(int? customerID = null)
         {
             InitializeComponent();
             HeaderMovmentHelper movmentHelper = new HeaderMovmentHelper(this);
             pnlHeader.MouseDown += movmentHelper.pnlContent_MouseDown;
 
             _Mode = enFormMode.enAddNew;
+            this.CustomerID = customerID;
 
         }
 
@@ -107,7 +108,15 @@ namespace LibraryManagment.UI.Loans.Forms
         {
             dtpBorrowDate.MinDate = DateTime.Now;
             dtpDueDate.MinDate = DateTime.Now;
-            lblCustomerInfo.Visible = false;
+
+            if(CustomerID.HasValue && CustomerID > 0)
+            {
+                lblCustomerInfo.Text = $"Selected With ID : {CustomerID}";
+                lblCustomerInfo.Visible = true;
+            }
+            else 
+                lblCustomerInfo.Visible = false;
+            
             lblBookInfo.Visible = false;
         }
 

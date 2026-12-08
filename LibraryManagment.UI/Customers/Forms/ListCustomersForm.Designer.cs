@@ -38,7 +38,7 @@
             this.editCustomerToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.ActiveCustomerToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.bookToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.borrowToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.LoanToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.returnToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.showDetailsToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.sendEmailToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
@@ -107,6 +107,7 @@
             this.dgvListCustomers.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
             this.dgvListCustomers.Size = new System.Drawing.Size(1230, 313);
             this.dgvListCustomers.TabIndex = 34;
+            this.dgvListCustomers.DoubleClick += new System.EventHandler(this.dgvListCustomers_DoubleClick);
             // 
             // contextMenuStrip1
             // 
@@ -120,7 +121,7 @@
             this.showDetailsToolStripMenuItem,
             this.sendEmailToolStripMenuItem});
             this.contextMenuStrip1.Name = "contextMenuStrip1";
-            this.contextMenuStrip1.Size = new System.Drawing.Size(252, 224);
+            this.contextMenuStrip1.Size = new System.Drawing.Size(252, 196);
             this.contextMenuStrip1.Opening += new System.ComponentModel.CancelEventHandler(this.contextMenuStrip1_Opening);
             // 
             // addCustomerToolStripMenuItem
@@ -147,22 +148,23 @@
             // bookToolStripMenuItem
             // 
             this.bookToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.borrowToolStripMenuItem,
+            this.LoanToolStripMenuItem,
             this.returnToolStripMenuItem});
             this.bookToolStripMenuItem.Name = "bookToolStripMenuItem";
             this.bookToolStripMenuItem.Size = new System.Drawing.Size(251, 32);
             this.bookToolStripMenuItem.Text = "Book";
             // 
-            // borrowToolStripMenuItem
+            // LoanToolStripMenuItem
             // 
-            this.borrowToolStripMenuItem.Name = "borrowToolStripMenuItem";
-            this.borrowToolStripMenuItem.Size = new System.Drawing.Size(161, 32);
-            this.borrowToolStripMenuItem.Text = "Borrow";
+            this.LoanToolStripMenuItem.Name = "LoanToolStripMenuItem";
+            this.LoanToolStripMenuItem.Size = new System.Drawing.Size(224, 32);
+            this.LoanToolStripMenuItem.Text = "Loan";
+            this.LoanToolStripMenuItem.Click += new System.EventHandler(this.LoanToolStripMenuItem_Click);
             // 
             // returnToolStripMenuItem
             // 
             this.returnToolStripMenuItem.Name = "returnToolStripMenuItem";
-            this.returnToolStripMenuItem.Size = new System.Drawing.Size(161, 32);
+            this.returnToolStripMenuItem.Size = new System.Drawing.Size(224, 32);
             this.returnToolStripMenuItem.Text = "Return";
             // 
             // showDetailsToolStripMenuItem
@@ -315,7 +317,7 @@
         private System.Windows.Forms.ToolStripMenuItem editCustomerToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem ActiveCustomerToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem bookToolStripMenuItem;
-        private System.Windows.Forms.ToolStripMenuItem borrowToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem LoanToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem returnToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem showDetailsToolStripMenuItem;
         private System.Windows.Forms.ComboBox cbIsActive;
