@@ -107,7 +107,7 @@
             this.sendEmailToolStripMenuItem,
             this.addFineToolStripMenuItem});
             this.contextMenuStrip.Name = "contextMenuStrip";
-            this.contextMenuStrip.Size = new System.Drawing.Size(211, 176);
+            this.contextMenuStrip.Size = new System.Drawing.Size(211, 154);
             // 
             // informationToolStripMenuItem
             // 
