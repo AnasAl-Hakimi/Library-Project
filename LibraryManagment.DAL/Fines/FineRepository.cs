@@ -87,7 +87,8 @@ namespace LibraryManagment.DAL
                     try
                     {
                         connection.Open();
-                        IsUpdated = command.ExecuteNonQuery() > 0;
+                        int AffectedRows = command.ExecuteNonQuery();
+                        IsUpdated = AffectedRows> 0;
                     }
                     catch (Exception ex)
                     {

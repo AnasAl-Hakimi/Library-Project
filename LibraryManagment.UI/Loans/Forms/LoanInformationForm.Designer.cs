@@ -29,8 +29,6 @@
         private void InitializeComponent()
         {
             this.pnlContent = new System.Windows.Forms.Panel();
-            this.btnClose = new System.Windows.Forms.Button();
-            this.pnlHeader = new System.Windows.Forms.Panel();
             this.pnlMainContent = new System.Windows.Forms.Panel();
             this.lblFee = new System.Windows.Forms.Label();
             this.label8 = new System.Windows.Forms.Label();
@@ -47,11 +45,13 @@
             this.pbBookImage = new System.Windows.Forms.PictureBox();
             this.label2 = new System.Windows.Forms.Label();
             this.label1 = new System.Windows.Forms.Label();
+            this.btnClose = new System.Windows.Forms.Button();
+            this.pnlHeader = new System.Windows.Forms.Panel();
             this.lblTitle = new System.Windows.Forms.Label();
             this.pnlContent.SuspendLayout();
-            this.pnlHeader.SuspendLayout();
             this.pnlMainContent.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pbBookImage)).BeginInit();
+            this.pnlHeader.SuspendLayout();
             this.SuspendLayout();
             // 
             // pnlContent
@@ -63,28 +63,6 @@
             this.pnlContent.Name = "pnlContent";
             this.pnlContent.Size = new System.Drawing.Size(1000, 600);
             this.pnlContent.TabIndex = 0;
-            // 
-            // btnClose
-            // 
-            this.btnClose.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnClose.Location = new System.Drawing.Point(890, 11);
-            this.btnClose.Name = "btnClose";
-            this.btnClose.Size = new System.Drawing.Size(89, 50);
-            this.btnClose.TabIndex = 2;
-            this.btnClose.Text = "Close";
-            this.btnClose.UseVisualStyleBackColor = true;
-            this.btnClose.Click += new System.EventHandler(this.btnClose_Click);
-            // 
-            // pnlHeader
-            // 
-            this.pnlHeader.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.pnlHeader.Controls.Add(this.lblTitle);
-            this.pnlHeader.Controls.Add(this.btnClose);
-            this.pnlHeader.Dock = System.Windows.Forms.DockStyle.Top;
-            this.pnlHeader.Location = new System.Drawing.Point(0, 0);
-            this.pnlHeader.Name = "pnlHeader";
-            this.pnlHeader.Size = new System.Drawing.Size(1000, 67);
-            this.pnlHeader.TabIndex = 3;
             // 
             // pnlMainContent
             // 
@@ -231,9 +209,9 @@
             // pbBookImage
             // 
             this.pbBookImage.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.pbBookImage.Location = new System.Drawing.Point(716, 55);
+            this.pbBookImage.Location = new System.Drawing.Point(629, 55);
             this.pbBookImage.Name = "pbBookImage";
-            this.pbBookImage.Size = new System.Drawing.Size(252, 279);
+            this.pbBookImage.Size = new System.Drawing.Size(339, 403);
             this.pbBookImage.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.pbBookImage.TabIndex = 17;
             this.pbBookImage.TabStop = false;
@@ -258,6 +236,28 @@
             this.label1.TabIndex = 15;
             this.label1.Text = "CustomerID :";
             // 
+            // btnClose
+            // 
+            this.btnClose.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnClose.Location = new System.Drawing.Point(890, 11);
+            this.btnClose.Name = "btnClose";
+            this.btnClose.Size = new System.Drawing.Size(89, 50);
+            this.btnClose.TabIndex = 2;
+            this.btnClose.Text = "Close";
+            this.btnClose.UseVisualStyleBackColor = true;
+            this.btnClose.Click += new System.EventHandler(this.btnClose_Click);
+            // 
+            // pnlHeader
+            // 
+            this.pnlHeader.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.pnlHeader.Controls.Add(this.lblTitle);
+            this.pnlHeader.Controls.Add(this.btnClose);
+            this.pnlHeader.Dock = System.Windows.Forms.DockStyle.Top;
+            this.pnlHeader.Location = new System.Drawing.Point(0, 0);
+            this.pnlHeader.Name = "pnlHeader";
+            this.pnlHeader.Size = new System.Drawing.Size(1000, 67);
+            this.pnlHeader.TabIndex = 3;
+            // 
             // lblTitle
             // 
             this.lblTitle.AutoSize = true;
@@ -281,11 +281,11 @@
             this.Text = "LoanInformationForm";
             this.Load += new System.EventHandler(this.LoanInformationForm_Load);
             this.pnlContent.ResumeLayout(false);
-            this.pnlHeader.ResumeLayout(false);
-            this.pnlHeader.PerformLayout();
             this.pnlMainContent.ResumeLayout(false);
             this.pnlMainContent.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pbBookImage)).EndInit();
+            this.pnlHeader.ResumeLayout(false);
+            this.pnlHeader.PerformLayout();
             this.ResumeLayout(false);
 
         }

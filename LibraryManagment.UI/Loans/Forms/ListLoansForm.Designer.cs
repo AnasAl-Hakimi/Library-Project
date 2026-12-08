@@ -90,7 +90,7 @@
             this.dgvLoans.BackgroundColor = System.Drawing.Color.White;
             this.dgvLoans.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvLoans.ContextMenuStrip = this.contextMenuStrip;
-            this.dgvLoans.Location = new System.Drawing.Point(21, 132);
+            this.dgvLoans.Location = new System.Drawing.Point(29, 128);
             this.dgvLoans.Name = "dgvLoans";
             this.dgvLoans.ReadOnly = true;
             this.dgvLoans.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
@@ -148,6 +148,7 @@
             this.addFineToolStripMenuItem.Name = "addFineToolStripMenuItem";
             this.addFineToolStripMenuItem.Size = new System.Drawing.Size(210, 30);
             this.addFineToolStripMenuItem.Text = "Add Fine";
+            this.addFineToolStripMenuItem.Click += new System.EventHandler(this.addFineToolStripMenuItem_Click);
             // 
             // lblTotalRecords
             // 
@@ -173,7 +174,7 @@
             // 
             this.lblNoLoans.AutoSize = true;
             this.lblNoLoans.Font = new System.Drawing.Font("Microsoft Sans Serif", 18.25F);
-            this.lblNoLoans.Location = new System.Drawing.Point(366, 254);
+            this.lblNoLoans.Location = new System.Drawing.Point(392, 318);
             this.lblNoLoans.Name = "lblNoLoans";
             this.lblNoLoans.Size = new System.Drawing.Size(213, 29);
             this.lblNoLoans.TabIndex = 4;
@@ -184,10 +185,10 @@
             // 
             this.pnlContent.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.pnlContent.Controls.Add(this.button1);
-            this.pnlContent.Controls.Add(this.dgvLoans);
-            this.pnlContent.Controls.Add(this.lblNoLoans);
             this.pnlContent.Controls.Add(this.lblCount);
             this.pnlContent.Controls.Add(this.lblTotalRecords);
+            this.pnlContent.Controls.Add(this.dgvLoans);
+            this.pnlContent.Controls.Add(this.lblNoLoans);
             this.pnlContent.Dock = System.Windows.Forms.DockStyle.Fill;
             this.pnlContent.Location = new System.Drawing.Point(0, 0);
             this.pnlContent.Name = "pnlContent";

@@ -8,6 +8,7 @@ using System.Runtime.InteropServices;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using LibraryManagment.UI.Fines.Forms;
 using LibraryManagment.UI.Global;
 
 namespace LibraryManagment.UI.Loans.Forms
@@ -71,6 +72,12 @@ namespace LibraryManagment.UI.Loans.Forms
             using (Form frm = new LoanInformationForm((int)dgvLoans.SelectedRows[0].Cells[0].Value))
                 frm.ShowDialog();
             
+        }
+
+        private void addFineToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            using (FineEditorForm frm = new FineEditorForm((int)dgvLoans.SelectedRows[0].Cells[0].Value,true))
+                frm.ShowDialog();
         }
     }
 }
