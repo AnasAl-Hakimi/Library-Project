@@ -2,13 +2,13 @@ USE [LibraryManagementDB]
 GO
 
 --Create
-Create Procedure [dbo].[SP_Book_Create]
-@BookID int,
+Alter Procedure [dbo].[SP_Book_Create]
+
 @Title Nvarchar(200),
 @ISBN Varchar(20),
 @Category tinyInt,
 @AuthorName Nvarchar(100),
-@PublicationYear DateTime,
+@PublicationYear Smallint,
 @Publisher Nvarchar(150),
 @Description Nvarchar(500),
 @ImagePath Nvarchar(250)
@@ -16,8 +16,8 @@ Create Procedure [dbo].[SP_Book_Create]
 AS 
 BEGIN
 
-INSERT INTO Books(BookID,Title,ISBN,Category,AuthorName,PublicationYear,Publisher,Description,ImagePath)
-VALUES          (@BookID,@Title,@ISBN,@Category,@AuthorName,@PublicationYear,@Publisher,@Description,@ImagePath)
+INSERT INTO Books(Title,ISBN,Category,AuthorName,PublicationYear,Publisher,Description,ImagePath)
+VALUES          (@Title,@ISBN,@Category,@AuthorName,@PublicationYear,@Publisher,@Description,@ImagePath)
 
 
 SELECT SCOPE_IDENTITY();
@@ -75,13 +75,13 @@ GO
 
 
 --Update
-Create Procedure [dbo].[SP_Book_Update]
+Alter Procedure [dbo].[SP_Book_Update]
 @BookID int,
 @Title Nvarchar(200),
 @ISBN Varchar(20),
 @Category tinyInt,
 @AuthorName Nvarchar(100),
-@PublicationYear DateTime,
+@PublicationYear Smallint,
 @Publisher Nvarchar(150),
 @Description Nvarchar(500),
 @ImagePath Nvarchar(250)

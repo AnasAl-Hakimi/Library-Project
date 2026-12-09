@@ -1,4 +1,5 @@
-﻿using System;
+﻿using LibraryManagment.UI.Books.Controls;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -22,6 +23,12 @@ namespace LibraryManagment.UI.Book_Copies.Forms
         private void btnCancel_Click(object sender, EventArgs e)
         {
             this.Close();
+        }
+
+        private void BookCopyInfoForm_Load(object sender, EventArgs e)
+        {
+            bookCopiesInfoControl1.LoadInfo(_BookCopyID);
+
         }
     }
 }

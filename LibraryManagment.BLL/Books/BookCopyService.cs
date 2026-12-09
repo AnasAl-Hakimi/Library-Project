@@ -13,15 +13,27 @@ namespace LibraryManagment.BLL
     {
         public static int? CreateBookCopy(BookCopyDTO bookCopy)
         {
-            if (bookCopy == null)
+            if (bookCopy == null || bookCopy.BookID < 1)
                 return null;
+
+            if (!Enum.IsDefined(typeof(DTO.Enums.BookStatus), bookCopy.BookStatus))
+                return null;
+
+            bookCopy.Barcode = string.IsNullOrWhiteSpace(bookCopy.Barcode) ? null : bookCopy.Barcode.Trim();
+
             return BookCopyRepository.Add(bookCopy);
         }
 
         public static bool UpdateBookCopy(BookCopyDTO bookCopy)
         {
-            if (bookCopy == null || bookCopy.CopyID < 1)
+            if (bookCopy == null || bookCopy.CopyID < 1 || bookCopy.BookID < 1)
                 return false;
+
+            if (!Enum.IsDefined(typeof(DTO.Enums.BookStatus), bookCopy.BookStatus))
+                return false;
+
+            bookCopy.Barcode = string.IsNullOrWhiteSpace(bookCopy.Barcode) ? null: bookCopy.Barcode.Trim();
+
             return BookCopyRepository.Update(bookCopy);
         }
 
@@ -43,7 +55,8 @@ namespace LibraryManagment.BLL
         {
             if (string.IsNullOrWhiteSpace(barcode))
                 return null;
-            return BookCopyRepository.GetByBarcode(barcode);
+
+            return BookCopyRepository.GetByBarcode(barcode.Trim());
         }
 
         public static DataTable GetAllBookCopies()
