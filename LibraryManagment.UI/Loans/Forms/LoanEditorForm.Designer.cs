@@ -250,6 +250,7 @@
             // dtpDueDate
             // 
             this.dtpDueDate.CalendarFont = new System.Drawing.Font("Microsoft Sans Serif", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.dtpDueDate.Cursor = System.Windows.Forms.Cursors.Default;
             this.dtpDueDate.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.dtpDueDate.Location = new System.Drawing.Point(897, 118);
             this.dtpDueDate.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
@@ -260,6 +261,7 @@
             // 
             // dtpBorrowDate
             // 
+            this.dtpBorrowDate.AllowDrop = true;
             this.dtpBorrowDate.CalendarFont = new System.Drawing.Font("Microsoft Sans Serif", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.dtpBorrowDate.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.dtpBorrowDate.Location = new System.Drawing.Point(897, 22);

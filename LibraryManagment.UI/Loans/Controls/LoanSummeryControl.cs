@@ -56,7 +56,7 @@ namespace LibraryManagment.UI.Loans.Controls
 
             lblBorrowDate.Text = LoanData.BorrowDate.ToShortDateString();
             lblDueDate.Text = LoanData.DueDate.ToShortDateString();
-
+            lblFee.Text = LoanData.LoanFee.ToString();
 
                 
         }

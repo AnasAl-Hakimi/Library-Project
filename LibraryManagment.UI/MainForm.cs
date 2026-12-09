@@ -15,6 +15,7 @@ using LibraryManagment.UI.Customers.Forms;
 using LibraryManagment.UI.Users.Forms;
 using LibraryManagment.UI.Global;
 using LibraryManagment.UI.settings;
+using LibraryManagment.UI.Fines.Forms;
 namespace LibraryManagment.UI
 {
     public partial class MainForm : Form
@@ -140,6 +141,18 @@ namespace LibraryManagment.UI
             usersToolStripMenuItem.Visible = clsGlobal.CurrentUser.IsAdmin;
             applicationToolStripMenuItem.Visible = clsGlobal.CurrentUser.IsAdmin;
 
+        }
+
+        private void listToolStripMenuItem5_Click(object sender, EventArgs e)
+        {
+            ListFinesForm frm = new ListFinesForm();
+            frm.ShowDialog();
+        }
+
+        private void addToolStripMenuItem3_Click(object sender, EventArgs e)
+        {
+            FineEditorForm frm = new FineEditorForm();
+            frm.ShowDialog();
         }
     }
 }
