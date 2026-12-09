@@ -11,7 +11,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-
+using System.Diagnostics;
 namespace LibraryManagment.UI
 {
     public partial class LoginForm : Form
@@ -70,10 +70,11 @@ namespace LibraryManagment.UI
                 if (User.IsActive != true)
                 {
                     txtUserName.Focus();
-                    MessageBox.Show("Your accound is not Active, Contact Admin.", "In Active Account", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    MessageBox.Show("This user in not Active","Error",MessageBoxButtons.OKCancel);
+                    clsGlobal.Log($"Inactive user {UserName} attempted to log in.", EventLogEntryType.Error);
                     return;
                 }
-
+                    clsGlobal.Log($"User {UserName} logged in successfully.", EventLogEntryType.Information);
                 if (chkRememberMe.Checked == true)
                     clsGlobal.WriteInRegister(UserName, PasswordHash);
                 else
@@ -91,8 +92,9 @@ namespace LibraryManagment.UI
             else
             {
                 txtUserName.Focus();
-                MessageBox.Show("Invalid username or password.", "Login Failed", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                //clsGlobal.CreateEventLogForFailedLogin("Invalid username or password");
+                MessageBox.Show("this user is not exist", "Error", MessageBoxButtons.OK);
+                txtPassword.Focus();  
+                clsGlobal.Log("Invalid username or password",EventLogEntryType.Error);
             }
 
         }

@@ -113,6 +113,7 @@ namespace LibraryManagment.DAL
                 {
                     throw;
                 }
+
             }
             return User;
         }
@@ -144,9 +145,8 @@ namespace LibraryManagment.DAL
                 }
                 catch (Exception x)
                 {
-
+                    throw x;
                 }
-
 
                 return dt;
             }
@@ -161,9 +161,9 @@ namespace LibraryManagment.DAL
             string query = @"insert into Users (FullName, Username, PasswordHash, Role, IsActive) 
                              values (@FullName, @Username, @PasswordHash, @Role, @IsActive)
                                     select scope_Identity()";
-            using (SqlConnection connection = new SqlConnection(DataAccessSettings.ConnectionString))
+            using (SqlConnection Connection = new SqlConnection(DataAccessSettings.ConnectionString))
             {
-                SqlCommand command = new SqlCommand(query, connection);
+                SqlCommand command = new SqlCommand(query, Connection);
                 command.Parameters.AddWithValue("@FullName", User.FullName);
                 command.Parameters.AddWithValue("@Username", User.Username);
                 command.Parameters.AddWithValue("@PasswordHash", User.PasswordHash);
@@ -171,7 +171,7 @@ namespace LibraryManagment.DAL
                 command.Parameters.AddWithValue("@IsActive", User.IsActive);
                 try
                 {
-                    connection.Open();
+                    Connection.Open();
                     object result = command.ExecuteScalar();
 
                     if (result != null && int.TryParse(result.ToString(), out int insertedID))
@@ -180,10 +180,11 @@ namespace LibraryManagment.DAL
                     }
 
                 }
-                catch (Exception)
+                catch (Exception ex)
                 {
-
+                    throw ex;
                 }
+
             }
             return UserID;
         }
@@ -193,9 +194,9 @@ namespace LibraryManagment.DAL
             int IsUpdated = 0;
             string query = @"update Users set FullName=@FullName, Username=@Username, PasswordHash=@PasswordHash,
                              Role=@Role, IsActive=@IsActive where UserID=@UserID";
-            using (SqlConnection connection = new SqlConnection(DataAccessSettings.ConnectionString))
+            using (SqlConnection Connection = new SqlConnection(DataAccessSettings.ConnectionString))
             {
-                SqlCommand command = new SqlCommand(query, connection);
+                SqlCommand command = new SqlCommand(query, Connection);
                 command.Parameters.AddWithValue("@UserID", User.UserID);
                 command.Parameters.AddWithValue("@FullName", User.FullName);
                 command.Parameters.AddWithValue("@Username", User.Username);
@@ -205,7 +206,7 @@ namespace LibraryManagment.DAL
 
                 try
                 {
-                    connection.Open();
+                    Connection.Open();
                     IsUpdated = command.ExecuteNonQuery();
                 }
                 catch (Exception)
@@ -221,19 +222,20 @@ namespace LibraryManagment.DAL
         {
             int IsDeleted = 0;
             string query = @"delete from Users where UserID=@UserID";
-            using (SqlConnection connection = new SqlConnection(DataAccessSettings.ConnectionString))
+            using (SqlConnection Connection = new SqlConnection(DataAccessSettings.ConnectionString))
             {
-                SqlCommand command = new SqlCommand(query, connection);
+                SqlCommand command = new SqlCommand(query, Connection);
                 command.Parameters.AddWithValue("@UserID", UserID);
                 try
                 {
-                    connection.Open();
+                    Connection.Open();
                     IsDeleted = command.ExecuteNonQuery();
                 }
                 catch (Exception)
                 {
                     return false;
                 }
+
             }
             return IsDeleted > 0;
         }
