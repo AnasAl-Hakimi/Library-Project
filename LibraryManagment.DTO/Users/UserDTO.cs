@@ -13,6 +13,8 @@ namespace LibraryManagment.DTO
         public string Username { get; set; } = string.Empty;
         public string PasswordHash { get; set; } = string.Empty;
         public string Role { get; set; } = string.Empty;
+
+        public bool IsAdmin => !string.IsNullOrEmpty(Role) && Role.Equals("Admin", StringComparison.OrdinalIgnoreCase);
         public bool IsActive { get; set; }
     }
 

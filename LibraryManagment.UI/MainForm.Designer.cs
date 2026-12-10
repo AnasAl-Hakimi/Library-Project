@@ -187,12 +187,14 @@
             this.addToolStripMenuItem3.Name = "addToolStripMenuItem3";
             this.addToolStripMenuItem3.Size = new System.Drawing.Size(152, 46);
             this.addToolStripMenuItem3.Text = "Add";
+            this.addToolStripMenuItem3.Click += new System.EventHandler(this.addToolStripMenuItem3_Click);
             // 
             // listToolStripMenuItem5
             // 
             this.listToolStripMenuItem5.Name = "listToolStripMenuItem5";
             this.listToolStripMenuItem5.Size = new System.Drawing.Size(152, 46);
             this.listToolStripMenuItem5.Text = "List";
+            this.listToolStripMenuItem5.Click += new System.EventHandler(this.listToolStripMenuItem5_Click);
             // 
             // usersToolStripMenuItem
             // 
@@ -308,11 +310,13 @@
             this.Controls.Add(this.lblTitle);
             this.Controls.Add(this.pbLogo);
             this.Controls.Add(this.menuStripMain);
+            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;
             this.MainMenuStrip = this.menuStripMain;
             this.Name = "MainForm";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Main Menu";
             this.WindowState = System.Windows.Forms.FormWindowState.Maximized;
+            this.Load += new System.EventHandler(this.MainForm_Load);
             this.menuStripMain.ResumeLayout(false);
             this.menuStripMain.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pbLogo)).EndInit();

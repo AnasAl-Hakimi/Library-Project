@@ -8,13 +8,18 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
-namespace LibraryManagment.UI.settings
+namespace LibraryManagment.UI.Loans.Forms
 {
-    public partial class DataBaseBackupForm : Form
+    public partial class ReturnLoanForm : Form
     {
-        public DataBaseBackupForm()
+        public ReturnLoanForm()
         {
             InitializeComponent();
+        }
+
+        private void btnClose_Click(object sender, EventArgs e)
+        {
+            this.Close();
         }
     }
 }

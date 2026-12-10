@@ -1,5 +1,6 @@
 ﻿using LibraryManagment.BLL;
 using LibraryManagment.DTO;
+using LibraryManagment.UI.Loans.Forms;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -122,6 +123,7 @@ namespace LibraryManagment.UI.Customers.Forms
 
         private void addCustomerToolStripMenuItem_Click(object sender, EventArgs e)
         {
+
             AddUpdateCustomerForm addCustomerForm = new AddUpdateCustomerForm();
             addCustomerForm.ShowDialog();
             ListCustomersForm_Load(null, null);
@@ -130,6 +132,8 @@ namespace LibraryManagment.UI.Customers.Forms
 
         private void showDetailsToolStripMenuItem_Click(object sender, EventArgs e)
         {
+            if (dgvListCustomers.CurrentRow == null) return;
+
             int? CustomerID = (int)dgvListCustomers.CurrentRow.Cells[0].Value;
             CustomerInfoForm customerInfoForm = new CustomerInfoForm(CustomerID);
             customerInfoForm.ShowDialog();
@@ -137,6 +141,8 @@ namespace LibraryManagment.UI.Customers.Forms
 
         private void editCustomerToolStripMenuItem_Click(object sender, EventArgs e)
         {
+            if (dgvListCustomers.CurrentRow == null) return;
+
             int? CustomerID = (int)dgvListCustomers.CurrentRow.Cells[0].Value;
             AddUpdateCustomerForm addCustomerForm = new AddUpdateCustomerForm(CustomerID);
             addCustomerForm.ShowDialog();
@@ -179,13 +185,14 @@ namespace LibraryManagment.UI.Customers.Forms
 
         private void contextMenuStrip1_Opening(object sender, CancelEventArgs e)
         {
+            if (dgvListCustomers.CurrentRow == null) return;
 
             bool IsActive = Convert.ToBoolean(dgvListCustomers.CurrentRow.Cells[5].Value);
 
             ActiveCustomerToolStripMenuItem.Text = IsActive == true ? "DeActive Customer" : "Active Customer";
             
+            bookToolStripMenuItem.Enabled = IsActive == true ? true : false;
 
-        
         }
 
         private void ActiveCustomerToolStripMenuItem_Click(object sender, EventArgs e)
@@ -204,6 +211,24 @@ namespace LibraryManagment.UI.Customers.Forms
                 ListCustomersForm_Load(null, null);
 
             }
+        }
+
+        private void LoanToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            if (dgvListCustomers.CurrentRow == null) return;
+
+            int? CustomerID = (int)dgvListCustomers.CurrentRow.Cells[0].Value;
+            LoanEditorForm frm = new LoanEditorForm(customerID: CustomerID);
+            frm.ShowDialog();
+        }
+
+        private void dgvListCustomers_DoubleClick(object sender, EventArgs e)
+        {
+            if (dgvListCustomers.CurrentRow == null) return;
+
+            int? CustomerID = (int)dgvListCustomers.CurrentRow.Cells[0].Value;
+            CustomerInfoForm customerInfoForm = new CustomerInfoForm(CustomerID);
+            customerInfoForm.ShowDialog();
         }
     }
 }

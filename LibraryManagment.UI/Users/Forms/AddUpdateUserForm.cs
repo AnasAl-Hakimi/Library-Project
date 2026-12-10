@@ -65,8 +65,8 @@ namespace LibraryManagment.UI.Users.Forms
                 txtName.Text = User.FullName;
                 cbRole.Text = User.Role;
                 txtUserName.Text = User.Username;
-                txtPassword.Text = User.PasswordHash;
-                txtConfirmPassword.Text = User.PasswordHash;
+                txtPassword.Text =clsGlobal.Decrypt(User.PasswordHash);
+                txtConfirmPassword.Text = txtPassword.Text.Trim();
                 chkIsActive.Checked = User.IsActive;
 
             }
@@ -103,7 +103,7 @@ namespace LibraryManagment.UI.Users.Forms
             User.PasswordHash = txtPassword.Text.Trim();
             
             //confert password to HashPassword
-            //User.PasswordHash = clsGlobal.ComputeHash(txtPassword.Text.Trim());
+            User.PasswordHash = clsGlobal.Encrypt(txtPassword.Text.Trim());
             
             User.IsActive = chkIsActive.Checked;
 

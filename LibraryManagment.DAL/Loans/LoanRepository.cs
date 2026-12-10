@@ -79,7 +79,8 @@ namespace LibraryManagment.DAL
                     try
                     {
                         connection.Open();
-                        IsUpdated = command.ExecuteNonQuery() > 0;
+                        int rowsAffected = command.ExecuteNonQuery();
+                        IsUpdated = rowsAffected > 0;
                     }
                     catch (Exception ex)
                     {
@@ -150,7 +151,7 @@ namespace LibraryManagment.DAL
                                     CopyID = reader.GetInt32(reader.GetOrdinal("CopyID")),
                                     UserID = reader.GetInt32(reader.GetOrdinal("UserID")),
                                     BorrowDate = reader.GetDateTime(reader.GetOrdinal("BorrowDate")),
-                                    DueDate = reader.GetDateTime(reader.GetOrdinal("BorrowDate")),
+                                    DueDate = reader.GetDateTime(reader.GetOrdinal("DueDate")),
                                     LoanFee = reader.GetDecimal(reader.GetOrdinal("LoanFee"))
                                 };
 
@@ -211,8 +212,14 @@ namespace LibraryManagment.DAL
         public static DataTable GetByCustomerID(int?    CustomerID)
         {
             DataTable dtCustomerLoans = new DataTable();
-            string query = @"SELECT Loans.LoanID, Books.Title, Books.ISBN,
- BookCopies.Barcode, Loans.BorrowDate, Loans.ReturnDate, Loans.LoanFee, BookCopies.BookStatus
+            string query = @"SELECT Loans.LoanID, Books.Title,
+ BookCopies.Barcode, Loans.BorrowDate, Loans.ReturnDate, Loans.LoanFee, 
+CASE BookCopies.BookStatus
+        WHEN 1 THEN N'Available'
+        WHEN 2 THEN N'Borrowed'
+        WHEN 3 THEN N'Maintenance'
+        ELSE N'Unknown'
+    END AS StatusText
 FROM     Books INNER JOIN
                   BookCopies ON Books.BookID = BookCopies.BookID INNER JOIN
                   Loans ON BookCopies.CopyID = Loans.CopyID
