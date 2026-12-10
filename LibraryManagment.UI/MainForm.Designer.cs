@@ -37,7 +37,7 @@
             this.AddBookTSMI = new System.Windows.Forms.ToolStripMenuItem();
             this.ListBooksTSMI = new System.Windows.Forms.ToolStripMenuItem();
             this.BookCopiesTSMI = new System.Windows.Forms.ToolStripMenuItem();
-            this.ListCopiesTSMI = new System.Windows.Forms.ToolStripMenuItem();
+            this.AddCopiesTSMI = new System.Windows.Forms.ToolStripMenuItem();
             this.customersToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.listToolStripMenuItem4 = new System.Windows.Forms.ToolStripMenuItem();
             this.addToolStripMenuItem1 = new System.Windows.Forms.ToolStripMenuItem();
@@ -57,6 +57,8 @@
             this.logoutToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.lblTitle = new System.Windows.Forms.Label();
             this.pbLogo = new System.Windows.Forms.PictureBox();
+            this.btnClose = new System.Windows.Forms.Button();
+            this.listTMSI = new System.Windows.Forms.ToolStripMenuItem();
             this.menuStripMain.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pbLogo)).BeginInit();
             this.SuspendLayout();
@@ -138,17 +140,18 @@
             // BookCopiesTSMI
             // 
             this.BookCopiesTSMI.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.ListCopiesTSMI});
+            this.AddCopiesTSMI,
+            this.listTMSI});
             this.BookCopiesTSMI.Name = "BookCopiesTSMI";
             this.BookCopiesTSMI.Size = new System.Drawing.Size(265, 46);
             this.BookCopiesTSMI.Text = "Book Copies";
             // 
-            // ListCopiesTSMI
+            // AddCopiesTSMI
             // 
-            this.ListCopiesTSMI.Name = "ListCopiesTSMI";
-            this.ListCopiesTSMI.Size = new System.Drawing.Size(180, 46);
-            this.ListCopiesTSMI.Text = "List";
-            this.ListCopiesTSMI.Click += new System.EventHandler(this.ListCopiesTSMI_Click);
+            this.AddCopiesTSMI.Name = "AddCopiesTSMI";
+            this.AddCopiesTSMI.Size = new System.Drawing.Size(180, 46);
+            this.AddCopiesTSMI.Text = "Add";
+            this.AddCopiesTSMI.Click += new System.EventHandler(this.AddCopiesTSMI_Click);
             // 
             // customersToolStripMenuItem
             // 
@@ -301,12 +304,38 @@
             this.pbLogo.TabIndex = 1;
             this.pbLogo.TabStop = false;
             // 
+            // btnClose
+            // 
+            this.btnClose.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.btnClose.BackColor = System.Drawing.Color.White;
+            this.btnClose.DialogResult = System.Windows.Forms.DialogResult.Cancel;
+            this.btnClose.FlatAppearance.BorderSize = 0;
+            this.btnClose.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnClose.Font = new System.Drawing.Font("Microsoft Sans Serif", 15F, System.Drawing.FontStyle.Bold);
+            this.btnClose.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(100)))), ((int)(((byte)(100)))), ((int)(((byte)(100)))));
+            this.btnClose.Location = new System.Drawing.Point(946, 2);
+            this.btnClose.Margin = new System.Windows.Forms.Padding(2);
+            this.btnClose.Name = "btnClose";
+            this.btnClose.Size = new System.Drawing.Size(43, 46);
+            this.btnClose.TabIndex = 5;
+            this.btnClose.Text = "X";
+            this.btnClose.UseVisualStyleBackColor = false;
+            this.btnClose.Click += new System.EventHandler(this.btnClose_Click);
+            // 
+            // listTMSI
+            // 
+            this.listTMSI.Name = "listTMSI";
+            this.listTMSI.Size = new System.Drawing.Size(180, 46);
+            this.listTMSI.Text = "List";
+            this.listTMSI.Click += new System.EventHandler(this.ListCopiesTSMI_Click);
+            // 
             // MainForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(224)))), ((int)(((byte)(224)))), ((int)(((byte)(224)))));
             this.ClientSize = new System.Drawing.Size(992, 609);
+            this.Controls.Add(this.btnClose);
             this.Controls.Add(this.lblTitle);
             this.Controls.Add(this.pbLogo);
             this.Controls.Add(this.menuStripMain);
@@ -352,11 +381,13 @@
         private System.Windows.Forms.ToolStripMenuItem BookCopiesTSMI;
         private System.Windows.Forms.ToolStripMenuItem AddBookTSMI;
         private System.Windows.Forms.ToolStripMenuItem ListBooksTSMI;
-        private System.Windows.Forms.ToolStripMenuItem ListCopiesTSMI;
+        private System.Windows.Forms.ToolStripMenuItem AddCopiesTSMI;
         private System.Windows.Forms.ToolStripMenuItem addToolStripMenuItem1;
         private System.Windows.Forms.ToolStripMenuItem loanFineSettingsToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem databaseBackupToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem aboutToolStripMenuItem1;
+        private System.Windows.Forms.Button btnClose;
+        private System.Windows.Forms.ToolStripMenuItem listTMSI;
     }
 }
 

@@ -15,6 +15,10 @@ namespace LibraryManagment.UI.Books
 {
     public partial class ListBooksForm : Form
     {
+        public delegate void DataBackEventHandler(object sender, int BookID);
+
+        public event DataBackEventHandler DataBack;
+
         private DataTable _dtListBooks;
 
         public ListBooksForm()
@@ -216,6 +220,14 @@ namespace LibraryManagment.UI.Books
             int BookID = (int)dgvListBooks.CurrentRow.Cells[0].Value;
             BookInfoForm frm = new BookInfoForm(BookID);
             frm.ShowDialog();
+        }
+
+        private void ListBooksForm_FormClosed(object sender, FormClosedEventArgs e)
+        {
+            int BookID = (int)dgvListBooks.CurrentRow.Cells[0].Value;
+
+            DataBack?.Invoke(this, BookID);
+
         }
     }
 }

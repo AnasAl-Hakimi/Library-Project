@@ -109,13 +109,13 @@
             this.DeleteTSMI,
             this.ShowTSMI});
             this.cmsBookCopies.Name = "cmsBooks";
-            this.cmsBookCopies.Size = new System.Drawing.Size(122, 108);
+            this.cmsBookCopies.Size = new System.Drawing.Size(181, 130);
             // 
             // AddTSMI
             // 
             this.AddTSMI.Font = new System.Drawing.Font("Segoe UI", 12F);
             this.AddTSMI.Name = "AddTSMI";
-            this.AddTSMI.Size = new System.Drawing.Size(121, 26);
+            this.AddTSMI.Size = new System.Drawing.Size(180, 26);
             this.AddTSMI.Text = "Add";
             this.AddTSMI.Click += new System.EventHandler(this.AddTSMI_Click);
             // 
@@ -123,7 +123,7 @@
             // 
             this.EditTSMI.Font = new System.Drawing.Font("Segoe UI", 12F);
             this.EditTSMI.Name = "EditTSMI";
-            this.EditTSMI.Size = new System.Drawing.Size(121, 26);
+            this.EditTSMI.Size = new System.Drawing.Size(180, 26);
             this.EditTSMI.Text = "Edit";
             this.EditTSMI.Click += new System.EventHandler(this.EditTSMI_Click);
             // 
@@ -131,7 +131,7 @@
             // 
             this.DeleteTSMI.Font = new System.Drawing.Font("Segoe UI", 12F);
             this.DeleteTSMI.Name = "DeleteTSMI";
-            this.DeleteTSMI.Size = new System.Drawing.Size(121, 26);
+            this.DeleteTSMI.Size = new System.Drawing.Size(180, 26);
             this.DeleteTSMI.Text = "Delete";
             this.DeleteTSMI.Click += new System.EventHandler(this.DeleteTSMI_Click);
             // 
@@ -139,7 +139,7 @@
             // 
             this.ShowTSMI.Font = new System.Drawing.Font("Segoe UI", 12F);
             this.ShowTSMI.Name = "ShowTSMI";
-            this.ShowTSMI.Size = new System.Drawing.Size(121, 26);
+            this.ShowTSMI.Size = new System.Drawing.Size(180, 26);
             this.ShowTSMI.Text = "Show";
             this.ShowTSMI.Click += new System.EventHandler(this.ShowTSMI_Click);
             // 

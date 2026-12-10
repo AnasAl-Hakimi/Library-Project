@@ -152,9 +152,8 @@ namespace LibraryManagment.UI.Book_Copies.Forms
             }
             else
             {
-                int BookID = (int)dgvListBookCopies.CurrentRow.Cells[1].Value;
 
-                BookCopyEditorForm frm = new BookCopyEditorForm(BookID);
+                BookCopyEditorForm frm = new BookCopyEditorForm();
                 frm.ShowDialog();
 
                 _RefreshBookCopiesList();
@@ -170,9 +169,8 @@ namespace LibraryManagment.UI.Book_Copies.Forms
             }
             else
             {
-                int BookID = (int)dgvListBookCopies.CurrentRow.Cells[1].Value;
 
-                BookCopyEditorForm frm = new BookCopyEditorForm(BookID);
+                BookCopyEditorForm frm = new BookCopyEditorForm();
                 frm.ShowDialog();
 
                 _RefreshBookCopiesList();
@@ -189,9 +187,8 @@ namespace LibraryManagment.UI.Book_Copies.Forms
             else
             {
                 int BookCopyID = (int)dgvListBookCopies.CurrentRow.Cells[0].Value;
-                int BookID = (int)dgvListBookCopies.CurrentRow.Cells[1].Value;
 
-                BookCopyEditorForm frm = new BookCopyEditorForm(BookCopyID, BookID);
+                BookCopyEditorForm frm = new BookCopyEditorForm(BookCopyID);
                 frm.ShowDialog();
 
                 _RefreshBookCopiesList();
