@@ -1,11 +1,13 @@
 ﻿using LibraryManagment.BLL;
 using LibraryManagment.DTO;
+using LibraryManagment.UI.Books;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
 using System.Drawing;
 using System.Linq;
+using System.Net;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
@@ -31,18 +33,18 @@ namespace LibraryManagment.UI.Book_Copies.Forms
         }
         enMode _Mode = enMode.AddNew;
 
-        public BookCopyEditorForm(int bookID)
+        public BookCopyEditorForm()
         {
             InitializeComponent();
-            _BookID = bookID;
+
             _Mode = enMode.AddNew;
         }
 
-        public BookCopyEditorForm(int bookCopyID, int bookID)
+        public BookCopyEditorForm(int bookCopyID)
         {
             InitializeComponent();
             _BookCopyID = bookCopyID;
-            _BookID = bookID;
+
             _Mode = enMode.Update;
 
         }
@@ -56,10 +58,8 @@ namespace LibraryManagment.UI.Book_Copies.Forms
             {
                 lblTitle.Text = "Add New Book Copy";
                 _BookCopy = new BookCopyDTO();
-
-                // Set Book ID
-                _BookCopy.BookID = _BookID.Value;
-                lblBookID.Text = _BookID.Value.ToString();
+              
+                lblBookID.Text = "[???]"; ;
             }
             else
             {
@@ -100,7 +100,7 @@ namespace LibraryManagment.UI.Book_Copies.Forms
             }
 
             lblCopyID.Text =  _BookCopy.CopyID.ToString();
-            lblBookID.Text =  _BookID.ToString();
+            lblBookID.Text = _BookCopy.BookID.ToString();
             txtBarcode.Text = _BookCopy.Barcode;
             cbStatus.SelectedItem = _BookCopy.BookStatus;
 
@@ -191,6 +191,23 @@ namespace LibraryManagment.UI.Book_Copies.Forms
                 _LoadData();
         }
 
-      
+        private void btnSelectBookID_Click(object sender, EventArgs e)
+        {
+
+            ListBooksForm frm = new ListBooksForm();
+            frm.DataBack += Frm_DataBack;
+          
+            frm.ShowDialog();
+           
+        }
+
+        private void Frm_DataBack(object sender, int BookID)
+        {
+            _BookID = BookID;
+            lblBookID.Text = _BookID.ToString();
+
+        }
+
+       
     }
 }

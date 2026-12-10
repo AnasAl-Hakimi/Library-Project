@@ -149,5 +149,18 @@ namespace LibraryManagment.UI
             FineEditorForm frm = new FineEditorForm();
             frm.ShowDialog();
         }
+
+        private void btnClose_Click(object sender, EventArgs e)
+        {
+            this.Close();
+
+        }
+
+        private void AddCopiesTSMI_Click(object sender, EventArgs e)
+        {
+
+            BookCopyEditorForm frm = new BookCopyEditorForm();
+            frm.ShowDialog();            
+        }
     }
 }
