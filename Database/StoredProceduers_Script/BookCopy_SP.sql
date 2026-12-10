@@ -4,16 +4,16 @@ Go
 -------------------------------------------------------
 
 --Create
-Create Procedure [dbo].[SP_BookCopy_Create]
-@CopyID int,
+Alter Procedure [dbo].[SP_BookCopy_Create]
+
 @BookID Int,
 @Barcode Varchar(50),
 @BookStatus tinyInt
 AS 
 BEGIN
 
-INSERT INTO BookCopies(CopyID, BookID, Barcode, BookStatus)
-              VALUES  (@CopyID, @BookID, @Barcode, @BookStatus)
+INSERT INTO BookCopies( BookID, Barcode, BookStatus)
+              VALUES  ( @BookID, @Barcode, @BookStatus)
 
 
 SELECT SCOPE_IDENTITY();
@@ -81,7 +81,7 @@ GO
 --------------------------------------------------------
 
 --Update
-CREATE Procedure [dbo].[SP_BookCopy_Update]
+Alter Procedure [dbo].[SP_BookCopy_Update]
 @CopyID int,
 @BookID Int,
 @Barcode Varchar(50),

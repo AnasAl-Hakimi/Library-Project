@@ -13,5 +13,7 @@ namespace LibraryManagment.DTO
         public int BookID { get; set; }
         public string Barcode { get; set; } = string.Empty;
         public BookStatus BookStatus { get; set; }
+        public BookDTO Book { set; get; }
+
     }
 }

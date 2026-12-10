@@ -59,8 +59,8 @@ namespace LibraryManagment.UI
                 errorProvider1.SetError(btnLogin, null);
 
            string UserName = txtUserName.Text.Trim();
-           string PasswordHash = clsGlobal.Encrypt(txtPassword.Text.Trim());
-           //string PasswordHash = txtPassword.Text.Trim();
+           //string PasswordHash = clsGlobal.Encrypt(txtPassword.Text.Trim());
+           string PasswordHash = txtPassword.Text.Trim();
 
             UserDTO User = UserService.GetUserByUsernameAndPassword(UserName,PasswordHash);
 
