@@ -143,7 +143,6 @@ namespace LibraryManagment.DAL
                     command.Parameters.AddWithValue("@Publisher", (object)Book.Publisher ?? DBNull.Value);
                     command.Parameters.AddWithValue("@Description", (object)Book.Description ?? DBNull.Value);
                     command.Parameters.AddWithValue("@ImagePath", (object)Book.ImagePath ?? DBNull.Value);
-                    command.Parameters.AddWithValue("@ImagePath", (object)Book.ImagePath ?? DBNull.Value);
 
                     connection.Open();
                     object result = command.ExecuteScalar();
@@ -190,6 +189,8 @@ namespace LibraryManagment.DAL
             {
                 using (SqlCommand command = new SqlCommand("SP_Book_Delete", connection))
                 {
+                    command.CommandType = CommandType.StoredProcedure;
+
                     command.Parameters.AddWithValue("@BookID", BookID);
                     try
                     {

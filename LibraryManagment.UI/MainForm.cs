@@ -39,12 +39,7 @@ namespace LibraryManagment.UI
             frm.ShowDialog();
         }
 
-        private void AddCopyTSMI_Click(object sender, EventArgs e)
-        {
-            BookCopyEditorForm frm = new BookCopyEditorForm();
-            frm.ShowDialog();
-        }
-
+        
         private void ListCopiesTSMI_Click(object sender, EventArgs e)
         {
             ListBookCopiesForm frm = new ListBookCopiesForm();

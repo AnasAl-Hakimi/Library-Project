@@ -21,7 +21,7 @@ namespace LibraryManagment.UI
             Application.SetCompatibleTextRenderingDefault(false);
             Application.Run(new LoginForm());
       
-            // Application.Run(new ListBooksForm());
+            // Application.Run(new MainForm());
 
         }
     }

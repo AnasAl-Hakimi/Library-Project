@@ -37,6 +37,7 @@
       <HintPath>..\..\..\Library GUI\guna\lib\net472\Guna.UI2.dll</HintPath>
     </Reference>
     <Reference Include="System" />
+    <Reference Include="System.Configuration" />
     <Reference Include="System.Core" />
     <Reference Include="System.Design" />
     <Reference Include="System.Management" />
@@ -119,6 +120,8 @@
     <Compile Include="Fines\Forms\SelectLoanForm.Designer.cs">
       <DependentUpon>SelectLoanForm.cs</DependentUpon>
     </Compile>
+    <Compile Include="Global Classes\clsFormat.cs" />
+    <Compile Include="Global Classes\clsUtil.cs" />
     <Compile Include="Loans\Controls\LoanHistoryControl.cs">
       <SubType>UserControl</SubType>
     </Compile>
@@ -161,7 +164,7 @@
     <Compile Include="Fines\Forms\ListFinesForm.Designer.cs">
       <DependentUpon>ListFinesForm.cs</DependentUpon>
     </Compile>
-    <Compile Include="Global\HeaderMovmentHelper.cs" />
+    <Compile Include="Global Classes\HeaderMovmentHelper.cs" />
     <Compile Include="Loans\Controls\LoanInfoControl.cs">
       <SubType>UserControl</SubType>
     </Compile>
@@ -216,7 +219,7 @@
     <Compile Include="LoginForm.Designer.cs">
       <DependentUpon>LoginForm.cs</DependentUpon>
     </Compile>
-    <Compile Include="Global\clsGlobal.cs" />
+    <Compile Include="Global Classes\clsGlobal.cs" />
     <Compile Include="MainForm.cs">
       <SubType>Form</SubType>
     </Compile>
