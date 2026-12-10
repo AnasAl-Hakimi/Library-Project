@@ -1,6 +1,6 @@
 ﻿using LibraryManagment.BLL;
 using LibraryManagment.DTO;
-using LibraryManagment.UI.Global;
+using LibraryManagment.UI.Global_Classes;
 using LibraryManagment.UI.Properties;
 using System;
 using System.Collections.Generic;

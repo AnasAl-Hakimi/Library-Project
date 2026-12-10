@@ -7,7 +7,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using System.Configuration;
-namespace LibraryManagment.UI.Global
+namespace LibraryManagment.UI.Global_Classes
 {
     public class clsUtil
     {
